@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /write
+Disallow: /api/
+Sitemap: https://sunwon12.github.io/sitemap.xml

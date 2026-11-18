@@ -1,0 +1,122 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="퀵 정렬의 메커니즘은 크게 다음과 같다. 하나의 리스트를 피벗(pivot)을 기준으로 두 개의 부분리스트로 나누어 하나는 피벗보다 작은 값들의 부분리스트, 다른 하나는 피벗보다 큰 값들의 부분리스트로 정렬한 다음, 각 부분리스트에 대해 다시 위 처럼 재귀적으로 수행하여 정렬하는 방법이다"><title>퀵 정렬(Quick Sort) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="퀵 정렬(Quick Sort) — 아무튼, 쓰기"><meta property="og:description" content="퀵 정렬의 메커니즘은 크게 다음과 같다. 하나의 리스트를 피벗(pivot)을 기준으로 두 개의 부분리스트로 나누어 하나는 피벗보다 작은 값들의 부분리스트, 다른 하나는 피벗보다 큰 값들의 부분리스트로 정렬한 다음, 각 부분리스트에 대해 다시 위 처럼 재귀적으로 수행하여 정렬하는 방법이다"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-110"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-110"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-05-19T17:33:45.000Z"><meta property="article:modified_time" content="2024-05-19T17:33:45.000Z"><meta property="article:section" content="알고리즘/정렬"><meta property="og:image" content="https://sunwon12.github.io/media/56bad46f49a1b3bbfc1b7ca3.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"퀵 정렬(Quick Sort)","description":"퀵 정렬의 메커니즘은 크게 다음과 같다. 하나의 리스트를 피벗(pivot)을 기준으로 두 개의 부분리스트로 나누어 하나는 피벗보다 작은 값들의 부분리스트, 다른 하나는 피벗보다 큰 값들의 부분리스트로 정렬한 다음, 각 부분리스트에 대해 다시 위 처럼 재귀적으로 수행하여 정렬하는 방법이다","datePublished":"2024-05-19T17:33:45.000Z","dateModified":"2024-05-19T17:33:45.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-110","inLanguage":"ko","image":["https://sunwon12.github.io/media/56bad46f49a1b3bbfc1b7ca3.png"],"articleSection":"알고리즘/정렬"}</script></head><body><div id="root"><article><p>알고리즘/정렬</p><h1>퀵 정렬(Quick Sort)</h1><p>정순원 · <time datetime="2024-05-19T17:33:45.000Z">2024-05-20</time></p>            
+
+
+
+            <div class="contents_style"><p>퀵 정렬의 메커니즘은 크게 다음과 같다.</p>
+<p>하나의 리스트를<b><span> </span>피벗(pivot)</b>을 기준으로<b><span> </span>두 개의 부분리스트</b>로 나누어 하나는<b><span> </span>피벗보다 작은 값들의 부분리스트,<span> </span></b>다른 하나는<b><span> </span>피벗보다 큰 값들의 부분리스트</b>로 정렬한 다음<b>, 각 부분리스트에 대해 다시 위 처럼 재귀적으로 수행</b>하여 정렬하는 방법이다.</p>
+<p>이 부분에서 만약 알고리즘에 대해 잘 알고있다면 '<b>분할 정복(<span>Divide and Conquer</span>)'</b>을 떠올릴 것이다.</p>
+<p> </p>
+<h3><b>병합정렬과의 차이점</b></h3>
+<p><b>병합정렬</b>: 하나의 리스트 <b>절반</b>으로 나누어 분할 정복<br /><b>퀵 정렬</b>: 피벗의 따라 나누기 때문에 부분리스트 <b>크기가 다를 수도 있음</b> </p>
+<p> </p>
+<h3><b>퀵 정렬 특징</b><b></b></h3>
+<p><b>비교 정렬</b> : 구체적으로 알아보기에 앞서 미리 언급하자면 퀵 정렬은 데이터를 '비교한다.<br /><b>제자리 정렬(in-place sort)</b> : 추가적인 공간을 필요로 하지 않는다. <br /><b>불안정정렬(Unstable Sort):  </b><span>퀵</span><span> 정렬은 병합정렬과는 다르게 하나의 피벗을 두고 두 개의 부분리스트를 만들 때 서로 떨어진 원소끼리 교환이 일어나기 때문에 불안정정렬 </span><span>알고리즘이기도 하다.</span></p>
+<p> </p>
+<h3><b>왼쪽 피벗 선택 방식</b></h3>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/56bad46f49a1b3bbfc1b7ca3.png" loading="lazy" width="593" height="676" /></span></figure>
+<figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/c2db19265ec0b8e6d440081b.png" loading="lazy" width="579" height="583" /></span></figure>
+<figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/e15580141e935d209cea9b8c.png" loading="lazy" width="716" height="835" /></span></figure>
+<figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/535a006953dfc9687db8c904.png" loading="lazy" width="530" height="470" /></span><figcaption>그림 출처: https://st-lab.tistory.com/250</figcaption>
+</figure>
+<p></p>
+<p> </p>
+<p> </p>
+<h3><b>퀵 정렬 코드</b></h3>
+<pre id="code_1716139917329" class="java"><code>public class QuickSort {
+	
+	public static void sort(int[] a) {
+		l_pivot_sort(a, 0, a.length - 1);
+	}
+	
+	/**
+	 *  왼쪽 피벗 선택 방식
+	 * @param a		정렬할 배열
+	 * @param lo	현재 부분배열의 왼쪽
+	 * @param hi	현재 부분배열의 오른쪽
+	 */
+	private static void l_pivot_sort(int[] a, int lo, int hi) {
+		
+		/*
+		 *  lo가 hi보다 크거나 같다면 정렬 할 원소가 
+		 *  1개 이하이므로 정렬하지 않고 return한다.
+		 */
+		if(lo &gt;= hi) {
+			return;
+		}
+		
+		int pivot = partition(a, lo, hi);	
+		
+		l_pivot_sort(a, lo, pivot - 1);
+		l_pivot_sort(a, pivot + 1, hi);
+	}
+	
+	
+	
+	/**
+	 * pivot을 기준으로 파티션을 나누기 위한 약한 정렬 메소드
+	 * 
+	 * @param a		정렬 할 배열 
+	 * @param left	현재 배열의 가장 왼쪽 부분
+	 * @param right	현재 배열의 가장 오른쪽 부분
+	 * @return		최종적으로 위치한 피벗의 위치(lo)를 반환
+	 */
+	private static int partition(int[] a, int left, int right) {
+		
+		int lo = left;
+		int hi = right;
+		int pivot = a[left];		// 부분리스트의 왼쪽 요소를 피벗으로 설정
+		
+		// lo가 hi보다 작을 때 까지만 반복한다.
+		while(lo &lt; hi) {
+			
+			/*
+			 * hi가 lo보다 크면서, hi의 요소가 pivot보다 작거나 같은 원소를
+			 * 찾을 떄 까지 hi를 감소시킨다.
+			 */
+			while(a[hi] &gt; pivot &amp;&amp; lo &lt; hi) {
+				hi--;
+			}
+			
+			/*
+			 * hi가 lo보다 크면서, lo의 요소가 pivot보다 큰 원소를
+			 * 찾을 떄 까지 lo를 증가시킨다.
+			 */
+			while(a[lo] &lt;= pivot &amp;&amp; lo &lt; hi) {
+				lo++;
+			}
+			
+			// 교환 될 두 요소를 찾았으면 두 요소를 바꾼다.
+			swap(a, lo, hi);
+		}
+		
+		
+		/*
+		 *  마지막으로 맨 처음 pivot으로 설정했던 위치(a[left])의 원소와 
+		 *  lo가 가리키는 원소를 바꾼다.
+		 */
+		swap(a, left, lo);
+		
+		// 두 요소가 교환되었다면 피벗이었던 요소는 lo에 위치하므로 lo를 반환한다.
+		return lo;
+	}
+ 
+	private static void swap(int[] a, int i, int j) {
+		int temp = a[i];
+		a[i] = a[j];
+		a[j] = temp;
+	}
+}</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

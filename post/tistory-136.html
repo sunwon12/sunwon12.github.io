@@ -1,0 +1,52 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 레벨: G4알고리즘: dp(업데이트 기준x + 일차원 배열)풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/2133 1 번째 시도 확실히 dp는 고급 알고리즘이다. 이 만큼 내 머리를 아프게 하는 알고리즘은 없다. 전에도 말했지만 dp"><title>[백준 2133] 타일 채우기 / 자바 / dp — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 2133] 타일 채우기 / 자바 / dp — 아무튼, 쓰기"><meta property="og:description" content="문제 레벨: G4알고리즘: dp(업데이트 기준x + 일차원 배열)풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/2133 1 번째 시도 확실히 dp는 고급 알고리즘이다. 이 만큼 내 머리를 아프게 하는 알고리즘은 없다. 전에도 말했지만 dp"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-136"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-136"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-06-11T11:50:08.000Z"><meta property="article:modified_time" content="2024-06-11T11:50:08.000Z"><meta property="article:section" content="알고리즘/DP"><meta property="og:image" content="https://sunwon12.github.io/media/04f6271b52835de0d9774be7.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 2133] 타일 채우기 / 자바 / dp","description":"문제 레벨: G4알고리즘: dp(업데이트 기준x + 일차원 배열)풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/2133 1 번째 시도 확실히 dp는 고급 알고리즘이다. 이 만큼 내 머리를 아프게 하는 알고리즘은 없다. 전에도 말했지만 dp","datePublished":"2024-06-11T11:50:08.000Z","dateModified":"2024-06-11T11:50:08.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-136","inLanguage":"ko","image":["https://sunwon12.github.io/media/04f6271b52835de0d9774be7.png"],"articleSection":"알고리즘/DP"}</script></head><body><div id="root"><article><p>알고리즘/DP</p><h1>[백준 2133] 타일 채우기 / 자바 / dp</h1><p>정순원 · <time datetime="2024-06-11T11:50:08.000Z">2024-06-11</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<p><b>레벨: G4<br />알고리즘: dp(업데이트 기준x + 일차원 배열)</b><br /><b>풀이시간: 1시간<br />힌트 참조 유무: 유</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/2133" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/2133</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/04f6271b52835de0d9774be7.png" loading="lazy" width="1042" height="852" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<p> </p>
+<p>확실히 dp는 고급 알고리즘이다. 이 만큼 내 머리를 아프게 하는 알고리즘은 없다. <br />전에도 말했지만 dp의 시작은 점화식을 세우는 것이고<br />점화식을 세우는 것은 직접 예시를 구해보는 것이다. 그리고 그 사이에 관계를 찾아내는 것이다.<br /><br />이문제는 너비가 4이후부터 특수모양의 경우의 수가 2개 생긴다는 것을 기억해야 한다.<br /><br />아래 링크에서 그림을 참고해봐라.<br />찾아본 것 중 가장 이해가 쉽게 될 그림이다.<br /><a href="https://january-diary.tistory.com/entry/BOJ-2133-%ED%83%80%EC%9D%BC-%EC%B1%84%EC%9A%B0%EA%B8%B0-JAVA" target="_blank" rel="noopener noreferrer">https://january-diary.tistory.com/entry/BOJ-2133-%ED%83%80%EC%9D%BC-%EC%B1%84%EC%9A%B0%EA%B8%B0-JAVA</a></p>
+<pre id="code_1714368963364" class="java"><code>import java.io.*;
+import java.util.*;
+ 
+public class Main {
+   public static void main(String[] args) throws IOException {
+      Scanner in = new Scanner(System.in);
+      int N = in.nextInt();
+      if(N%2==1){
+         System.out.println(0);
+         return;
+      }
+ 
+      int[] dp = new int[N+1];
+      dp[2] = 3;
+      for(int i=4;i&lt;=N;i+=2){
+         dp[i] = dp[i-2]* dp[2] + 2;    //이전 너비의 경우의 수 x 너비 2 경우의 수  + 자기 특수 모양
+         for(int j=i-2;j&gt;=4;j-=2){  //j를 특수 모양의 너비라고 생각하면 됨
+            dp[i] += dp[i-j]*2;
+         }
+      }
+ 
+      System.out.println(dp[N]);
+   }
+}</code></pre>
+<p> </p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

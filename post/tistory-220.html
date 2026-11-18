@@ -1,0 +1,59 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: S3알고리즘: dp풀이시간: 30분 힌트 참조 유무: https://www.acmicpc.net/problem/9095 #문제 풀이 dp[i] = dp[i-1] + dp[i-2] + dp[i-3] 이와 같은 점화식이 세워진 이유는 이러하다. dp[4] = dp[3] + d"><title>[백준 9095] 1, 2, 3 더하기 / 자바 / dp — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 9095] 1, 2, 3 더하기 / 자바 / dp — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: S3알고리즘: dp풀이시간: 30분 힌트 참조 유무: https://www.acmicpc.net/problem/9095 #문제 풀이 dp[i] = dp[i-1] + dp[i-2] + dp[i-3] 이와 같은 점화식이 세워진 이유는 이러하다. dp[4] = dp[3] + d"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-220"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-220"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-08-25T09:26:51.000Z"><meta property="article:modified_time" content="2024-08-25T09:26:51.000Z"><meta property="article:section" content="알고리즘/DP"><meta property="og:image" content="https://sunwon12.github.io/media/10c20c0a26ae54b0cf4df34b.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 9095] 1, 2, 3 더하기 / 자바 / dp","description":"#문제 레벨: S3알고리즘: dp풀이시간: 30분 힌트 참조 유무: https://www.acmicpc.net/problem/9095 #문제 풀이 dp[i] = dp[i-1] + dp[i-2] + dp[i-3] 이와 같은 점화식이 세워진 이유는 이러하다. dp[4] = dp[3] + d","datePublished":"2024-08-25T09:26:51.000Z","dateModified":"2024-08-25T09:26:51.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-220","inLanguage":"ko","image":["https://sunwon12.github.io/media/10c20c0a26ae54b0cf4df34b.png"],"articleSection":"알고리즘/DP"}</script></head><body><div id="root"><article><p>알고리즘/DP</p><h1>[백준 9095] 1, 2, 3 더하기 / 자바 / dp</h1><p>정순원 · <time datetime="2024-08-25T09:26:51.000Z">2024-08-25</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: S3<br />알고리즘: dp</b><br /><b>풀이시간: 30분 <br />힌트 참조 유무:</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/9095" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/9095</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/10c20c0a26ae54b0cf4df34b.png" loading="lazy" width="1036" height="972" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p>dp[i] = dp[i-1] + dp[i-2] + dp[i-3]</p>
+<p>이와 같은 점화식이 세워진 이유는 이러하다. dp[4] = dp[3] +  dp[2] + dp[1] 를 예시로 들어 설명해보겠다. </p>
+<p>        dp[1] = 1;  // 1 <br />        dp[2] = 2;  // 1+1, 2 <br />        dp[3] = 4;  // 1+1+1, 1+2, 2+1, 3</p>
+<p>dp[4]는 dp[1] 마지막에 3을 붙이면 되고 dp[2] 마지막에 2를 붙이면 된다. dp[3] 마지막에 1를 붙이면 된다.</p>
+<p>1+3</p>
+<p>1+1+2, 2+2</p>
+<p>1+1+1+1, 1+2+1, 2+1+1, 3+1 </p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1724577145328" class="java"><code>import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int T = sc.nextInt();
+        
+        int[] dp = new int[11];
+        dp[1] = 1;  // 1
+        dp[2] = 2;  // 1+1, 2
+        dp[3] = 4;  // 1+1+1, 1+2, 2+1, 3
+        
+        for (int i = 4; i &lt;= 10; i++) {
+            dp[i] = dp[i-1] + dp[i-2] + dp[i-3];
+        }
+        
+        for (int i = 0; i &lt; T; i++) {
+            int n = sc.nextInt();
+            System.out.println(dp[n]);
+        }
+        
+        sc.close();
+    }
+}</code></pre>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

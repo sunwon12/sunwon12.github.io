@@ -1,0 +1,75 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G5알고리즘: BFS(그래프 탐색) 풀이시간: 30분힌트 참조 유무: https://www.acmicpc.net/problem/13549 #문제 풀이 직관적으로 가장 빠른 방법은 -초를 소비하고 2배를 가는 거다. 그렇다면 우린 다익스트라 알고리즘을 사용하면 된다. 최종 "><title>[백준 13549] 숨바꼭질3 / 자바 / 다익스트라 알고리즘 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 13549] 숨바꼭질3 / 자바 / 다익스트라 알고리즘 — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G5알고리즘: BFS(그래프 탐색) 풀이시간: 30분힌트 참조 유무: https://www.acmicpc.net/problem/13549 #문제 풀이 직관적으로 가장 빠른 방법은 -초를 소비하고 2배를 가는 거다. 그렇다면 우린 다익스트라 알고리즘을 사용하면 된다. 최종 "><link rel="canonical" href="https://sunwon12.github.io/post/tistory-240"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-240"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-09-14T03:08:17.000Z"><meta property="article:modified_time" content="2024-09-14T03:08:17.000Z"><meta property="article:section" content="알고리즘/다익스트라"><meta property="og:image" content="https://sunwon12.github.io/media/359ae348e4023ac1945d2db9.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 13549] 숨바꼭질3 / 자바 / 다익스트라 알고리즘","description":"#문제 레벨: G5알고리즘: BFS(그래프 탐색) 풀이시간: 30분힌트 참조 유무: https://www.acmicpc.net/problem/13549 #문제 풀이 직관적으로 가장 빠른 방법은 -초를 소비하고 2배를 가는 거다. 그렇다면 우린 다익스트라 알고리즘을 사용하면 된다. 최종 ","datePublished":"2024-09-14T03:08:17.000Z","dateModified":"2024-09-14T03:08:17.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-240","inLanguage":"ko","image":["https://sunwon12.github.io/media/359ae348e4023ac1945d2db9.png"],"articleSection":"알고리즘/다익스트라"}</script></head><body><div id="root"><article><p>알고리즘/다익스트라</p><h1>[백준 13549] 숨바꼭질3 / 자바 / 다익스트라 알고리즘</h1><p>정순원 · <time datetime="2024-09-14T03:08:17.000Z">2024-09-14</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G5<br />알고리즘: BFS(그래프 탐색) </b><br /><b>풀이시간: 30분<br />힌트 참조 유무:</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/13549" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/13549</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/359ae348e4023ac1945d2db9.png" loading="lazy" width="1036" height="738" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p>직관적으로 가장 빠른 방법은 -초를 소비하고 2배를 가는 거다. 그렇다면 우린 다익스트라 알고리즘을 사용하면 된다. 최종 목표지까지 최소한의 비용을 알고싶다면 출발지부터 최소한의 비용의 노드들 부터 탐색하면 되는 거다. 그래서 미리 큐에 거듭해서 거리는 두배지만 시간은 그대로인 배열이 거듭해서 추가 되고 먼저 빼지는 거다.</p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1726282367141" class="java"><code>import java.util.*;
+
+public class Main {
+    static final int MAX = 100001;
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int N = sc.nextInt(); // 수빈이의 위치
+        int K = sc.nextInt(); // 동생의 위치
+        sc.close();
+
+        int[] time = new int[MAX];
+        Arrays.fill(time, -1);
+
+        PriorityQueue&lt;int[]&gt; pq = new PriorityQueue&lt;&gt;((a, b) -&gt; a[1] - b[1]); // 시간순서대로
+        pq.offer(new int[]{N, 0});
+        time[N] = 0;
+
+        while (!pq.isEmpty()) {
+            int[] current = pq.poll();
+            int pos = current[0];
+            int t = current[1];
+
+            if (pos == K) {
+                System.out.println(t);
+                return;
+            }
+
+            //pos*2 거리를 한 번도 탐색한 적 없거나 이 탐색이 더 짧은 경우만 탐색
+            if (pos * 2 &lt; MAX &amp;&amp; (time[pos * 2] == -1 || t &lt; time[pos * 2])) {
+                pq.offer(new int[]{pos * 2, t});
+                time[pos * 2] = t;
+            }
+
+            if (pos + 1 &lt; MAX &amp;&amp; (time[pos + 1] == -1 || t + 1 &lt; time[pos + 1])) {
+                pq.offer(new int[]{pos + 1, t + 1});
+                time[pos + 1] = t + 1;
+            }
+
+            if (pos - 1 &gt;= 0 &amp;&amp; (time[pos - 1] == -1 || t + 1 &lt; time[pos - 1])) {
+                pq.offer(new int[]{pos - 1, t + 1});
+                time[pos - 1] = t + 1;
+            }
+        }
+    }
+}</code></pre>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

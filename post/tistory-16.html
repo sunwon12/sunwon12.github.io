@@ -1,0 +1,82 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="🖤 Key 값 생성 사이트 https://www.devglan.com/online-tools/jasypt-online-encryption-decryption 사용자 경험을 고려하여 엑세스 토큰 기간을 설정하는 것이 좋다. 일단 1시간으로 설정 환경변수 설정하는 법 출처: https:/"><title>JWT Token Service 개발 중  고민, Tip — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="JWT Token Service 개발 중  고민, Tip — 아무튼, 쓰기"><meta property="og:description" content="🖤 Key 값 생성 사이트 https://www.devglan.com/online-tools/jasypt-online-encryption-decryption 사용자 경험을 고려하여 엑세스 토큰 기간을 설정하는 것이 좋다. 일단 1시간으로 설정 환경변수 설정하는 법 출처: https:/"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-16"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-16"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-01-24T11:13:42.000Z"><meta property="article:modified_time" content="2024-01-24T11:13:42.000Z"><meta property="article:section" content="스프링"><meta property="og:image" content="https://sunwon12.github.io/media/2ddc9373b671ef4449366d7c.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"JWT Token Service 개발 중  고민, Tip","description":"🖤 Key 값 생성 사이트 https://www.devglan.com/online-tools/jasypt-online-encryption-decryption 사용자 경험을 고려하여 엑세스 토큰 기간을 설정하는 것이 좋다. 일단 1시간으로 설정 환경변수 설정하는 법 출처: https:/","datePublished":"2024-01-24T11:13:42.000Z","dateModified":"2024-01-24T11:13:42.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-16","inLanguage":"ko","image":["https://sunwon12.github.io/media/2ddc9373b671ef4449366d7c.png"],"articleSection":"스프링"}</script></head><body><div id="root"><article><p>스프링</p><h1>JWT Token Service 개발 중  고민, Tip</h1><p>정순원 · <time datetime="2024-01-24T11:13:42.000Z">2024-01-24</time></p>            
+
+
+
+            <div class="contents_style"><hr />
+<h2> </h2>
+<h2>🖤 Key 값 생성 사이트</h2>
+<p><a href="https://www.devglan.com/online-tools/jasypt-online-encryption-decryption" rel="noopener noreferrer">https://www.devglan.com/online-tools/jasypt-online-encryption-decryption</a></p>
+<p>사용자 경험을 고려하여 엑세스 토큰 기간을 설정하는 것이 좋다.</p>
+<p>일단 1시간으로 설정</p>
+<h2>환경변수 설정하는 법</h2>
+<p>출처: <a href="https://mchch.tistory.com/282" rel="noopener noreferrer">https://mchch.tistory.com/282</a></p>
+<hr />
+<h2>🖤 jwt gradle 설정(spring3)</h2>
+<pre class="groovy"><code>    implementation group: 'io.jsonwebtoken', name: 'jjwt-api', version: '0.11.5'
+    runtimeOnly group: 'io.jsonwebtoken', name: 'jjwt-impl', version: '0.11.5'
+    runtimeOnly group: 'io.jsonwebtoken', name: 'jjwt-jackson', version: '0.11.5'
+</code></pre>
+<hr />
+<h2>🖤 굳이 access Key랑 refresh Key를 나눠야 하나 같은 키를 쓰는 거 아닌가</h2>
+<p>💡 <b>굳이 access Key랑 refresh Key를 나눠야 하나 같</b></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/2ddc9373b671ef4449366d7c.png" loading="lazy" width="699" height="159" /></span></figure>
+<p></p>
+<p><b>은 키를 쓰는 거 아닌가</b></p>
+<p>아니다, access, refresh token secret 값이 다르기 때문이다</p>
+<h3>많은 사람들은 시크릿 값을 하나로 했다 즉, access, refresh token key 값을 통일했다 그래도 되나?</h3>
+<p>키 값을 다르게 하면 보안상 더 좋긴 하지만. 키 값이 해킹당할 확률은 몇 천억분의 일이다. 키 값을 따로 두면 Controller 상에서 키 값이 노출 될 수 있어 (내가 코드를 잘못 짠 걸 수도 있다) 키 값을 통일한다.</p>
+<h2>💭 키 값 노출 문제 고민</h2>
+<p> </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/3c9a42f8855347cff048ed36.png" loading="lazy" width="789" height="853" /></span></figure>
+<p></p>
+<p> </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/d6429bdce0a9985eeb225e2b.png" loading="lazy" width="740" height="809" /></span></figure>
+<p></p>
+<p>isTokenvalid메소드를 작성하다 흠침했다. to ken을 parse를 하기 위해서는 시크릿 키 값이 필요하다. 그럴려면 refresh랑 access랑 구별하기 위해 파라미터로 받아야 한다. controller 상에서 키값을 service 단으로 넘겨주는 건 안 좋은 것 같다.</p>
+<p>⇒</p>
+<p>시크릿 키 값 자체가 뺏길 가능성이 낮기 때문에 코드의 복잡성을 해결하기 위해 refresh와 access 시크릿 키 값을 통일해야겠다.</p>
+<hr />
+<h2>🖤 refreshToken으로 재발급할 때 기존의 남아있던 accesToken과 refreshToken을 어떻게 없애지?</h2>
+<p>⇒ redis or 관계형 database로 관리</p>
+<h2>🖤 Redis or  관계형 DataBase?</h2>
+<p>속도: Redis는 메모리 내 데이터 저장소이므로 읽기 및 쓰기 작업이 매우 빠르다. <br />내장 만료: Redis에는 키에 TTL을 설정하는 메커니즘이 내장되 있어 토큰 또는 세션으로 자동으로 만료하는데 유용하다.</p>
+<p>위 이유로 Redis를 선택했다.</p>
+<p> </p>
+<hr />
+<h2>🖤 그렇다면 JWTService에서 시크릿 키 값을 생성을 분리할 수 있다. 그렇다 하더라도 키 책임이랑 토큰책임이랑 분리해야 하는 거아닌가?</h2>
+<p> 키, 토큰 분리 단점:</p>
+<ul>
+<li>한 눈에 안 들어온다</li>
+<li>튜머치다. 과도한 객체지향인듯 싶다</li>
+</ul>
+<p>키, 토큰 분리 장점:</p>
+<ul>
+<li>책임을 분리할 수 있다.</li>
+</ul>
+<p>=&gt; </p>
+<p>분리를 안 하는 것이 유지보수에 좋을 것 같아 분리하지 않겠다 </p>
+<hr />
+<h2>🖤 @Value</h2>
+<p>💡 <b>yml을 인식하는 어노테이션</b></p>
+<pre id="code_1706094432948" class="java"><code>import org.springframework.beans.factory.annotation.Value;</code></pre>
+<p>요거 임포트 해줘야 함 👿 Lombok 임포트 하는 거아님</p>
+<p> </p>
+<hr />
+<h2><span>🖤</span> access, refreshToken을 클라이언트에게 보낼 때 어떤 형식으로 보내야 하나?</h2>
+<p>헤더에 담아야 하나 바디에 담아야 하나</p>
+<p>→ 헤더랑 바디의 보안 수준 부터 파악해야겠다</p>
+<p>⇒ 보안적인 측면에서는 차이점이 없다</p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

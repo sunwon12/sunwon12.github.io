@@ -1,0 +1,192 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 레벨: G5알고리즘: DFS풀이시간: 2시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/1068 1 번째 시도 import java.io.BufferedReader; import java.io.IOException; import java.io.In"><title>[백준 1068] 트리 / 자바 / 트리 순회(dfs) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 1068] 트리 / 자바 / 트리 순회(dfs) — 아무튼, 쓰기"><meta property="og:description" content="문제 레벨: G5알고리즘: DFS풀이시간: 2시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/1068 1 번째 시도 import java.io.BufferedReader; import java.io.IOException; import java.io.In"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-99"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-99"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-05-04T06:35:10.000Z"><meta property="article:modified_time" content="2024-05-04T06:35:10.000Z"><meta property="article:section" content="알고리즘/DFS"><meta property="og:image" content="https://sunwon12.github.io/media/ebfddac3daf19e74f058a784.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 1068] 트리 / 자바 / 트리 순회(dfs)","description":"문제 레벨: G5알고리즘: DFS풀이시간: 2시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/1068 1 번째 시도 import java.io.BufferedReader; import java.io.IOException; import java.io.In","datePublished":"2024-05-04T06:35:10.000Z","dateModified":"2024-05-04T06:35:10.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-99","inLanguage":"ko","image":["https://sunwon12.github.io/media/ebfddac3daf19e74f058a784.png"],"articleSection":"알고리즘/DFS"}</script></head><body><div id="root"><article><p>알고리즘/DFS</p><h1>[백준 1068] 트리 / 자바 / 트리 순회(dfs)</h1><p>정순원 · <time datetime="2024-05-04T06:35:10.000Z">2024-05-04</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<p><b>레벨: G5<br />알고리즘: DFS</b><br /><b>풀이시간: 2시간<br />힌트 참조 유무: 유 </b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/1068" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/1068</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/ebfddac3daf19e74f058a784.png" loading="lazy" width="1052" height="1795" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<pre id="code_1714368963364" class="java"><code>import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.StringTokenizer;
+
+
+public class Main {
+
+    static ArrayList&lt;Node&gt; list = new ArrayList&lt;&gt;();
+
+    static boolean[] visited;
+    static int answer = 0;
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader((new InputStreamReader(System.in)));
+        int N = Integer.parseInt(br.readLine());
+        visited = new boolean[N];
+        StringTokenizer st = new StringTokenizer(br.readLine(), " ");
+        int i = 0;
+        while (st.hasMoreTokens()) {
+            int data = Integer.parseInt(st.nextToken());
+            if (data != -1) {
+                if (i % 2 == 0) {
+                    list.get(data).addRight(i);
+                } else {
+                    list.get(data).addLeft(i);
+                }
+            }
+            list.add(new Node(i));
+            i++;
+        }
+        Node removeNode = list.get(Integer.parseInt(br.readLine()));
+
+        dfsA(removeNode);
+        dfsB(list.get(0));
+
+        System.out.println(answer);
+    }
+
+    public static void dfsA(Node node) {
+        visited[node.data] = true;
+
+
+        if (node.left != null &amp;&amp; node.left &gt; 0 &amp;&amp; node.left &lt; list.size())
+            dfsA(list.get(node.left));
+        if (node.right != null &amp;&amp; node.right &gt; 0 &amp;&amp; node.right &lt; list.size())
+            dfsA(list.get(node.right));
+    }
+
+    public static void dfsB(Node node) {
+        if (node == null) return; // Added null check for safety.
+
+        if(node.left == null &amp;&amp; node.right == null) {
+            answer++;
+        }
+
+        if (node.left != null &amp;&amp; node.left &lt; list.size() &amp;&amp; !visited[node.left]) {
+            dfsB(list.get(node.left));
+        }
+        if (node.right != null &amp;&amp; node.right &lt; list.size() &amp;&amp; !visited[node.right]) {
+            dfsB(list.get(node.right));
+        }
+    }
+
+
+    public static class Node {
+        Integer data;
+        Integer left;
+        Integer right;
+
+        public Node(int data) {
+            this.data = data;
+        }
+
+        public void addLeft(int left) {
+            this.left = left;
+        }
+
+        public void addRight(int right) {
+            this.right = right;
+        }
+
+        public boolean existLeft() {
+            return this.left != null ? true : false;
+        }
+
+        public boolean existRight() {
+            return this.right != null ? true : false;
+        }
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/6411e90502b743ed84ca2e96.png" loading="lazy" width="112" height="91" /></span><figcaption>예제 3번 테스트</figcaption>
+</figure>
+<figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/83ec4835e68b22a2d5d69c5b.png" loading="lazy" width="184" height="91" /></span><figcaption>예제 4번 테스트</figcaption>
+</figure>
+<figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/1186e8e199efd09adb677109.png" loading="lazy" width="931" height="66" /></span></figure>
+<p></p>
+<p>혼자 테스트해 본 것은 통과했지만 <br />제출해보니 IndexOutOfBounds가 났다</p>
+<h3>오류가 발생하는 곳</h3>
+<p>핵심 문제는 노드가 추가되었는지 확인하기 전에 list.get(data)가 유효하다는 가정이다. 입력 순서나 논리가 약간 변경(자식 노드가 부모 노드보다 먼저 입력될 때)되면아직 초기화되지 않은 인덱스(list 앞에 list.get(data))에 액세스하려고 시도하게 된다. .add(new Node(data))), IndexOutOfBoundsException으로 이어진다.</p>
+<p> </p>
+<h3><span><b>2차시도     </b></span></h3>
+<pre id="code_1714804473096" class="java"><code>import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.List;
+import java.util.StringTokenizer;
+
+public class Main {
+
+    static int N, root, ans;
+    static int[] parent;
+    static boolean[] isVisited;
+
+    public static void main(String[] args) throws NumberFormatException, IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer stringTokenizer;
+
+        N = Integer.parseInt(br.readLine());
+        parent = new int[N];
+        
+        stringTokenizer = new StringTokenizer(br.readLine());
+        for(int i = 0 ; i &lt; N ;i++){
+            int x = Integer.parseInt(stringTokenizer.nextToken());
+            parent[i] = x;
+            if(x == -1) root = i;
+        }
+
+        int remove = Integer.parseInt(br.readLine());
+
+        removeNode(remove);
+
+        ans = 0;
+        isVisited = new boolean[N];
+        countLeaf(root);
+        
+        System.out.println(ans);
+    }
+
+    private static void countLeaf(int idx) {
+        boolean isLeaf = true;
+        isVisited[idx] = true;
+        if(parent[idx] != -2){
+            for(int i = 0 ; i &lt; N ; i++){
+                if(parent[i] == idx &amp;&amp; !isVisited[i]){
+                    countLeaf(i);
+                    isLeaf = false;
+                }
+            }
+            if(isLeaf)
+                ans++;
+        }
+
+    }
+
+    private static void removeNode(int idx) {
+        parent[idx] = -2;
+
+        for(int i = 0 ; i &lt; N ; i++){
+            if(parent[i] == idx)
+                removeNode(i);
+        }
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/ab49bc16119905fe13943a30.png" loading="lazy" width="930" height="77" /></span></figure>
+<p></p>
+<h3><b>배운점</b></h3></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

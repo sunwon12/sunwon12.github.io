@@ -1,0 +1,53 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 위 문제는 문자열을 정렬할 수 있냐는 묻는 직관적인 문제다. 다만 아"><title>항해 99일차 12일차 TIL(문자열 내 마음대로 정렬하기/ 프로그래머스) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="항해 99일차 12일차 TIL(문자열 내 마음대로 정렬하기/ 프로그래머스) — 아무튼, 쓰기"><meta property="og:description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 위 문제는 문자열을 정렬할 수 있냐는 묻는 직관적인 문제다. 다만 아"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-61"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-61"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-04-08T07:38:36.000Z"><meta property="article:modified_time" content="2024-04-08T07:38:36.000Z"><meta property="article:section" content="분류 없음"><meta property="og:image" content="https://sunwon12.github.io/media/652df4dccaa2d32f92dc9b2c.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"항해 99일차 12일차 TIL(문자열 내 마음대로 정렬하기/ 프로그래머스)","description":"문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 위 문제는 문자열을 정렬할 수 있냐는 묻는 직관적인 문제다. 다만 아","datePublished":"2024-04-08T07:38:36.000Z","dateModified":"2024-04-08T07:38:36.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-61","inLanguage":"ko","image":["https://sunwon12.github.io/media/652df4dccaa2d32f92dc9b2c.png"],"articleSection":"분류 없음"}</script></head><body><div id="root"><article><p>분류 없음</p><h1>항해 99일차 12일차 TIL(문자열 내 마음대로 정렬하기/ 프로그래머스)</h1><p>정순원 · <time datetime="2024-04-08T07:38:36.000Z">2024-04-08</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<figure id="og_1712550263693"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/12915" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">프로그래머스</p>
+<p class="og-desc">코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요.</p>
+<p class="og-host">programmers.co.kr</p>
+</div>
+</a></figure>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/652df4dccaa2d32f92dc9b2c.png" loading="lazy" width="734" height="602" /></span></figure>
+<p></p>
+<h3> </h3>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<p> </p>
+<p><b>위 문제는 문자열을 정렬할 수 있냐는 묻는 직관적인 문제다. 다만 아주 조금 어려운점이 있다면 String 내에 특정 문자까지들끼리도 비교해야 한다는 것이다.</b></p>
+<p>Arrays.sort()는 시간복잡도가 O(nlogn)이다.<br /><span> 절반을 다시 나누는 과정이 로그 시간(logn)에 해당하며, 각 단계에서 모든 원소에 대해 정렬을 수행하는 데 선형 시간(n)이 소요되므로, 전체 시간 복잡도는 O(nlogn)이 됩니다.</span></p>
+<pre id="code_1712551660970" class="java"><code>import java.util.*;
+
+class Solution {
+    public String[] solution(String[] strings, int n) {
+        
+        Arrays.sort(strings, new Comparator&lt;String&gt;(){
+            @Override 
+            public int compare(String s1, String s2) {
+                if(s1.charAt(n) == s2.charAt(n))
+                    return s1.compareTo(s2);
+                return s1.charAt(n) - s2.charAt(n) ;
+            }
+        });
+            
+        return strings;
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/ea5ea2ea46767aa78c295871.png" loading="lazy" width="311" height="401" /></span></figure>
+<p></p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+</article></div></body></html>

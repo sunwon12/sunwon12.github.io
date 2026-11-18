@@ -1,0 +1,101 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G3알고리즘: 위상정렬 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/2623 #문제 풀이 위상정렬이란 순서가 정혀져 있는 작업을 순서를 정해주는 작업을 뜻한다. 코드는 큐로 구현된다. 방향성이 있는 선들을 하나 씩 끊어주는"><title>[백준 2623] 음악프로그램 / 자바 / 위상정렬 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 2623] 음악프로그램 / 자바 / 위상정렬 — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G3알고리즘: 위상정렬 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/2623 #문제 풀이 위상정렬이란 순서가 정혀져 있는 작업을 순서를 정해주는 작업을 뜻한다. 코드는 큐로 구현된다. 방향성이 있는 선들을 하나 씩 끊어주는"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-231"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-231"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-09-06T06:08:14.000Z"><meta property="article:modified_time" content="2024-09-06T06:08:14.000Z"><meta property="article:section" content="알고리즘/위상정렬"><meta property="og:image" content="https://sunwon12.github.io/media/e0ff5e07e0b03b5de65e903b.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 2623] 음악프로그램 / 자바 / 위상정렬","description":"#문제 레벨: G3알고리즘: 위상정렬 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/2623 #문제 풀이 위상정렬이란 순서가 정혀져 있는 작업을 순서를 정해주는 작업을 뜻한다. 코드는 큐로 구현된다. 방향성이 있는 선들을 하나 씩 끊어주는","datePublished":"2024-09-06T06:08:14.000Z","dateModified":"2024-09-06T06:08:14.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-231","inLanguage":"ko","image":["https://sunwon12.github.io/media/e0ff5e07e0b03b5de65e903b.png"],"articleSection":"알고리즘/위상정렬"}</script></head><body><div id="root"><article><p>알고리즘/위상정렬</p><h1>[백준 2623] 음악프로그램 / 자바 / 위상정렬</h1><p>정순원 · <time datetime="2024-09-06T06:08:14.000Z">2024-09-06</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G3<br />알고리즘: 위상정렬 </b><br /><b>풀이시간:  1시간<br />힌트 참조 유무: 유</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/2623" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/2623</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/e0ff5e07e0b03b5de65e903b.png" loading="lazy" width="863" height="1323" /></span></figure>
+<p></p>
+<p> </p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p>위상정렬이란 순서가 정혀져 있는 작업을 순서를 정해주는 작업을 뜻한다.</p>
+<p>코드는 큐로 구현된다. 방향성이 있는 선들을 하나 씩 끊어주는 느낌으로 구현하면된다. 그리고 선이 다 끊어진 노드들은 결과에 포함시킨다. 글보다는 코드로 보는 것이 이해가 더 쉬울  것이다. 아래를 참조바란다.</p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1725601857233" class="java"><code>import java.util.*;
+import java.io.*;
+
+public class Main {
+    static ArrayList&lt;Integer&gt;[] graph;
+    static int[] inDegree;
+    static int N, M;
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+
+        N = Integer.parseInt(st.nextToken());
+        M = Integer.parseInt(st.nextToken());
+
+        graph = new ArrayList[N + 1];
+        inDegree = new int[N + 1];
+
+        for (int i = 1; i &lt;= N; i++) {
+            graph[i] = new ArrayList&lt;&gt;();
+        }
+
+        for (int i = 0; i &lt; M; i++) {
+            st = new StringTokenizer(br.readLine());
+            int count = Integer.parseInt(st.nextToken());
+            int prev = Integer.parseInt(st.nextToken());
+            for (int j = 1; j &lt; count; j++) {
+                int curr = Integer.parseInt(st.nextToken());
+                graph[prev].add(curr); //자식 관계 저장
+                inDegree[curr]++; // 부모노드가 자식 노드 방문할 수 있는 경우의 수 +1
+                prev = curr;
+            }
+        }
+
+        ArrayList&lt;Integer&gt; result = topologicalSort();
+
+        if (result.size() == N) {
+            for (int singer : result) {
+                System.out.println(singer);
+            }
+        } else {
+            System.out.println(0);
+        }
+    }
+
+    static ArrayList&lt;Integer&gt; topologicalSort() {
+        ArrayList&lt;Integer&gt; result = new ArrayList&lt;&gt;(); 
+        Queue&lt;Integer&gt; queue = new LinkedList&lt;&gt;();
+
+        for (int i = 1; i &lt;= N; i++) {
+            if (inDegree[i] == 0) {    // 맨 앞 순서 노드를 뜻함
+                queue.offer(i);
+            }
+        }
+
+        while (!queue.isEmpty()) {
+            int current = queue.poll();
+            result.add(current);  // 큐에서 꺼내면 결과에 추가
+
+            for (int next : graph[current]) { // 자식 노드들 탐색
+                inDegree[next]--;   // 부모노드에서 한 번 방문 했으므로 -1
+                if (inDegree[next] == 0) { // 모든 부모노드를 방문했했으면 큐에 집어넣기
+                    queue.offer(next);
+                }
+            }
+        }
+
+        return result;
+    }
+}</code></pre>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

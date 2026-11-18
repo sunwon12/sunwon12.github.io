@@ -1,0 +1,151 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G5알고리즘: dfs 풀이시간: 힌트 참조 유무: https://www.acmicpc.net/problem/15681 #문제 풀이 가장 직관적인 건 Q를 새로 입력 받을 때마다 세팅해놓은 트리의 자식 개수를 탐색하는 거다. 아래코드와 같이 말이다. 그러나 아래와 같이 하면"><title>[백준 15681] 트리와 쿼리 / 자바 / dfs — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 15681] 트리와 쿼리 / 자바 / dfs — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G5알고리즘: dfs 풀이시간: 힌트 참조 유무: https://www.acmicpc.net/problem/15681 #문제 풀이 가장 직관적인 건 Q를 새로 입력 받을 때마다 세팅해놓은 트리의 자식 개수를 탐색하는 거다. 아래코드와 같이 말이다. 그러나 아래와 같이 하면"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-210"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-210"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-08-11T23:30:57.000Z"><meta property="article:modified_time" content="2024-08-11T23:30:57.000Z"><meta property="article:section" content="알고리즘/DFS"><meta property="og:image" content="https://sunwon12.github.io/media/0bfe16d42d18ec27fd2a81d4.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 15681] 트리와 쿼리 / 자바 / dfs","description":"#문제 레벨: G5알고리즘: dfs 풀이시간: 힌트 참조 유무: https://www.acmicpc.net/problem/15681 #문제 풀이 가장 직관적인 건 Q를 새로 입력 받을 때마다 세팅해놓은 트리의 자식 개수를 탐색하는 거다. 아래코드와 같이 말이다. 그러나 아래와 같이 하면","datePublished":"2024-08-11T23:30:57.000Z","dateModified":"2024-08-11T23:30:57.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-210","inLanguage":"ko","image":["https://sunwon12.github.io/media/0bfe16d42d18ec27fd2a81d4.png"],"articleSection":"알고리즘/DFS"}</script></head><body><div id="root"><article><p>알고리즘/DFS</p><h1>[백준 15681] 트리와 쿼리 / 자바 / dfs</h1><p>정순원 · <time datetime="2024-08-11T23:30:57.000Z">2024-08-12</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G5<br />알고리즘: dfs </b><br /><b>풀이시간: <br />힌트 참조 유무:</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/15681" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/15681</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/0bfe16d42d18ec27fd2a81d4.png" loading="lazy" width="1048" height="4258" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p> </p>
+<p>가장 직관적인 건 Q를 새로 입력 받을 때마다 세팅해놓은 트리의 자식 개수를 탐색하는 거다. 아래코드와 같이 말이다. </p>
+<p>그러나 아래와 같이 하면 시간초과가 난다.</p>
+<pre id="code_1723418728690" class="java"><code>import java.io.*;
+import java.util.*;
+
+public class Main {
+    static List&lt;List&lt;Integer&gt;&gt; tree;
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+
+        int N = Integer.parseInt(st.nextToken());
+        int R = Integer.parseInt(st.nextToken());
+        int Q = Integer.parseInt(st.nextToken());
+
+        // 트리 초기화
+        tree = new ArrayList&lt;&gt;();
+        for (int i = 0; i &lt;= N; i++) {
+            tree.add(new ArrayList&lt;&gt;());
+        }
+
+        // 트리 구성
+        for (int i = 0; i &lt; N - 1; i++) {
+            st = new StringTokenizer(br.readLine());
+            int U = Integer.parseInt(st.nextToken());
+            int V = Integer.parseInt(st.nextToken());
+            tree.get(U).add(V);
+            tree.get(V).add(U);
+        }
+
+        // R을 루트로 하는 트리 구조로 변경
+        makeRootedTree(R, -1);
+
+        // 쿼리 처리
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i &lt; Q; i++) {
+            int U = Integer.parseInt(br.readLine());
+            int subtreeSize = countSubtreeSize(U);
+            sb.append(subtreeSize).append("\n");
+        }
+
+        System.out.print(sb);
+    }
+
+    // R을 루트로 하는 트리 구조로 변경
+    static void makeRootedTree(int current, int parent) {
+        for (int i = 0; i &lt; tree.get(current).size(); i++) {
+            int child = tree.get(current).get(i);
+            if (child != parent) {
+                makeRootedTree(child, current);
+            } else {
+                tree.get(current).remove(i);
+                i--;
+            }
+        }
+    }
+
+    // 서브트리의 크기를 계산
+    static int countSubtreeSize(int node) {
+        int size = 1; // 현재 노드 포함
+        for (int child : tree.get(node)) {
+            size += countSubtreeSize(child);
+        }
+        return size;
+    }
+}</code></pre>
+<p> </p>
+<p>그래서 우린 다른 방법을 생각하는 것이다. 한 번의 탐색으로 node마다 자식 노드를 구하는 것이다. </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/065299658624a0c1ba58c6be.png" loading="lazy" width="367" height="321" /></span></figure>
+<p></p>
+<p>트리가 위와 같이 되어 있으면 노드5의 자식은 노드4의 자식(자기포함) + 노드6의 자식(자기포함)이고 <br />노드4의 자식은 노드3의 자식 수(자기포함)이다. 그러니 우린 dfs로 맨 아래로 내려갔다. 자신포함 자식을 리턴해주면 된다. </p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1723418238317" class="java"><code>import java.io.*;
+import java.util.*;
+
+public class Main {
+    static List&lt;List&lt;Integer&gt;&gt; tree;
+    static int[] subtreeSize;
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+
+        int N = Integer.parseInt(st.nextToken());
+        int R = Integer.parseInt(st.nextToken());
+        int Q = Integer.parseInt(st.nextToken());
+
+        tree = new ArrayList&lt;&gt;();
+        for (int i = 0; i &lt;= N; i++) {
+            tree.add(new ArrayList&lt;&gt;());
+        }
+
+        for (int i = 0; i &lt; N - 1; i++) {
+            st = new StringTokenizer(br.readLine());
+            int U = Integer.parseInt(st.nextToken());
+            int V = Integer.parseInt(st.nextToken());
+            tree.get(U).add(V);
+            tree.get(V).add(U);
+        }
+
+        subtreeSize = new int[N + 1];
+        dfs(R, -1);
+
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i &lt; Q; i++) {
+            int U = Integer.parseInt(br.readLine());
+            sb.append(subtreeSize[U]).append("\n");
+        }
+
+        System.out.print(sb);
+    }
+
+    static int dfs(int node, int parent) {
+        subtreeSize[node] = 1;
+        for (int child : tree.get(node)) {
+            if (child != parent) {
+                subtreeSize[node] += dfs(child, node);
+            }
+        }
+        return subtreeSize[node];
+    }
+}</code></pre>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

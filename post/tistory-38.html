@@ -1,0 +1,47 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="첫 번째 시도(실패) - 규칙 찾기 반지름 1 - 5(4+1)반지름 2 - 13(4+9)반지름 3 - 29(4+25) 반지름 4 - 53(4+49) - 규칙 보여서 코드 짰음 - 예외가 있었음(규칙이 아니였던 거임) 테두리가 꼭 4점만 정수여야 하는 건 아님 두 번째 시도 (성공 and"><title>[프로그래머스] Lv2 두 원 사이의 정수 쌍 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[프로그래머스] Lv2 두 원 사이의 정수 쌍 — 아무튼, 쓰기"><meta property="og:description" content="첫 번째 시도(실패) - 규칙 찾기 반지름 1 - 5(4+1)반지름 2 - 13(4+9)반지름 3 - 29(4+25) 반지름 4 - 53(4+49) - 규칙 보여서 코드 짰음 - 예외가 있었음(규칙이 아니였던 거임) 테두리가 꼭 4점만 정수여야 하는 건 아님 두 번째 시도 (성공 and"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-38"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-38"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-03-12T09:41:43.000Z"><meta property="article:modified_time" content="2024-03-12T09:41:43.000Z"><meta property="article:section" content="알고리즘"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[프로그래머스] Lv2 두 원 사이의 정수 쌍","description":"첫 번째 시도(실패) - 규칙 찾기 반지름 1 - 5(4+1)반지름 2 - 13(4+9)반지름 3 - 29(4+25) 반지름 4 - 53(4+49) - 규칙 보여서 코드 짰음 - 예외가 있었음(규칙이 아니였던 거임) 테두리가 꼭 4점만 정수여야 하는 건 아님 두 번째 시도 (성공 and","datePublished":"2024-03-12T09:41:43.000Z","dateModified":"2024-03-12T09:41:43.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-38","inLanguage":"ko","articleSection":"알고리즘"}</script></head><body><div id="root"><article><p>알고리즘</p><h1>[프로그래머스] Lv2 두 원 사이의 정수 쌍</h1><p>정순원 · <time datetime="2024-03-12T09:41:43.000Z">2024-03-12</time></p>            
+
+
+
+            <div class="contents_style"><h2><br /><br /><b>첫 번째 시도(실패)</b></h2>
+<h2> </h2>
+<h2> </h2>
+<p><b>- 규칙 찾기</b></p>
+<p>반지름 1 - 5(4+1)<br />반지름 2 - 13(4+9)<br />반지름 3 - 29(4+25) <br />반지름 4 - 53(4+49)</p>
+<p><b>- 규칙 보여서 코드 짰음 </b><br /><b>- 예외가 있었음(규칙이 아니였던 거임) 테두리가 꼭 4점만 정수여야 하는 건 아님</b> </p>
+<h2><br /><b>두 번째 시도 (성공 and 타임아웃)<br /><br /></b></h2>
+<p><br />x,y 각각 +1 하면서 x^2 + y^2 &lt;= r^2 인지 탐색 <br />통과는 하지만 타임아웃 O(n2)</p>
+<p> </p>
+<h2><br /><b>세 번째 시도(최적화)</b></h2>
+<p> </p>
+<ul>
+<li>테투리 계산을 위해서 큰원은 ceil(올림)고 작은원은 floor(내림)한다.</li>
+</ul>
+<pre id="code_1710236435906" class="java"><code>class Solution {
+    public long solution(int r1, int r2) {
+        long answer = 0;
+ 
+        for (int i=1; i&lt;=r2; i++) {
+            long minJ = (int) Math.ceil(Math.sqrt(1.0*r1*r1 - 1.0*i*i));
+            long maxJ = (int) Math.floor(Math.sqrt(1.0*r2*r2 - 1.0*i*i));
+ 
+            answer += (maxJ - minJ + 1);
+ 
+        }
+ 
+        return answer * 4;
+    }
+}</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

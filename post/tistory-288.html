@@ -1,0 +1,166 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="이 글은 레디스 명령어와 같은 단순한 정보가 아닌 레디스를 깊게 공부하기 위한 핵심들을 중점으로 작성하였습니다. 부족한 부분이 보인다면 부담 없이 피드백 주세요! 1. NoSQL-레디스 레디스는 NoSQL 데이터베이스의 한 종류입니다. 면접에서 &quot;NoSQL의 특징이 무엇인가&quot;와 같은 질"><title>레디스 철학, 자료구조, 클라이언트, 인코딩(’이것이 레디스다’ 책) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="레디스 철학, 자료구조, 클라이언트, 인코딩(’이것이 레디스다’ 책) — 아무튼, 쓰기"><meta property="og:description" content="이 글은 레디스 명령어와 같은 단순한 정보가 아닌 레디스를 깊게 공부하기 위한 핵심들을 중점으로 작성하였습니다. 부족한 부분이 보인다면 부담 없이 피드백 주세요! 1. NoSQL-레디스 레디스는 NoSQL 데이터베이스의 한 종류입니다. 면접에서 &quot;NoSQL의 특징이 무엇인가&quot;와 같은 질"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-288"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-288"><meta property="og:type" content="article"><meta property="article:published_time" content="2025-05-16T13:23:28.000Z"><meta property="article:modified_time" content="2025-05-16T13:23:28.000Z"><meta property="article:section" content="CS/데이터베이스"><meta property="og:image" content="https://sunwon12.github.io/media/9151773de04e5c3b1d952f49.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"레디스 철학, 자료구조, 클라이언트, 인코딩(’이것이 레디스다’ 책)","description":"이 글은 레디스 명령어와 같은 단순한 정보가 아닌 레디스를 깊게 공부하기 위한 핵심들을 중점으로 작성하였습니다. 부족한 부분이 보인다면 부담 없이 피드백 주세요! 1. NoSQL-레디스 레디스는 NoSQL 데이터베이스의 한 종류입니다. 면접에서 \"NoSQL의 특징이 무엇인가\"와 같은 질","datePublished":"2025-05-16T13:23:28.000Z","dateModified":"2025-05-16T13:23:28.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-288","inLanguage":"ko","image":["https://sunwon12.github.io/media/9151773de04e5c3b1d952f49.png"],"articleSection":"CS/데이터베이스"}</script></head><body><div id="root"><article><p>CS/데이터베이스</p><h1>레디스 철학, 자료구조, 클라이언트, 인코딩(’이것이 레디스다’ 책)</h1><p>정순원 · <time datetime="2025-05-16T13:23:28.000Z">2025-05-16</time></p>            
+
+
+
+            <div class="contents_style"><p>이 글은 레디스 명령어와 같은 단순한 정보가 아닌 레디스를 깊게 공부하기 위한 핵심들을 중점으로 작성하였습니다. 부족한 부분이 보인다면 부담 없이 피드백 주세요!</p>
+<h2>1. NoSQL-레디스</h2>
+<p>레디스는 NoSQL 데이터베이스의 한 종류입니다. 면접에서 "NoSQL의 특징이 무엇인가"와 같은 질문을 자주 접하지만, 사실 더 중요한 질문은 "언제 NoSQL을 써야 하는가"가 아니라, <b>"우리 서비스의 특정 요구사항에 맞는 '어떤' NoSQL 데이터베이스를 써야 하는가"</b> 입니다. NoSQL은 관계형 데이터베이스(RDBMS)가 아닌 다양한 데이터베이스를 **통칭**하며, 각기 다른 설계 목적과 강점을 가집니다.</p>
+<ul>
+<li><b>데이터 모델 (Data Model):</b> 가장 중요합니다. 저장하려는 데이터의 형태와 접근 방식이 어떤 모델에 가장 잘 맞습니까?
+<ul>
+<li><b>키-밸류(Key-Value):</b> 단순한 키로 데이터 접근 (Redis, Memcached)</li>
+<li><b>도큐먼트(Document):</b> 계층적 구조의 유연한 문서 형태, 스키마가 자주 바뀌거나 비정형 데이터 (MongoDB, Couchbase)</li>
+<li><b>컬럼 패밀리(Column-Family):</b> 행(Row) 안에 다양한 컬럼 그룹, 시계열 데이터나 희소(Sparse) 데이터, 쓰기 성능 및 특정 범위 조회에 강점 (Cassandra, HBase)</li>
+<li><b>그래프(Graph):</b> 엔티티(노드)와 관계(에지) 형태의 데이터, 복잡한 연결 탐색 (Neo4j, ArangoDB)</li>
+<li><b>검색 엔진(Search Engine):</b> 텍스트 검색 및 분석에 특화, 역색인 사용 (Elasticsearch, OpenSearch - 넓은 의미의 NoSQL로 보기도 함)</li>
+</ul>
+</li>
+<li><b>주요 접근 패턴 (Query Patterns / Access Methods):</b> 데이터를 어떤 방식으로 읽고 씁니까?
+<ul>
+<li>단순 키 조회/삽입? 복잡한 조건 검색? 특정 범위 조회? 관계 탐색? 집계(Aggregation)?</li>
+</ul>
+</li>
+<li><b>확장성 (Scalability):</b> 데이터 규모 증가나 트래픽 증가에 어떻게 대처합니까? 읽기 확장이 중요한가, 쓰기 확장이 중요한가, 아니면 둘 다 중요한가?</li>
+<li><b>성능 요구사항 (Performance):</b> 읽기/쓰기 지연 시간(Latency) 요구사항은 얼마입니까? 처리량(Throughput) 요구사항은 얼마입니까? (메모리 기반 vs 디스크 기반)</li>
+<li><b>내구성 요구사항 (Durability):</b> 데이터가 유실되면 안 되는 중요도는 어느 정도입니까? (Sync 방식, 복제 전략)</li>
+<li><b>운영 및 관리 복잡성 (Operational Complexity):</b> 설치, 설정, 모니터링, 장애 대응, 업그레이드 등이 얼마나 용이합니까?</li>
+<li><b>비용 (Cost):</b> 라이선스 비용, 하드웨어 비용, 운영 인력 비용 등</li>
+<li><b>생태계 및 커뮤니티 (Ecosystem &amp; Community):</b> 관련 도구, 라이브러리, 문서, 커뮤니티 지원 등</li>
+</ul>
+<p>극도로 빠른 데이터 접근과 낮은 지연 시간이 필요하다면 메모리 기반의 레디스를, 유연한 문서 구조에 대한 검색이 필요하면 MongoDB, 대규모 쓰기 및 시계열 데이터 저장이 중요하면 카산드라, 복잡한 관계 탐색이 중요하면 그래프 DB, 텍스트 검색 및 분석이 중요하면 엘라스틱서치가 적합할 수 있습니다.</p>
+<h2>2. 레디스 핵심 철학: 속도와 단순한 일관성을 위한 싱글 스레드 설계</h2>
+<p>Redis는 빠른 속도와 데이터 정합성을 동시에 달성하기 위해 설계 단계부터 두 가지 핵심 전략을 채택하고 있습니다. 첫 번째는 **속도를 위한 메모리 기반 처리와 논블로킹 I/O(Event Loop)**이고, 두 번째는 <b>정합성을 위한 싱글 스레드 모델</b>입니다.</p>
+<p>Redis는 데이터를 디스크가 아닌 메모리에 저장하고 처리하는 <b>인메모리 데이터 저장소</b>입니다. 이 때문에 디스크 I/O로 인한 병목이 발생하지 않으며, 대부분의 명령이 CPU와 메모리 사이에서 빠르게 실행됩니다. 여기에 더해 Redis는 <b>논블로킹 I/O와 이벤트 루프(event loop)</b> 방식을 사용하여 수많은 클라이언트 요청을 효율적으로 처리합니다. 네트워크 I/O가 완료될 때까지 스레드가 기다리는 것이 아니라, 이벤트 루프가 데이터가 준비된 소켓만 감지해 메인 스레드에게 알려주고, 메인 스레드는 즉시 필요한 작업만 수행한 뒤 다음 요청으로 넘어갑니다. 이러한 방식은 많은 요청을 동시에 처리하면서도 지연 없이 응답할 수 있는 핵심 메커니즘입니다.</p>
+<p>이처럼 빠른 처리 기반을 마련한 상태에서 Redis는 데이터 정합성을 보장하기 위해 <b>싱글 스레드 모델</b>을 채택합니다. 모든 명령은 단일 스레드에서 순차적으로 실행되기 때문에 별도의 락(lock)이나 동기화 처리가 필요 없습니다. 그 결과, 여러 클라이언트가 동시에 같은 데이터에 접근하더라도 충돌이 발생하지 않으며, Redis의 내부 데이터 구조(리스트, 세트, 해시 등)에 대한 연산은 자연스럽게 원자성(Atomicity)과 일관성(Consistency)을 가집니다. 이 방식은 복잡한 동시성 제어 로직이나 컨텍스트 스위칭으로 인한 성능 저하를 피하면서도, 코드의 단순성과 신뢰성을 유지하는 데 큰 장점이 됩니다.</p>
+<p>결국 Redis는 <b>"속도는 메모리와 논블로킹 I/O로, 정합성은 싱글 스레드로"</b> 달성하는 구조입니다.</p>
+<h2>3 . 자료구조</h2>
+<p>레디스는 기본적으로 Key-Value 자료구조이다. 지금부터 이야기하는 자료구조는 Value에 들어가는 자료구조를 말합니다.</p>
+<h2>3-1. Strings</h2>
+<p>문자열 데이터는 간단한 문자열 뿐만 아니라 숫자와 단순한 구조체도 저장합니다.</p>
+<p>숫자를 저장한 경우 INCR, DECR 명령어로 쉽게 <b>값을 증가/감소</b>시킬 수 있으며, 이때 숫자는 <b>long 타입의 범위 내에서만</b> 동작합니다.</p>
+<p><b>SETBIT</b> 명령을 통해 비트 연산도 가능합니다. 예를 들어 천만명의 유저를 출석체크한다면 1(0/1)비트로 참석, 불참석을 표시하면 되기 때문에 천만비트 = 1.25MB만 필요합니다. 유저 한 명당 하나의 Boolean으로 표시했다면? 10MB가 필요했을 겁니다.</p>
+<h2>3-2. Set 데이터</h2>
+<p><b>3-2-1. 정렬되지 않는 데이터 - Set(기본)</b></p>
+<p>셋 명령의 접두사는 S입니다. 셋 데이터는 중복을 허용하지 않으며 정렬되어 있지 않는 자료구조입니다. 셋 데이터의 내부 구현은 해시 구조이기 때문에 저장된 요소의 개수에 상관없이 동일한 시간복잡도를 가집니다. 예를 들어 10건의 데이터가 들어있건 백만 건의 데이터가 들어있건 100개를 집어넣을 때 O(100)이 걸립니다.</p>
+<p><b>3-2-2. 정렬된 셋 데이터 - Sorted Set</b></p>
+<p>반면, Sorted Set은 요소마다 정렬 기준이 되는 가중치(Score) 값을 함께 저장하며 자동 정렬되는 구조입니다. 기본적으로 Score를 기준으로 오름차순 정렬되며, ZREVRANGE 명령을 이용하면 내림차순으로도 조회할 수 있습니다. 이러한 특성은 <b>순위 시스템, 리더보드, 시간 기반 데이터 처리</b>에 매우 적합합니다. 예를 들어 게임에서 사용자 점수를 Score로 저장하면, 상위 100명의 사용자 랭킹을 빠르게 조회할 수 있습니다. 또한 특정 시간 값을 Score로 저장하면 시간순 정렬이 필요한 로그 관리나 만료 관리 등에도 응용할 수 있습니다. 정렬된 셋 명령의 접두사는 Z입니다.</p>
+<h2>3-3. 리스트</h2>
+<p>리스트는 **이중 연결 리스트**로 구현 <b>Deque</b>(Double ended queue) 데이터 구조로 양 끝에서 입출력이 일어납니다. 첫 번째 요소와 마지막 요소의 조회 시간이 가장 빠르며 리스트의 저장된 데이터를 조회하는 시간이 가장 오래 걸립니다. 레디스를 공부하시는 분들은 <b>Deque</b> 자료구조 특성을 알고 있다고 가정하고 레디스 리스트 구조에 대한 특별한 설명은 생략하겠습니다.</p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/9151773de04e5c3b1d952f49.png" loading="lazy" width="560" height="245" /></span></figure>
+<p></p>
+<p><b>명령어: lpush(Left Push), rpush(Right Push)</b></p>
+<p>구현 최적화 (ziplist와의 통합)</p>
+<ul>
+<li>레디스는 작은 리스트의 경우 ziplist라는 특수 인코딩을 사용하여 메모리 효율성 최적화</li>
+<li>크기가 커지면 일반 이중 연결 리스트로 전환</li>
+<li>이러한 하이브리드 접근법은 작은 리스트의 메모리 사용량을 줄이면서도 큰 리스트의 작업 효율성 유지</li>
+</ul>
+<hr />
+<h2>4. 클라이언트</h2>
+<p>Redis 공식 홈페이지(<a href="http://redis.io/clients" rel="noopener noreferrer">redis.io/clients</a>)에 나오는 클라이언트 목록에는 Redisson이 직접적으로 <b>나열되어 있지 않습니다</b>. 하지만, 이건 <b>Redisson이 Redis 커뮤니티가 관리하는 공식 클라이언트가 아니라</b>, 가 만든 고급 Redis wrapper 라이브러리이기 때문입니다.</p>
+<p>Redis 공식 홈페이지에 등록된 클라이언트는 대부분 <b>Redis 커뮤니티가 직접 인정하거나 관리하는 저수준 클라이언트</b>입니다.Redisson은 <b>Lettuce나 Jedis 같은 저수준 Redis 클라이언트 위에 올라가는 고수준 클라이언트</b>입니다. Redisson은 <b>Netty 기반으로 직접 Redis와 통신</b>하지만, Redis core API만이 아니라 Java 친화적 객체까지 구현합니다.</p>
+<p>+) . <b>Netty</b>는 Java에서 <b>네트워크 서버나 클라이언트를 만들 때 사용하는 비동기 이벤트 기반 프레임워크</b></p>
+<p>Java에서는 Socket, ServerSocket, InputStream, OutputStream 같은 클래스를 사용해 네트워크 통신을 할 수 있죠. 하지만 <b>동기식 + 저수준 API라서</b> 다음과 같은 문제가 있어요:</p>
+<ul>
+<li>코드가 <b>복잡하고 버그가 많아지기 쉬움</b></li>
+<li>*성능이 낮고 확장성(동시성)**이 떨어짐</li>
+<li>직접 <b>스레드 관리</b>해야 해서 번거로움</li>
+</ul>
+<h2>📦 사용 예시: Redis 클라이언트</h2>
+<p>라이브러리 Netty 기반 여부 설명</p>
+<table>
+<tbody>
+<tr>
+<td><b>Redisson</b></td>
+<td>✅ Netty 기반</td>
+<td>Netty를 직접 사용해 Redis와 통신</td>
+</tr>
+<tr>
+<td><b>Lettuce</b></td>
+<td>✅ Netty 기반</td>
+<td>비동기/Reactive Redis 클라이언트</td>
+</tr>
+<tr>
+<td><b>Jedis</b></td>
+<td>❌ (Blocking I/O)</td>
+<td>전통적인 동기 방식 Redis 클라이언트</td>
+</tr>
+</tbody>
+</table>
+<p><b>참조:</b></p>
+<p><a href="https://jojoldu.tistory.com/418" rel="noopener noreferrer"><b>Jedis 보다 Lettuce 를 쓰자 - 향로님</b></a></p>
+<h2>5. 레디스 인코딩</h2>
+<p>레디스는 데이터를 효율적으로 저장하기 위해서 인코딩을 사용합니다.</p>
+<h2>5-1. 문자열 데이터 인코딩</h2>
+<p><b>tryObjectEncoding</b> 이라는 함수를 수행하여 가능한 적은 메모리를 사용하는 인코딩을 선택합니다. 인코딩 방식은 **REDIS_ENCODING_INT**와 <b>REDIS_ENCODING_RAW</b> 두 가지 방식이 있습니다.</p>
+<p>REDIS_ENCODING_INT 는 문자열(String) 값이 <b>정수형 문자열</b>이라면, Redis는 메모리를 아끼기 위해 long 타입 정수로 변환해서 저장하는 것을 의미합니다. 또한, 정수형 문자형이고 10,000보다 작은 숫자라면, 미리 <b>공유객체</b> 상수로 등록해 두어 같은 객체를 재사용합니다. 이렇게 하면 동일한 값을 가지는 데이터를 한 번만 저장하므로 메모리 낭비를 막을 수 있습니다.</p>
+<p>위의 기준에 부합하지 않으면 <b>REDIS_ENCODING_RAW</b> 으로 인코딩 됩니다.</p>
+<h3><b>의문:</b></h3>
+<p>문자열 1~4바이트이고 Long은 8바이트니까 문자열 저장이 더 이득이 아닌가? 왜 메모리를 아끼기 위해서 long으로 저장하지 모순 아닌가? 라고 생각할 수 있습니다. 그러나 Redis는 문자열을 문자열 그대로 저장하지 않기 때문에 long보다 메모리를 더 많이 사용합니다.</p>
+<p>Redis는 문자열을 단순한 C 언어의 char* 형태로 저장하지 않고, <b>SDS(Simple Dynamic String)</b> 라는 자체 구현한 문자열 구조로 관리합니다. char * 를 사용하였을 때의 문제점은 문자열 길이를 알기 위해선 항상 strlen() 같은 함수를 통해 <b>전체 순회</b>해야 합니다. 그래서 sdshdr라는 구조를 도입한 것입니다.</p>
+<pre class="cpp"><code>struct sdshdr {
+    int len;        // 현재 문자열 길이
+    int alloc;      // 할당된 버퍼 크기
+    char buf[];     // 실제 문자열 저장 공간
+};
+
+</code></pre>
+<p>예를 들어 문자열 "123"을 저장하면:</p>
+<ul>
+<li>문자열 길이: 3</li>
+<li>버퍼: 최소 3 + 1 (\\0)</li>
+<li>추가로 구조체 필드(len, alloc 등): 8B 이상</li>
+</ul>
+<p>이러면 문자열 "123" 하나에도 <b>10~20바이트</b> 이상이 필요합니다. 반면 정수는? Redis는 정수를 저장할 때 그냥 <b>C의 long 타입 (8바이트)</b> 으로 저장합니다.</p>
+<h2>5-2. 리스트 데이터 인코딩</h2>
+<p>리스트는 REDIS_ENCODING_ZIPLIST와 REDIS_ENCODING_LINKDLIST 중 선택합니다.</p>
+<ul>
+<li>REDIS_ENCODING_ZIPLIST (압축 리스트, 메모리 효율적)</li>
+<li>REDIS_ENCODING_LINKEDLIST (이중 연결 리스트, 빠른 삽입/삭제)</li>
+</ul>
+<p>그럼 어떤 기준으로 Redis는 둘 중 하나를 선택할까요? ****Redis는 리스트를 처음 만들 때 기본적으로 <b>압축 리스트(ziplist)</b> 인코딩을 사용합니다. 하지만 <b>다음 조건 중 하나라도 초과하면</b>, linkedlist로 자동 전환됩니다.</p>
+<p>기준 디폴트 값(redis.conf 파일에서 설정 가능)</p>
+<table>
+<tbody>
+<tr>
+<td>리스트에 저장된 <b>요소의 개수</b></td>
+<td>list-max-ziplist-entries = 512</td>
+</tr>
+<tr>
+<td>리스트에 저장된 <b>각 요소의 바이트 크기</b></td>
+<td>list-max-ziplist-value = 64 bytes</td>
+</tr>
+</tbody>
+</table>
+<p>REDIS_ENCODING_ZIPLIST 인코딩하면 메모리 효율적이니 무조건 좋다고 생각할 수 있지만, 압축하기 위해서 더 많은 CPU를 사용하고 탐색, 삽입, 삭제가 <b>linkedlist</b> 보다 느립니다. 그래서 큰 데이터나 많은 요소가 있는 경우에는 REDIS_ENCODING_LINKEDLIST로 인코딩하는 것입니다.</p>
+<h2>5-3. 셋 데이터 인코딩</h2>
+<p>위에서 말씀드렸다시피 레디스에서 셋 데이터는 해시 테이블 구조로 구현되어 있습니다.</p>
+<p>Redis의 Set 타입은 내부적으로 두 가지 인코딩 방식 중 하나로 저장됩니다:</p>
+<ul>
+<li>REDIS_ENCODING_INTSET (정수 집합)</li>
+<li>REDIS_ENCODING_HT (해시 테이블)</li>
+</ul>
+<p><b>정수만 저장된 작은 Set</b>이라면, Redis는 intset이라는 <b>압축된 정수 배열 구조</b>를 사용합니다.</p>
+<p>Set의 모든 값이 <b>정수 문자열</b>이거나 ****Set의 <b>요소 개수가 set-max-intset-entries</b> (기본값: 512) 이하이면 REDIS_ENCODING_INTSET 으로 인코딩 됩니다.</p>
+<pre class="cpp"><code>struct intset {
+    uint32_t encoding; // 16, 32, 64-bit 중 어떤 정수 타입인지
+    uint32_t length;   // 요소 개수
+    int8_t contents[]; // 정수 요소들
+}
+
+</code></pre>
+<p><b>일반 문자열이 포함되거나, 요소 개수가 많아지면</b> 자동으로 hashtable(해시 테이블) 구조로 전환됩니다. Set에 <b>문자열 값이 포함거나</b> Set의 요소 개수가 set-max-intset-entries 초과하면 REDIS_ENCODING_HT 으로 인코딩 됩니다. 해시 테이블 구조이기 때문에 REDIS_ENCODING_INTSET 메모리가 많이 들지만 검색, 삽입, 삭제가 (O(1))으로 빠르게 가능합니다.</p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

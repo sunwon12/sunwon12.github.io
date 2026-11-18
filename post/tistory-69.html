@@ -1,0 +1,110 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 완전탐색을 시도하려다가 numbers의 길이를 보고 시간초과를 직감하"><title>2개 이하로 다른 비트 / 자바 / 프로그래머스 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="2개 이하로 다른 비트 / 자바 / 프로그래머스 — 아무튼, 쓰기"><meta property="og:description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 완전탐색을 시도하려다가 numbers의 길이를 보고 시간초과를 직감하"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-69"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-69"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-04-14T11:37:41.000Z"><meta property="article:modified_time" content="2024-04-14T11:37:41.000Z"><meta property="article:section" content="알고리즘"><meta property="og:image" content="https://sunwon12.github.io/media/d86def77b591696fb82b6666.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"2개 이하로 다른 비트 / 자바 / 프로그래머스","description":"문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 완전탐색을 시도하려다가 numbers의 길이를 보고 시간초과를 직감하","datePublished":"2024-04-14T11:37:41.000Z","dateModified":"2024-04-14T11:37:41.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-69","inLanguage":"ko","image":["https://sunwon12.github.io/media/d86def77b591696fb82b6666.png"],"articleSection":"알고리즘"}</script></head><body><div id="root"><article><p>알고리즘</p><h1>2개 이하로 다른 비트 / 자바 / 프로그래머스</h1><p>정순원 · <time datetime="2024-04-14T11:37:41.000Z">2024-04-14</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<figure id="og_1713087637924"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/77885" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">프로그래머스</p>
+<p class="og-desc">코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요.</p>
+<p class="og-host">programmers.co.kr</p>
+</div>
+</a></figure>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/d86def77b591696fb82b6666.png" loading="lazy" width="886" height="1008" /></span></figure>
+<p></p>
+<h3> </h3>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<p>완전탐색을 시도하려다가 numbers의 길이를 보고 시간초과를 직감하여 완전탐색은 포기하였습니다.</p>
+<p>이런경우 규칙을 찾는 것이 중요합니다. 완전탐색으로 시간초과가 나는 경우 출제자들이 무조건 규칙을 만들어놓습니다.</p>
+<p>제가 찾은 규칙은 이렇습니다.</p>
+<p> </p>
+<p>1.  가장 끝에서 0인 숫자를 1로 바꾼다. 뒤에 숫자를 0으로 바꾼다.</p>
+<p>2. 0이 binary 맨 뒤에 있는 경우 0 -&gt; 1만 해준다.</p>
+<p>3. 0이 존재하지 않는 경우 1을 추가하고 기존 맨 앞 숫자를 1 -&gt; 0으로 바꿔준다.</p>
+<pre id="code_1713091694731" class="java"><code>import java.util.*;
+
+class Solution {
+    public long[] solution(long[] numbers) {
+
+        String[] ns = new String[numbers.length];
+        Long[] result = new Long[numbers.length];
+        
+        for(int i =0; i &lt; numbers.length; i++) {
+            ns[i] = Long.toBinaryString(numbers[i]);
+        }
+        
+        for(int i = 0; i &lt; numbers.length; i ++) {
+            int binaryIndex = ns[i].length()-1;
+            
+            if(ns[i].charAt(binaryIndex) == '0') {
+                 ns[i].charAt(binaryIndex) = "1";
+            } 
+            else {
+                while(ns[i].charAt(binaryIndex) != 0) {
+                    binaryIndex--; 
+                }
+                ns[i].charAt(binaryIndex) = "1";
+                ns[i].charAt(binaryIndex+1) = "0";
+            }
+            
+            result[i] = Long.parseLong(ns[i], 2);
+        }
+        
+        return result;
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/a202b4a3ac372b040a776888.png" loading="lazy" width="773" height="482" /></span></figure>
+<p></p>
+<h3> </h3>
+<p>charAt으로 String을 바꾸려고했지만,  <span><b>Java의 문자열은 변경할 수 없기 때문에 불가능합니다</b>. </span>charAt(index)<span>를 사용하여 문자에 새 값을 할당하여 문자를 직접 변경할 수는 없습니다. 대신 </span>StringBuilder<span>를 사용하거나 원하는 변경 내용으로 새 문자열을 구성해야 합니다.</span></p>
+<h3> </h3>
+<h3><span><b>2 번째 시도  </b></span></h3>
+<p> </p>
+<pre id="code_1713094107298" class="java"><code>import java.util.*;
+
+class Solution {
+    public long[] solution(long[] numbers) {
+        long[] result = new long[numbers.length];
+
+        for (int i = 0; i &lt; numbers.length; i++) {
+            String binary = Long.toBinaryString(numbers[i]);
+            StringBuilder sb = new StringBuilder(binary);
+
+            int lastZero = sb.lastIndexOf("0");
+            if (lastZero == binary.length() - 1) {
+                sb.setCharAt(lastZero, '1');
+            } else if (lastZero == -1) {
+                sb.insert(0, "1");
+                sb.setCharAt(1, '0');
+            } else {
+                sb.setCharAt(lastZero, '1');
+                sb.setCharAt(lastZero + 1, '0');
+            }
+
+            result[i] = Long.parseLong(sb.toString(), 2);
+        }
+
+        return result;
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/d768cd3d6a44dbec918707b2.png" loading="lazy" width="359" height="422" /></span></figure>
+<p></p>
+<h3> </h3>
+<p> </p>
+<p> </p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

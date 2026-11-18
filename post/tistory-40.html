@@ -1,0 +1,164 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="7785번: 회사에 있는 사람 첫째 줄에 로그에 기록된 출입 기록의 수 n이 주어진다. (2 ≤ n ≤ 106) 다음 n개의 줄에는 출입 기록이 순서대로 주어지며, 각 사람의 이름이 주어지고 &quot;enter&quot;나 &quot;leave&quot;가 주어진다. &quot;enter&quot;인 경우는 www.acmicpc.net "><title>[백준] 7785번 회사에 있는 사람 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준] 7785번 회사에 있는 사람 — 아무튼, 쓰기"><meta property="og:description" content="7785번: 회사에 있는 사람 첫째 줄에 로그에 기록된 출입 기록의 수 n이 주어진다. (2 ≤ n ≤ 106) 다음 n개의 줄에는 출입 기록이 순서대로 주어지며, 각 사람의 이름이 주어지고 &quot;enter&quot;나 &quot;leave&quot;가 주어진다. &quot;enter&quot;인 경우는 www.acmicpc.net "><link rel="canonical" href="https://sunwon12.github.io/post/tistory-40"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-40"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-03-25T06:01:16.000Z"><meta property="article:modified_time" content="2024-03-25T06:01:16.000Z"><meta property="article:section" content="알고리즘"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준] 7785번 회사에 있는 사람","description":"7785번: 회사에 있는 사람 첫째 줄에 로그에 기록된 출입 기록의 수 n이 주어진다. (2 ≤ n ≤ 106) 다음 n개의 줄에는 출입 기록이 순서대로 주어지며, 각 사람의 이름이 주어지고 \"enter\"나 \"leave\"가 주어진다. \"enter\"인 경우는 www.acmicpc.net ","datePublished":"2024-03-25T06:01:16.000Z","dateModified":"2024-03-25T06:01:16.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-40","inLanguage":"ko","articleSection":"알고리즘"}</script></head><body><div id="root"><article><p>알고리즘</p><h1>[백준] 7785번 회사에 있는 사람</h1><p>정순원 · <time datetime="2024-03-25T06:01:16.000Z">2024-03-25</time></p>            
+
+
+
+            <div class="contents_style"><figure id="og_1711345927445"><a href="https://www.acmicpc.net/problem/7785" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">7785번: 회사에 있는 사람</p>
+<p class="og-desc">첫째 줄에 로그에 기록된 출입 기록의 수 n이 주어진다. (2 ≤ n ≤ 106) 다음 n개의 줄에는 출입 기록이 순서대로 주어지며, 각 사람의 이름이 주어지고 "enter"나 "leave"가 주어진다. "enter"인 경우는</p>
+<p class="og-host">www.acmicpc.net</p>
+</div>
+</a></figure>
+<div>
+<div>
+<h2>문제</h2>
+</div>
+<div id="problem_description">
+<p>상근이는 세계적인 소프트웨어 회사 기글에서 일한다. 이 회사의 가장 큰 특징은 자유로운 출퇴근 시간이다. 따라서, 직원들은 반드시 9시부터 6시까지 회사에 있지 않아도 된다.</p>
+<p>각 직원은 자기가 원할 때 출근할 수 있고, 아무때나 퇴근할 수 있다.</p>
+<p>상근이는 모든 사람의 출입카드 시스템의 로그를 가지고 있다. 이 로그는 어떤 사람이 회사에 들어왔는지, 나갔는지가 기록되어져 있다. 로그가 주어졌을 때, 현재 회사에 있는 모든 사람을 구하는 프로그램을 작성하시오.</p>
+</div>
+</div>
+<div>
+<div>
+<h2>입력</h2>
+</div>
+<div id="problem_input">
+<p>첫째 줄에 로그에 기록된 출입 기록의 수 n이 주어진다. (2 ≤ n ≤ 106) 다음 n개의 줄에는 출입 기록이 순서대로 주어지며, 각 사람의 이름이 주어지고 "enter"나 "leave"가 주어진다. "enter"인 경우는 출근, "leave"인 경우는 퇴근이다.</p>
+<p>회사에는 동명이인이 없으며, 대소문자가 다른 경우에는 다른 이름이다. 사람들의 이름은 알파벳 대소문자로 구성된 5글자 이하의 문자열이다.</p>
+</div>
+</div>
+<div>
+<div>
+<h2>출력</h2>
+</div>
+<div id="problem_output">
+<p>현재 회사에 있는 사람의 이름을 사전 순의 역순으로 한 줄에 한 명씩 출력한다.</p>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<h2>예제 입력 1<span> </span>복사</h2>
+</div>
+<pre id="sample-input-1" class="properties"><code>4
+Baha enter
+Askar enter
+Baha leave
+Artem enter
+</code></pre>
+</div>
+<div>
+<div>
+<h2>예제 출력 1<span> </span>복사</h2>
+</div>
+<pre id="sample-output-1" class="ebnf"><code>Askar
+Artem</code></pre>
+</div>
+</div>
+</div>
+<p> </p>
+<h3><b>1 번째 코드 </b></h3>
+<pre id="code_1711346021614" class="java"><code>import java.util.*;
+import java.io.*;
+
+class Main {
+    public static void main(String[] args) throws IOException {
+        
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        int N = Integer.parseInt(br.readLine());
+        
+        ArrayList&lt;String&gt; enterList = new ArrayList&lt;String&gt;();
+        ArrayList&lt;String&gt; leaveList = new ArrayList&lt;String&gt;();
+        
+        for( int i = 0; i &lt; N; i++ ) {
+            String str = br.readLine();
+            String[] read = str.split(" ");
+            String name = read[0];
+            String status = read[1];
+            
+            if(status.equals("enter"))
+                enterList.add(name);
+            else if(status.equals("leave")) 
+                leaveList.add(name);
+        }
+        
+     ArrayList&lt;String&gt; result = new ArrayList&lt;String&gt;();
+
+        for(int i =0; i&lt; leaveList.size(); i++) {
+            for(int j =0; j&lt; enterList.size() ; j++) {
+                
+                if(leaveList.get(i).equals(enterList.get(j)))
+                    enterList.remove(j);
+            }
+        }
+        
+         Collections.sort(enterList);
+        
+        for(String s : enterList)
+            System.out.println(s);
+        }
+    }</code></pre>
+<p> </p>
+<p><b>문제점</b></p>
+<p><span>현재 구현 방식은 모든 </span>leaveList<span> 항목에 대해 </span>enterList<span>를 검색하므로, 최악의 경우 시간 복잡도는 O(n^2)가 됩니다. 이는 입력 사이즈가 클 경우 매우 비효율적입니다.</span></p>
+<p> </p>
+<p><b>해결법</b></p>
+<p>HashMap으로 상태 관리 <br />Key는 이름 Value는 상태 </p>
+<p> </p>
+<h3><b>2 번째 코드</b></h3>
+<pre id="code_1711346184600" class="java"><code>import java.util.*;
+import java.io.*;
+
+class Main {
+    public static void main(String[] args) throws IOException {
+        
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        int N = Integer.parseInt(br.readLine());
+        
+        // 사람의 최종 상태를 저장하기 위한 HashMap
+        HashMap&lt;String, String&gt; statusMap = new HashMap&lt;&gt;();
+        
+        for(int i = 0; i &lt; N; i++) {
+            String str = br.readLine();
+            String[] read = str.split(" ");
+            String name = read[0];
+            String status = read[1];
+            
+            statusMap.put(name, status);
+        }
+        
+        // 회사에 남아있는 사람들만 모으기
+        ArrayList&lt;String&gt; result = new ArrayList&lt;&gt;();
+        for(Map.Entry&lt;String, String&gt; entry : statusMap.entrySet()) {
+            if(entry.getValue().equals("enter")) {
+                result.add(entry.getKey());
+            }
+        }
+        
+        // 사전 순의 역순으로 정렬
+        Collections.sort(result, Collections.reverseOrder());
+        
+        // 결과 출력
+        for(String name : result) {
+            System.out.println(name);
+        }
+    }
+}</code></pre>
+<p><b> +) <span>entry라는 객체는 hashMap에 대한 key-value 쌍을 하나의 객체로 갖고 있어 getKey(), getValue() 메서드로 key와 value에 접근할 수 있도록 해준다.</span> </b></p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

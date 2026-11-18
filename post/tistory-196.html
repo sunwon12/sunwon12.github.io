@@ -1,0 +1,83 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G5알고리즘: 구현(괄호)풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/2504 #문제 풀이 괄호문제가 보면 스택문제임을 깨달아야 한다. 근데 평상시 만났던 괄호가 올바른지 검사하는 문제가 아니라 괄호의 값을 계산하는 문제이"><title>[백준 2504] 괄호의 값 / 자바 / 구현(괄호) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 2504] 괄호의 값 / 자바 / 구현(괄호) — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G5알고리즘: 구현(괄호)풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/2504 #문제 풀이 괄호문제가 보면 스택문제임을 깨달아야 한다. 근데 평상시 만났던 괄호가 올바른지 검사하는 문제가 아니라 괄호의 값을 계산하는 문제이"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-196"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-196"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-08-02T07:52:39.000Z"><meta property="article:modified_time" content="2024-08-02T07:52:39.000Z"><meta property="article:section" content="알고리즘/구현"><meta property="og:image" content="https://sunwon12.github.io/media/8ee790658006429edc2374a5.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 2504] 괄호의 값 / 자바 / 구현(괄호)","description":"#문제 레벨: G5알고리즘: 구현(괄호)풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/2504 #문제 풀이 괄호문제가 보면 스택문제임을 깨달아야 한다. 근데 평상시 만났던 괄호가 올바른지 검사하는 문제가 아니라 괄호의 값을 계산하는 문제이","datePublished":"2024-08-02T07:52:39.000Z","dateModified":"2024-08-02T07:52:39.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-196","inLanguage":"ko","image":["https://sunwon12.github.io/media/8ee790658006429edc2374a5.png"],"articleSection":"알고리즘/구현"}</script></head><body><div id="root"><article><p>알고리즘/구현</p><h1>[백준 2504] 괄호의 값 / 자바 / 구현(괄호)</h1><p>정순원 · <time datetime="2024-08-02T07:52:39.000Z">2024-08-02</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G5<br />알고리즘: 구현(괄호)</b><br /><b>풀이시간: 1시간<br />힌트 참조 유무: 유</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/2504" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/2504</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/8ee790658006429edc2374a5.png" loading="lazy" width="1052" height="1217" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p> </p>
+<p>괄호문제가 보면 스택문제임을 깨달아야 한다. 근데 평상시 만났던 괄호가 올바른지 검사하는 문제가 아니라 괄호의 값을 계산하는 문제이다. 바로 문제 설명하겠다.</p>
+<p>( ()  () )    &lt;----  이건 2x(2+2)  = 8 이지 않은가 </p>
+<p>가장 안쪽에 있느 ()는 원래 2이다. 그런데 우린 () 앞에 (가 있었으므로 4라고 칠 거다.  그 옆에 있는 ()도 4라고 치자. 그럼 답이 8이 나오지 않은가?</p>
+<p>이게 어떻게 이렇게 될 수 있을까? <b>분배법칙</b> 때문에 그렇다. <span><b>( ()  () ) </b><span><b> 는 (()) (()) 와 같다. 즉,</b>  <b>2x(2+2)  이나 (2x2 + 2x2)는 같다. </b>그러니 우리는 ' ) '를 만나기 전 '<b> ( '이것들을 임시값 x2로 생각한다.</b> )를 만났는데 배열에서 바로직전이 '(' 이라면, 임시값을 답에 더해주고 임시값은 2로 나눠준다. 왜냐하면 )를 만나서 (를 스택에서 빼줄테니 나누기 2를 해주는 것이 맞다. )를 만났는데 배열 바로 직전이 (가 아니라면 그냥 스택에서 (를 빼주고 2로 나눠준다.  </span></span></p>
+<p><span>( ()  () ) <span> 로 예시들어보겠다. &amp;&amp; temp = 1 로 시작<br /></span></span></p>
+<p><span><span>(                         &lt;---- <b>temp: 1*2 = 2  그리고 스택에 넣음                                         </b>stack: (<br />( (                       &lt;---- temp 2*2 = 4 그리고 스택에 넣음 <b>                                          </b>stack: ( (<br /></span></span><span><span>( ( )                    &lt;------ <b>ans += 4  그리고 스택에 '('를 뺌 그리고 temp: 4/2 =2         </b>stack: ( <br />( ( )  (                 &lt;------- temp 2*2 = 4 그리고 스택에 넣음                                        stack: ( (<br /><span>( ( )  ()              &lt;------ ans += 4  그리고 스택에 '('를 뺌 그리고 temp: 4/2 =2             stack: ( <br /><span>( ( )  ()  )           <span> </span></span>&lt;------<b> 스택에 '('를 뺌 그리고 temp: 2/2 =1                                       </b>stack: </span></span></span></p>
+<p><span><span> 최종 ans : 8</span></span></p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1722584115507" class="java"><code>import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.Stack;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        char[] arr = br.readLine().toCharArray();
+        int ans=0;
+        int tmp=1;
+        Stack&lt;Character&gt; stack = new Stack&lt;&gt;();
+        // (x+y)z = zx+zy
+        for(int i=0;i&lt;arr.length;i++){
+            if(arr[i]=='('){
+                stack.add(arr[i]);
+                tmp *= 2;
+            } else if(arr[i]=='['){
+                stack.add(arr[i]);
+                tmp *= 3;
+            }else if(arr[i]==')'){
+                if(stack.isEmpty() || stack.peek()!='('){
+                    ans=0;
+                    break;
+                }
+                if(arr[i-1]=='('){
+                    ans+=tmp;
+                }
+                stack.pop();
+                tmp/=2;
+            }else if(arr[i]==']'){
+                if(stack.isEmpty() || stack.peek()!='['){
+                    ans=0;
+                    break;
+                }
+                if(arr[i-1]=='['){
+                    ans+=tmp;
+                }
+                stack.pop();
+                tmp/=3;
+            }
+        }
+        if(!stack.isEmpty()){
+            ans=0;
+        }
+        System.out.println(ans);
+    }
+}</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

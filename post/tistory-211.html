@@ -1,0 +1,126 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: P4알고리즘: dfs풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/11400 #문제 풀이 가장 쉬운 방법은 모든 단절선을 끊어보고 dfs 여러번을 통해 트리의 개수가 2개이상인지 세어보는 것이다. 그러나 입력제한을 보면 시간"><title>[백준 11400] 단절선 / 자바 / dfs ** — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 11400] 단절선 / 자바 / dfs ** — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: P4알고리즘: dfs풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/11400 #문제 풀이 가장 쉬운 방법은 모든 단절선을 끊어보고 dfs 여러번을 통해 트리의 개수가 2개이상인지 세어보는 것이다. 그러나 입력제한을 보면 시간"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-211"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-211"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-08-12T01:46:30.000Z"><meta property="article:modified_time" content="2024-08-12T01:46:30.000Z"><meta property="article:section" content="알고리즘/DFS"><meta property="og:image" content="https://sunwon12.github.io/media/f2fa2db2be110b0c9385ca9c.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 11400] 단절선 / 자바 / dfs **","description":"#문제 레벨: P4알고리즘: dfs풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/11400 #문제 풀이 가장 쉬운 방법은 모든 단절선을 끊어보고 dfs 여러번을 통해 트리의 개수가 2개이상인지 세어보는 것이다. 그러나 입력제한을 보면 시간","datePublished":"2024-08-12T01:46:30.000Z","dateModified":"2024-08-12T01:46:30.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-211","inLanguage":"ko","image":["https://sunwon12.github.io/media/f2fa2db2be110b0c9385ca9c.png"],"articleSection":"알고리즘/DFS"}</script></head><body><div id="root"><article><p>알고리즘/DFS</p><h1>[백준 11400] 단절선 / 자바 / dfs **</h1><p>정순원 · <time datetime="2024-08-12T01:46:30.000Z">2024-08-12</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: P4<br />알고리즘: dfs</b><br /><b>풀이시간: 1시간<br />힌트 참조 유무: 유</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/11400" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/11400</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/f2fa2db2be110b0c9385ca9c.png" loading="lazy" width="1061" height="1007" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p>가장 쉬운 방법은 모든 단절선을 끊어보고 dfs 여러번을 통해 트리의 개수가 2개이상인지 세어보는 것이다. 그러나 입력제한을 보면 시간초과가 날 것을 직감할 수 있다.<br /><br /></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/0e565c4844512061f5c88409.png" loading="lazy" width="474" height="325" /></span></figure>
+<p></p>
+<p><b>문제의 해결법은 노드를 처음 발견했을 때의 순서와 만남의 가중치를 이용해 푸는 것이다</b>. 처음 방문한 노드라면 처음 발견했을 때의 변수와 만남의 가중치에 <span>발견한 순서를<span> 부여해준다. 만약 처음 방문한 게 아니라면 </span></span> </p>
+<p>1를 시작으로 탐색했을 때 1 -&gt; 4 -&gt; 5  -&gt; 6(1에 의해) -&gt; 7 -&gt; 2 -&gt; 3이렇게 정점을 탐색하는 것이다. <b>근데 우리가 중요한 건 간선을 탐색하는 거다. 간선을 탐색하는 건 dfs를 통해 직접 연결된 노드를 방문하는 것이 아니라 이미 방문한 흔적이 있는 노드라면 그 노드의 값을 참조하는 게 간선을 따라 탐색하는 거다. </b>보면 우리 7개의 정점을 방문했지만 8개의 간선을 탐색했다고 <b>치는 거다</b>. 했다고 치는 방식은 다음 노드를 뽑기는 하되 그 다음 노드로 dfs를 넘기는 게 아니라 다른 일을 처리하는 것이다.  </p>
+<p> </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/d8fb12fc4dd8b578e679f540.png" loading="lazy" width="534" height="377" /></span></figure>
+<p></p>
+<p>왼쪽 숫자는 처음 발견한 순서값이고 오른쪽 숫자는 만남의 가중치이다. 순서대로 탐색하게 된다면 1 -&gt; 5 - &gt; 4 순서대로 탐색할 것이다. </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/8898761d787505d2a26dfc4f.png" loading="lazy" width="552" height="346" /></span></figure>
+<p></p>
+<p><b>이제 4 -&gt;1를 가려고 하는데 1이 이미 방문한 노드이다.</b> 그래서 1이 처음 발견했을 때의 순서와 4의 가중치를 비교한다. 1과 3중 작은 값은 1이니 노드 4의 가중치를 1로 바꿔준 후 리턴해준다. </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/f3a05707c9d0670ed952fa0d.png" loading="lazy" width="545" height="321" /></span></figure>
+<p></p>
+<p>1-&gt; 5 -&gt; 4의 탐색이 끝났다. 탐색이 끝났으니 남은 dfs 코드를 처리하기 위해 다시 이전 노드들로 복귀하여 처리해줄 것들을 처리해준다. 노드4의 이전 노드인 5로 돌아가 4가 리턴해준 노드4의 가중치와 자신의 가중치를 비교해준다.  만약 리턴해준 노드4의 가중치가 더 컸다면 절단선 배열에 추가했을 것이다. 그러나 자신의 가중치가 더 크니 그냥 넘어간다. 리턴받은 노드 4의 가중치와 자신의 가중치 중 작은 값을 자신의 가중치로 설정해준다. 노드 5의 가중치는 1이 되고 리턴해준다. </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/fa74042bd3a9907101e8dcda.png" loading="lazy" width="562" height="312" /></span></figure>
+<p></p>
+<p>다시 5의 이전 노드인 1로 돌아가 노드1의 가중치와 노드 5의 가중치를 비교한다. 1과 1은 똑같으므로  절단선 배열에 추가하지 않는다. 1과 1 중 작은 값인 1로 노드1의 가중치는 1이 된다. 이렇게 노드1에서 시작한  첫 번째 for문이 끝났다 두 번째 for 문은 노드6으로 간다.</p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/fa903f570136b24f3a1c70a8.png" loading="lazy" width="626" height="417" /></span></figure>
+<p></p>
+<p>노드 6으로 간 후 끝까지 탐색하게 되면 6 -&gt; 7 -&gt; 2 -&gt; 3 순서대로 탐색하게 되면서 처음발견한 순서와 가중치를 부여할 것이다.</p>
+<p> </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/6df0ee46324e66a55903245e.png" loading="lazy" width="576" height="541" /></span></figure>
+<p></p>
+<p><span><span> </span>자 이제 3에서 7로 가려했더니 7이 이미 방문한 노드여서 1-5-4 싸이클을 만났을 때처럼 가중치가 바뀌는 과정이 일어난다. 이렇게 7까지 복귀를 했다. 이제 6으로 복귀할 차례이다. </span></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/e9561b00a5ce20ddd22a1f77.png" loading="lazy" width="541" height="410" /></span></figure>
+<p></p>
+<p>어머.  노드6으로 복귀 하고 노드 7 dfs에서 리턴해준 노드 7의 가중치인 5가 노드6의 가중치인 4보다 크다. 드디어 절단선을 찾았다.<b> 절단선 배열에  (6-7)을 추가해준다.</b> 가중치 5와 4중 4가 더 작으니 노드6의 가중치는 똑같이 4이다. </p>
+<p> </p>
+<p>노드 1로 복귀하고 나서 노드6 dfs에서 리턴해준 노드 6의 가중치와 비교하면 4와 1이므로 (1-6)도 절단선 배열에 추가해준다.</p>
+<p> </p>
+<p><b>이렇게 dfs가 모두 끝나고 배열에  (6-7),  (1-6)  두 개의 답이 도출됐다.</b></p>
+<p> </p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1723421252313" class="java"><code>import java.io.*;
+import java.util.*;
+
+public class Main {
+    static int V, E;
+    static ArrayList&lt;ArrayList&lt;Integer&gt;&gt; graph;
+    static int[] discovered;
+    static ArrayList&lt;int[]&gt; bridges;
+    static int counter = 0;
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        V = Integer.parseInt(st.nextToken());
+        E = Integer.parseInt(st.nextToken());
+
+        graph = new ArrayList&lt;&gt;();
+        for (int i = 0; i &lt;= V; i++) {
+            graph.add(new ArrayList&lt;&gt;());
+        }
+
+        for (int i = 0; i &lt; E; i++) {
+            st = new StringTokenizer(br.readLine());
+            int a = Integer.parseInt(st.nextToken());
+            int b = Integer.parseInt(st.nextToken());
+            graph.get(a).add(b);
+            graph.get(b).add(a);
+        }
+
+        discovered = new int[V + 1];
+        bridges = new ArrayList&lt;&gt;();
+
+        dfs(1, 0);
+
+        Collections.sort(bridges, (a, b) -&gt; {
+            if (a[0] == b[0]) return a[1] - b[1];
+            return a[0] - b[0];
+        });
+
+        System.out.println(bridges.size());
+        for (int[] bridge : bridges) {
+            System.out.println(bridge[0] + " " + bridge[1]);
+        }
+    }
+
+    static int dfs(int node, int parent) {
+        discovered[node] = ++counter;
+        int ret = discovered[node];
+
+        for (int next : graph.get(node)) {
+            if (next == parent) continue;
+            if (discovered[next] == 0) {
+                int subtree = dfs(next, node);
+                if (subtree &gt; discovered[node]) {
+                    bridges.add(new int[]{Math.min(node, next), Math.max(node, next)});
+                }
+                ret = Math.min(ret, subtree);
+            } else {
+                ret = Math.min(ret, discovered[next]);
+            }
+        }
+
+        return ret;
+    }
+}</code></pre>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

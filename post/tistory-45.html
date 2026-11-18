@@ -1,0 +1,77 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 아이디어: 그리드 / 현재 상황 속에서 최적인 해 구하기 정렬하지 않"><title>항하99 TIL 3일차(바탕화면 정리/프로그래머스) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="항하99 TIL 3일차(바탕화면 정리/프로그래머스) — 아무튼, 쓰기"><meta property="og:description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 아이디어: 그리드 / 현재 상황 속에서 최적인 해 구하기 정렬하지 않"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-45"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-45"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-03-28T13:28:57.000Z"><meta property="article:modified_time" content="2024-03-28T13:28:57.000Z"><meta property="article:section" content="알고리즘"><meta property="og:image" content="https://sunwon12.github.io/media/23dc32ff52bff38de298814d.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"항하99 TIL 3일차(바탕화면 정리/프로그래머스)","description":"문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 아이디어: 그리드 / 현재 상황 속에서 최적인 해 구하기 정렬하지 않","datePublished":"2024-03-28T13:28:57.000Z","dateModified":"2024-03-28T13:28:57.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-45","inLanguage":"ko","image":["https://sunwon12.github.io/media/23dc32ff52bff38de298814d.png"],"articleSection":"알고리즘"}</script></head><body><div id="root"><article><p>알고리즘</p><h1>항하99 TIL 3일차(바탕화면 정리/프로그래머스)</h1><p>정순원 · <time datetime="2024-03-28T13:28:57.000Z">2024-03-28</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제                    </b></span></h3>
+<figure id="og_1711632496344"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/161990" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">프로그래머스</p>
+<p class="og-desc">코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요.</p>
+<p class="og-host">programmers.co.kr</p>
+</div>
+</a></figure>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/23dc32ff52bff38de298814d.png" loading="lazy" width="741" height="536" /></span></figure>
+<figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/0012d2af11f9ca942235cbc2.png" loading="lazy" width="750" height="648" /></span></figure>
+<figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/3607032cd6072ebed481ecaf.png" loading="lazy" width="733" height="523" /></span></figure>
+<figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/782c1054b6c237073395e1b2.png" loading="lazy" width="747" height="605" /></span></figure>
+<figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/b3b1ac4b9095cbc872af8218.png" loading="lazy" width="740" height="580" /></span></figure>
+<figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/5778bbf4fd25604ebc5ff9f9.png" loading="lazy" width="749" height="298" /></span></figure>
+<p></p>
+<h3> </h3>
+<h3> </h3>
+<h3><span><b>1 번째 시도                            </b></span></h3>
+<p> </p>
+<p><b>아이디어: </b><b>그리드 / 현재 상황 속에서 최적인 해 구하기</b></p>
+<ul>
+<li>정렬하지 않은 배열을 다 돈다.</li>
+<li>x1,y1의 최솟값을 구하고 x2,y2의 최댓값을 업데이트 해간다.</li>
+</ul>
+<pre class="arduino"><code>import java.util.*;
+
+class Solution {
+    public int[] solution(String[] wallpaper) {
+        int height = wallpaper.length;
+        int width = wallpaper[0].length();
+
+        int lux = Integer.MAX_VALUE;
+        int luy = Integer.MAX_VALUE;
+        int rdx = Integer.MIN_VALUE;
+        int rdy = Integer.MIN_VALUE;
+
+        for(int i =0; i&lt;height; i++) {
+            for(int j=0; j &lt; width; j++) {
+                if(wallpaper[i].charAt(j) == '#') {
+                 lux =  Math.min(lux, i); 
+                 luy =   Math.min(luy, j);
+                 rdx =   Math.max(rdx, i);
+                 rdy =   Math.max(rdy, j);
+                }
+            }
+        }
+
+        int[] answer = {lux, luy, rdx+1, rdy+1};
+        return answer;
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/631b2a35f974d2c7db019fd0.png" loading="lazy" width="385" height="604" /></span></figure>
+<p></p>
+<p><b>한 방에 성공했다!</b></p>
+<p><b>오늘도 어김없이 성공했을지라도 다른 사람의 코드를 보며 배울 점을 더 얻어가겠다.</b></p>
+<p>그럴려고 했지만 다른 사람의 풀이도 다 나와 같고 특별한 풀이가 안 보여서 이번 문제는 이쯤으로 넘어가겠다.</p>
+<p><b>+) 이번 문제가 그리드 알고리즘이 맞나?</b></p>
+<p><b>그리드 알고리즘이란 어떤 문제에 대해서 탐욕적으로 즉 "현재 상황에서 지금 당장 좋은 것만 고르는 방법"으로 문제를 해결하는 방법</b>이다. for문을 돌면서 최솟값과 최댓값을 찾음으로 그리드 알고리즘 문제라고 명했다. 이 문제가 그리드 알고리즘 문제인지 정확한 기준이 안세워진다.</p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

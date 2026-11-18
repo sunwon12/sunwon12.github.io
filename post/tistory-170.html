@@ -1,0 +1,110 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G4알고리즘: dfs 풀이시간: 1시간힌트 참조 유무: https://www.acmicpc.net/problem/1707 #문제 풀이 이분 그래프가 뭔지 모르는 분들을 위해 설명하겠다. 형식상, 이분그래프의 정의를 먼저 보자면 &quot;모든 꼭짓점을 빨강과 파랑으로 색칠하되, 모"><title>[백준 1707] 이분 그래프 / 자바 / dfs — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 1707] 이분 그래프 / 자바 / dfs — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G4알고리즘: dfs 풀이시간: 1시간힌트 참조 유무: https://www.acmicpc.net/problem/1707 #문제 풀이 이분 그래프가 뭔지 모르는 분들을 위해 설명하겠다. 형식상, 이분그래프의 정의를 먼저 보자면 &quot;모든 꼭짓점을 빨강과 파랑으로 색칠하되, 모"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-170"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-170"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-07-13T06:55:44.000Z"><meta property="article:modified_time" content="2024-07-13T06:55:44.000Z"><meta property="article:section" content="알고리즘/DFS"><meta property="og:image" content="https://sunwon12.github.io/media/e3604cbb8118192a177527a8.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 1707] 이분 그래프 / 자바 / dfs","description":"#문제 레벨: G4알고리즘: dfs 풀이시간: 1시간힌트 참조 유무: https://www.acmicpc.net/problem/1707 #문제 풀이 이분 그래프가 뭔지 모르는 분들을 위해 설명하겠다. 형식상, 이분그래프의 정의를 먼저 보자면 \"모든 꼭짓점을 빨강과 파랑으로 색칠하되, 모","datePublished":"2024-07-13T06:55:44.000Z","dateModified":"2024-07-13T06:55:44.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-170","inLanguage":"ko","image":["https://sunwon12.github.io/media/e3604cbb8118192a177527a8.png"],"articleSection":"알고리즘/DFS"}</script></head><body><div id="root"><article><p>알고리즘/DFS</p><h1>[백준 1707] 이분 그래프 / 자바 / dfs</h1><p>정순원 · <time datetime="2024-07-13T06:55:44.000Z">2024-07-13</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G4<br />알고리즘: dfs </b><br /><b>풀이시간: 1시간<br />힌트 참조 유무:</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/1707" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/1707</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/e3604cbb8118192a177527a8.png" loading="lazy" width="1067" height="1131" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p>이분 그래프가 뭔지 모르는 분들을 위해 설명하겠다. </p>
+<p>형식상, 이분그래프의 정의를 먼저 보자면  "<span>모든<span> </span></span><a href="https://ko.wikipedia.org/wiki/%EA%BC%AD%EC%A7%93%EC%A0%90" rel="noopener noreferrer">꼭짓점</a><span>을 빨강과 파랑으로 색칠하되, 모든 변이 빨강과 파랑 꼭짓점을 포함하도록 색칠할 수 있는<span> </span></span><a href="https://ko.wikipedia.org/wiki/%EA%B7%B8%EB%9E%98%ED%94%84" rel="noopener noreferrer">그래프</a><span>이다.".</span></p>
+<p><span><span>그림으로 더 쉽게 이해해보겠다.<br />1노드를 빨간색이라고 하면 그에 인접한 노드들은 모두 블루여야 한다.</span></span></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/983999c6479fdeeeec1041bc.png" loading="lazy" width="344" height="342" /></span></figure>
+<p></p>
+<p> </p>
+<p>그렇다면 3번 노드는 블루이기 떄문에 3번 노드에 인접한 노드들은 모두 레드여야 한다.</p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/dc6060f5709198ea433a4c18.png" loading="lazy" width="393" height="495" /></span></figure>
+<p></p>
+<p>만약 아래 그림과 같이 4번 노드가 b라면, 3번 4번이 인접한데 같은 색상이므로 이분 그래프가 아니다.</p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/0a071d945548761c1f837426.png" loading="lazy" width="391" height="500" /></span></figure>
+<p></p>
+<p>이제 이해가 되는가?</p>
+<p> </p>
+<p>그러면 우리가 코드로 해줄일은 명확하다.</p>
+<p><b>1. 노드의 색이 없다면 부여하면서 방문한다.</b><br /><b>2. 방문노드의 인접노드들의  색깔을 검사한다. </b><br /><b>   2- 1 인접노드와 방문노드의 색이 같다면 false</b><br /><b>   2- 2 색이 없다면 1번부터 반복한다.</b><br /><br /></p>
+<p><b>+) 주의해야 할 점</b><br />위 그래프가 연결그래프라면 dfs 시작점을 하나로  잡으면 모든 노드를 탐색 가능하다. 만약 {1} {2,3,4,5} 이렇게 되어있다면 노드1만 탐색하고 2,3,4,5에 색을 부여하지 못한다. </p>
+<p>문제에서 위 그래프가 연결그래프라고 말한적이 없기 때문에 우리는 모든 노드를 순회하면 dfs()를 호출해야 한다 </p>
+<p> </p>
+<p> </p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1720853442868" class="java"><code>import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.StringTokenizer;
+
+public class Main {
+    static boolean ans;
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        int n = Integer.parseInt(br.readLine());
+
+        for (int i = 0; i &lt; n; i++) {
+            StringTokenizer st = new StringTokenizer(br.readLine());
+            int nodeN = Integer.parseInt(st.nextToken());
+            int lineN = Integer.parseInt(st.nextToken());
+            ArrayList&lt;ArrayList&lt;Integer&gt;&gt; graph = new ArrayList&lt;&gt;();
+            for (int k = 0; k &lt;= nodeN; k++) {
+                graph.add(new ArrayList&lt;Integer&gt;());
+            }
+            int[] color = new int[nodeN + 1];
+
+            for (int j = 0; j &lt; lineN; j++) {
+                StringTokenizer st1 = new StringTokenizer(br.readLine());
+                int start = Integer.parseInt(st1.nextToken());
+                int end = Integer.parseInt(st1.nextToken());
+                graph.get(start).add(end);
+                graph.get(end).add(start);
+            }
+            ans = true;
+
+            // 모든 정점을 탐색하며 방문되지 않은 정점에서 DFS 시작
+            for (int node = 1; node &lt;= nodeN; node++) {
+                if (color[node] == 0) {
+                    dfs(graph, color, node, 1);
+                }
+            }
+
+            if (ans) {
+                System.out.println("YES");
+            } else {
+                System.out.println("NO");
+            }
+        }
+    }
+
+    static void dfs(ArrayList&lt;ArrayList&lt;Integer&gt;&gt; graph, int[] colors, int now, int color) {
+        colors[now] = color;
+        ArrayList&lt;Integer&gt; nexts = graph.get(now);
+
+        for (int next : nexts) {
+            if (colors[next] == colors[now]) {
+                ans = false;
+                return; // 이분 그래프가 아님을 확인한 경우 더 이상 탐색하지 않음
+            }
+
+            if (colors[next] == 0) {
+                dfs(graph, colors, next, 3 - color);
+            }
+        }
+    }
+}</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

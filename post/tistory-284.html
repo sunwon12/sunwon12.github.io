@@ -1,0 +1,103 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G1알고리즘: dp(팰린드롬)풀이시간: 힌트 참조 유무: https://www.acmicpc.net/problem/1509 #문제 풀이 팰린드롬 문자열의 정의: 처음 ~ 끝으로 읽으나 끝 ~ 처음으로 읽으나 같은 문자열 1. 팰린드롬 판별 배열palindrom[i][j]("><title>[백준 1509] 팰린드롬 분할 / 자바 / dp(팰린드롬) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 1509] 팰린드롬 분할 / 자바 / dp(팰린드롬) — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G1알고리즘: dp(팰린드롬)풀이시간: 힌트 참조 유무: https://www.acmicpc.net/problem/1509 #문제 풀이 팰린드롬 문자열의 정의: 처음 ~ 끝으로 읽으나 끝 ~ 처음으로 읽으나 같은 문자열 1. 팰린드롬 판별 배열palindrom[i][j]("><link rel="canonical" href="https://sunwon12.github.io/post/tistory-284"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-284"><meta property="og:type" content="article"><meta property="article:published_time" content="2025-02-06T13:43:50.000Z"><meta property="article:modified_time" content="2025-02-06T13:43:50.000Z"><meta property="article:section" content="알고리즘/DP"><meta property="og:image" content="https://sunwon12.github.io/media/364bed627a1533b4fb9dd865.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 1509] 팰린드롬 분할 / 자바 / dp(팰린드롬)","description":"#문제 레벨: G1알고리즘: dp(팰린드롬)풀이시간: 힌트 참조 유무: https://www.acmicpc.net/problem/1509 #문제 풀이 팰린드롬 문자열의 정의: 처음 ~ 끝으로 읽으나 끝 ~ 처음으로 읽으나 같은 문자열 1. 팰린드롬 판별 배열palindrom[i][j](","datePublished":"2025-02-06T13:43:50.000Z","dateModified":"2025-02-06T13:43:50.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-284","inLanguage":"ko","image":["https://sunwon12.github.io/media/364bed627a1533b4fb9dd865.png"],"articleSection":"알고리즘/DP"}</script></head><body><div id="root"><article><p>알고리즘/DP</p><h1>[백준 1509] 팰린드롬 분할 / 자바 / dp(팰린드롬)</h1><p>정순원 · <time datetime="2025-02-06T13:43:50.000Z">2025-02-06</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨:  G1<br />알고리즘:  dp(팰린드롬)</b><br /><b>풀이시간: <br />힌트 참조 유무:</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/1509" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/1509</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/364bed627a1533b4fb9dd865.png" loading="lazy" width="2336" height="2368" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span><span><b></b></span></h2>
+<p><b>팰린드롬 문자열의 정의</b>: 처음 ~ 끝으로 읽으나 끝 ~ 처음으로 읽으나 같은 문자열</p>
+<p>1. 팰린드롬 판별 배열palindrom[i][j](i ~ j까지 팰린드롬인지)을 저장한다.</p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/b4f0efdc0f773a1ff27a5997.png" loading="lazy" width="318" height="264" /></span></figure>
+<p></p>
+<p> </p>
+<p>2. 이중 for 문을 돌며 dp[i]값을 저장한다. dp[i] =1 ~ i까지 탐색했을 때 최소 팰린드롬 문자열의 조합 </p>
+<p><b>예시)</b></p>
+<p><b>초기화:</b><br />dp[0] = 0, dp[1~4] = MAX</p>
+<p><b>end = 1 ("A" 까지):</b><br />start = 1: "A"는 팰린드롬<br />dp[1] = min(MAX, dp[0] + 1) = min(MAX, 0 + 1) = 1<br />dp: [0, 1, MAX, MAX, MAX]<br /><br /><b>end = 2 ("AB" 까지):</b><br />start = 1: "AB"는 팰린드롬 아님<br />start = 2: "B"는 팰린드롬<br />dp[2] = min(MAX, dp[1] + 1) = min(MAX, 1 + 1) = 2<br />dp: [0, 1, 2, MAX, MAX]<br /><br /><b>end = 3 ("ABB" 까지):</b><br />start = 1: "ABB"는 팰린드롬 아님<br />start = 2: "BB"는 팰린드롬<br />dp[3] = min(MAX, dp[1] + 1) = min(MAX, 1 + 1) = 2<br />start = 3: "B"는 팰린드롬<br />dp[3] = min(2, dp[2] + 1) = min(2, 2 + 1) = 2<br />dp: [0, 1, 2, 2, MAX]<br /><br /><b>end = 4 ("ABBA" 까지):</b><br />start = 1: "ABBA"는 팰린드롬<br />dp[4] = min(MAX, dp[0] + 1) = min(MAX, 0 + 1) = 1<br />start = 2: "BBA"는 팰린드롬 아님<br />start = 3: "BA"는 팰린드롬 아님<br />start = 4: "A"는 팰린드롬<br />dp[4] = min(1, dp[3] + 1) = min(1, 2 + 1) = 1<br />dp: [0, 1, 2, 2, 1]</p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1738849160975" class="java"><code>import java.io.*;
+import java.util.Arrays;
+
+public class Main {
+   static String str;
+   static int size;
+   static boolean[][] palindrome;
+   static int[] dp;
+   
+   public static void main(String[] args) throws IOException {
+       BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+       BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
+       
+       str = br.readLine();
+       size = str.length();
+       palindrome = new boolean[size + 1][size + 1];
+       dp = new int[size + 1];
+       
+       checkPalindrome();
+       setDP();
+       
+       bw.write(String.valueOf(dp[size]));
+       bw.flush();
+       bw.close();
+       br.close();
+   }
+   
+   // DP[i]는 0~i까지의 문자열에서 만들 수 있는 팰린드롬 분할의 최소 개수
+   static void setDP() {
+       Arrays.fill(dp, Integer.MAX_VALUE);
+       dp[0] = 0;
+       
+       // end: 현재 문자열의 끝 위치
+       // start: 팰린드롬 시작 위치 
+       for (int end = 1; end &lt;= size; end++) {
+           for (int start = 1; start &lt;= end; start++) {
+               // start부터 end까지가 팰린드롬이면
+               if (palindrome[start][end]) {
+                   // start-1까지의 최소 분할 횟수 + 현재 팰린드롬(1개)
+                   dp[end] = Math.min(dp[end], dp[start - 1] + 1);
+               }
+           }
+       }
+   }
+   
+   // i~j 길이의 문자열이 팰린드롬인지를 판단하는 메소드
+   static void checkPalindrome() {
+       for (int i = 1; i &lt;= size; i++) {
+           for (int j = i; j &lt;= size; j++) {
+               boolean isSame = true;
+               int from = i - 1;
+               int to = j - 1;
+               
+               while (from &lt;= to) {
+                   if (str.charAt(from++) != str.charAt(to--)) {
+                       isSame = false;
+                       break;
+                   }
+               }
+               
+               if (isSame) {
+                   palindrome[i][j] = true;
+               }
+           }
+       }
+   }
+}</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

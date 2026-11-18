@@ -1,0 +1,161 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G1알고리즘: bfs + 구현풀이시간: 1시간 힌트 참조 유무: 유 https://www.acmicpc.net/problem/9328 #문제 풀이 이 문제에서 중요한 건 bfs가 아니다. 구현에 초점에 맞춰진 문제이다. 그냥 bfs로 탐색하면 지금은 못가더라도 나중에 키("><title>[백준 9328] 열쇠 / 자바 / bfs + 구현 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 9328] 열쇠 / 자바 / bfs + 구현 — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G1알고리즘: bfs + 구현풀이시간: 1시간 힌트 참조 유무: 유 https://www.acmicpc.net/problem/9328 #문제 풀이 이 문제에서 중요한 건 bfs가 아니다. 구현에 초점에 맞춰진 문제이다. 그냥 bfs로 탐색하면 지금은 못가더라도 나중에 키("><link rel="canonical" href="https://sunwon12.github.io/post/tistory-235"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-235"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-09-10T07:46:55.000Z"><meta property="article:modified_time" content="2024-09-10T07:46:55.000Z"><meta property="article:section" content="알고리즘/BFS"><meta property="og:image" content="https://sunwon12.github.io/media/fd1273fd1a29a716f288ce53.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 9328] 열쇠 / 자바 / bfs + 구현","description":"#문제 레벨: G1알고리즘: bfs + 구현풀이시간: 1시간 힌트 참조 유무: 유 https://www.acmicpc.net/problem/9328 #문제 풀이 이 문제에서 중요한 건 bfs가 아니다. 구현에 초점에 맞춰진 문제이다. 그냥 bfs로 탐색하면 지금은 못가더라도 나중에 키(","datePublished":"2024-09-10T07:46:55.000Z","dateModified":"2024-09-10T07:46:55.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-235","inLanguage":"ko","image":["https://sunwon12.github.io/media/fd1273fd1a29a716f288ce53.png"],"articleSection":"알고리즘/BFS"}</script></head><body><div id="root"><article><p>알고리즘/BFS</p><h1>[백준 9328] 열쇠 / 자바 / bfs + 구현</h1><p>정순원 · <time datetime="2024-09-10T07:46:55.000Z">2024-09-10</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G1<br />알고리즘: bfs + 구현</b><br /><b>풀이시간: 1시간 <br />힌트 참조 유무: 유</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/9328" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/9328</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/fd1273fd1a29a716f288ce53.png" loading="lazy" width="1050" height="1572" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p>이 문제에서 중요한 건 bfs가 아니다. 구현에 초점에 맞춰진 문제이다. 그냥 bfs로 탐색하면 지금은 못가더라도 나중에 키(소문자)를 획득하고 나서 갈 수 있는 곳은 어떻게 갈 것인가? 어떻게 구현할 것인가를 묻고 있다. </p>
+<p>아이디어는 간단하다. <b>지금 열 수 없는 문은 나중에 열 수도 있으니 저장해둔다</b>. 그리고 해당 키를 얻었을 때 열 수 있는 문을 다 열고 마저 탐색한다.</p>
+<p>나머지는 주석참고 바란다.</p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1725954120101" class="java"><code>import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.StringTokenizer;
+
+public class Main {
+	public static int n, m;
+	public static char[][] map;
+	public static int max_cnt;
+	public static boolean[][] visited;
+	public static boolean[] key;
+	public static ArrayList&lt;Node&gt;[] door;
+	public static class Node {
+		int x;
+		int y;
+		public Node(int x, int y) {
+			this.x = x;
+			this.y = y;
+		}
+	}
+	
+	public static int[] dx = {-1, 1, 0, 0};
+	public static int[] dy = {0, 0, -1, 1};
+	public static void main(String[] args) throws IOException {
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		StringTokenizer st;
+		StringBuilder sb = new StringBuilder();
+		int TC = Integer.parseInt(br.readLine());
+		for(int test_case=1;test_case&lt;=TC;test_case++) {
+			st = new StringTokenizer(br.readLine(), " ");
+			n = Integer.parseInt(st.nextToken());
+			m = Integer.parseInt(st.nextToken());
+			max_cnt = 0;
+			map = new char[n+2][m+2];
+			door = new ArrayList[26];
+			key = new boolean[26];
+			visited = new boolean[n+2][m+2];
+			for(int i=0;i&lt;26;i++) {
+				door[i] = new ArrayList&lt;Node&gt;();
+			}
+			
+			
+			for(int i=0;i&lt;n;i++) {
+				String[] data = br.readLine().split("");
+				for(int j=0;j&lt;m;j++) {
+					map[i+1][j+1] = data[j].charAt(0);
+				}
+			}
+			
+			
+			for(int i=0;i&lt;n+2;i++) {
+				map[i][0] = '.';
+				map[i][m+1] = '.';
+			}
+			
+			for(int i=0;i&lt;m+2;i++) {
+				map[0][i] = '.';
+				map[n+1][i] = '.';
+			}
+			
+			String[] str = br.readLine().split("");
+			for(int i=0;i&lt;str.length;i++) {
+				if(str[i].charAt(0) == '0') break;
+				key[str[i].charAt(0) - 'a'] = true;
+			}
+			bfs();
+			sb.append(max_cnt+"\n");
+		}
+		
+		System.out.println(sb.toString());
+	}
+	
+	public static void bfs() {
+		Queue&lt;Node&gt; q = new LinkedList&lt;&gt;();
+		q.add(new Node(0, 0));
+		visited[0][0] = true;
+		while(!q.isEmpty()) {
+			Node node = q.poll();
+			for(int d=0;d&lt;4;d++) {
+				int nx = node.x + dx[d];
+				int ny = node.y + dy[d];
+				if(nx &lt; 0 || nx &gt;= (n+2) || ny &lt; 0 || ny &gt;= (m+2) || visited[nx][ny]) continue;
+				if(map[nx][ny] == '*') continue;
+				
+                //대문자이면
+                if(map[nx][ny] - 'A' &gt;= 0 &amp;&amp; map[nx][ny] - 'A' &lt;= 25) {
+					//키(소문자)를 가지고 있다면
+                    if(key[map[nx][ny]-'A']) {
+						visited[nx][ny] = true;
+						map[nx][ny] = '.';
+						q.add(new Node(nx, ny));
+					} else {
+                    //키를 안 가지고 있다면 나중에 키 얻었을 때 처리해줘야 하므로 저장
+						door[map[nx][ny]-'A'].add(new Node(nx, ny));
+					}
+                    
+                //소문자일때
+				} else if(map[nx][ny] -'a' &gt;= 0 &amp;&amp; map[nx][ny] - 'a' &lt;= 25) {
+					int alph = map[nx][ny]-'a';
+					key[map[nx][ny]-'a'] = true;
+					map[nx][ny] = '.';
+					visited[nx][ny] = true;
+					q.add(new Node(nx, ny));
+
+					//새로운 키 얻었으므로 저장한 대문자 처리
+					for(Node d_node:door[alph]) {
+						visited[d_node.x][d_node.y] = true;
+						q.add(new Node(d_node.x, d_node.y));
+					}
+                    
+                  //결과 ++
+				} else if(map[nx][ny] == '</body></html>
+) {
+					map[nx][ny] = '.';
+					max_cnt++;
+					visited[nx][ny] = true;
+					q.add(new Node(nx, ny));
+                    
+                   //그냥 4방향 탐색
+				} else if(map[nx][ny] == '.'){
+					visited[nx][ny] = true;
+					q.add(new Node(nx, ny));
+				}
+			}
+		}
+	}
+
+}</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

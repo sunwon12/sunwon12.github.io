@@ -1,0 +1,121 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G3알고리즘: dfs풀이시간: 40분힌트 참조 유무: https://www.acmicpc.net/problem/16724 #문제 풀이 문제를 쉽게 설명하자면 &quot;시간은 상관없이 방향에 따라 이동할 때 언젠가는 세이프존에 들어갈 수 있게 해라&quot;이다. 문제에 나와있지는 않지만 "><title>[백준 16724] 피리 부는 사나이 / 자바 / dfs — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 16724] 피리 부는 사나이 / 자바 / dfs — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G3알고리즘: dfs풀이시간: 40분힌트 참조 유무: https://www.acmicpc.net/problem/16724 #문제 풀이 문제를 쉽게 설명하자면 &quot;시간은 상관없이 방향에 따라 이동할 때 언젠가는 세이프존에 들어갈 수 있게 해라&quot;이다. 문제에 나와있지는 않지만 "><link rel="canonical" href="https://sunwon12.github.io/post/tistory-191"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-191"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-07-31T06:16:23.000Z"><meta property="article:modified_time" content="2024-07-31T06:16:23.000Z"><meta property="article:section" content="알고리즘/DFS"><meta property="og:image" content="https://sunwon12.github.io/media/380e319732d9727cf72e4f6e.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 16724] 피리 부는 사나이 / 자바 / dfs","description":"#문제 레벨: G3알고리즘: dfs풀이시간: 40분힌트 참조 유무: https://www.acmicpc.net/problem/16724 #문제 풀이 문제를 쉽게 설명하자면 \"시간은 상관없이 방향에 따라 이동할 때 언젠가는 세이프존에 들어갈 수 있게 해라\"이다. 문제에 나와있지는 않지만 ","datePublished":"2024-07-31T06:16:23.000Z","dateModified":"2024-07-31T06:16:23.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-191","inLanguage":"ko","image":["https://sunwon12.github.io/media/380e319732d9727cf72e4f6e.png"],"articleSection":"알고리즘/DFS"}</script></head><body><div id="root"><article><p>알고리즘/DFS</p><h1>[백준 16724] 피리 부는 사나이 / 자바 / dfs</h1><p>정순원 · <time datetime="2024-07-31T06:16:23.000Z">2024-07-31</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G3<br />알고리즘: dfs</b><br /><b>풀이시간: 40분<br />힌트 참조 유무:</b><b></b></p>
+<p><b><a href="https://www.acmicpc.net/problem/16724" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/16724</a></b></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/380e319732d9727cf72e4f6e.png" loading="lazy" width="1060" height="1209" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p>문제를 쉽게 설명하자면 "시간은 상관없이 방향에 따라 이동할 때 언젠가는 세이프존에 들어갈 수 있게 해라"이다. 문제에 나와있지는 않지만 방향에 따라 갔을 때 배열을 벗어나는 경우는 없다. 이 부분이 설명이 안 되어있는게 아쉽긴 하다. </p>
+<p><b>그럼 우린 dfs를 통해 싸이클을 돌면 된다. 배열 내에 싸이클의 개수가 답인 거다.</b></p>
+<p>dfs+cycle 개념이 이해가 안 간다면 아래에 관련 문제 링크 참조해둘테니 연습해보면 좋을 것이다.</p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1722406140059" class="java"><code>import java.util.Scanner;
+
+public class Main {
+   static int N, M;
+   static char[][] map;
+   static int[][] visited;
+   static int SAFE_ZONE_COUNT = 0;
+
+   static int[] dx = {-1, 1, 0, 0}; // U, D, L, R 
+   static int[] dy = {0, 0, -1, 1};
+
+   public static void main(String[] args) {
+       Scanner sc = new Scanner(System.in);
+       N = sc.nextInt();
+       M = sc.nextInt();
+       sc.nextLine(); // 개행 문자 처리
+
+       map = new char[N][M];
+       visited = new int[N][M];
+
+       // 입력
+       for (int i = 0; i &lt; N; i++) {
+           String line = sc.nextLine();
+           for (int j = 0; j &lt; M; j++) {
+               map[i][j] = line.charAt(j);
+               visited[i][j] = 0; 
+           }
+       }
+
+       // 모든 위치에서 사이클 찾기
+       for (int i = 0; i &lt; N; i++) {
+           for (int j = 0; j &lt; M; j++) {
+               if (visited[i][j] == 0) {
+                   dfs(i, j);
+               }
+           }
+       }
+
+       System.out.println(SAFE_ZONE_COUNT);
+   }
+
+   static void dfs(int x, int y) {
+       visited[x][y] = 1;  // 현재 경로에 포함
+       
+       // 다음 위치 계산
+       int nx = x + dx[getDirection(map[x][y])];
+       int ny = y + dy[getDirection(map[x][y])];
+       
+       // 다음 위치가 방문하지 않았으면 계속 탐색
+       if (visited[nx][ny] == 0) {
+           dfs(nx, ny);
+       } 
+       // 현재 탐색 중인 경로에서 방문한 곳(1)을 만나면 사이클 발견
+       else if (visited[nx][ny] == 1) {
+           SAFE_ZONE_COUNT++;
+       }
+       
+       visited[x][y] = 2;  // 탐색 완료
+   }
+
+   // 방향 문자를 인덱스로 변환
+   static int getDirection(char c) {
+       switch (c) {
+           case 'U': return 0;
+           case 'D': return 1;
+           case 'L': return 2;
+           case 'R': return 3;
+       }
+       return -1;
+   }
+}</code></pre>
+<p> </p>
+<hr />
+<h2><span><b>#비슷한 유형   </b></span><span><b>   </b></span></h2>
+<p> </p>
+<p><a href="https://jsw5913.tistory.com/179" target="_blank" rel="noopener noreferrer">https://jsw5913.tistory.com/179</a></p>
+<p> </p>
+<p> </p>
+<p><a href="https://jsw5913.tistory.com/171" rel="noopener noreferrer">https://jsw5913.tistory.com/171</a></p>
+<figure id="og_1722406404551"><a href="https://jsw5913.tistory.com/171" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">[백준 9466] 텀 프로젝트 / 자바 / dfs + cycle</p>
+<p class="og-desc">#문제         레벨: G3알고리즘: dfs + cycle풀이시간: 1시간힌트 참조 유무:https://www.acmicpc.net/problem/9466#문제 풀이        본 유형은 나에게는 신유형이다. 보통 dfs라면 cycle를 돌지 않고 한 번 간</p>
+<p class="og-host">jsw5913.tistory.com</p>
+</div>
+</a></figure>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

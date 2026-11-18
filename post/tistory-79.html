@@ -1,0 +1,302 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 연결선이 가장 많은 숫자 구하기 그 숫자랑 연결되어 있는 선 하나씩 "><title>항해99 20일차 TIL( 전력망을 둘로 나누기 / 프로그래머스) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="항해99 20일차 TIL( 전력망을 둘로 나누기 / 프로그래머스) — 아무튼, 쓰기"><meta property="og:description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 연결선이 가장 많은 숫자 구하기 그 숫자랑 연결되어 있는 선 하나씩 "><link rel="canonical" href="https://sunwon12.github.io/post/tistory-79"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-79"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-04-17T09:55:05.000Z"><meta property="article:modified_time" content="2024-04-17T09:55:05.000Z"><meta property="article:section" content="알고리즘"><meta property="og:image" content="https://sunwon12.github.io/media/93fba9189a5e1001224c9c67.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"항해99 20일차 TIL( 전력망을 둘로 나누기 / 프로그래머스)","description":"문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 연결선이 가장 많은 숫자 구하기 그 숫자랑 연결되어 있는 선 하나씩 ","datePublished":"2024-04-17T09:55:05.000Z","dateModified":"2024-04-17T09:55:05.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-79","inLanguage":"ko","image":["https://sunwon12.github.io/media/93fba9189a5e1001224c9c67.png"],"articleSection":"알고리즘"}</script></head><body><div id="root"><article><p>알고리즘</p><h1>항해99 20일차 TIL( 전력망을 둘로 나누기 / 프로그래머스)</h1><p>정순원 · <time datetime="2024-04-17T09:55:05.000Z">2024-04-17</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<figure id="og_1713332702519"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/86971" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">프로그래머스</p>
+<p class="og-desc">코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요.</p>
+<p class="og-host">programmers.co.kr</p>
+</div>
+</a></figure>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/93fba9189a5e1001224c9c67.png" loading="lazy" width="626" height="2015" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<p> </p>
+<ul>
+<li>연결선이 가장 많은 숫자 구하기</li>
+<li>그 숫자랑 연결되어 있는 선 하나씩 끊어보며 차이 업데이트하기</li>
+</ul>
+<p> </p>
+<pre id="code_1713335637866" class="java"><code>import java.util.*;
+
+class Solution {
+    public int solution(int n, int[][] wires) {
+
+        int group1N = 0;
+        int group2N = 0;
+        int[][] linesN = new int[n][2]; 
+        int k = 1;
+        
+        //linesN = 숫자마다 연결되어 있는 숫자 개수 구하기
+        for(int[] l : linesN) {
+            l[0] = k;
+            l[1] = 0;
+            k++;
+        }
+        for(int i = 0; i &lt; wires.length; i++ ) {
+            linesN[wires[i][0]-1][1]++;
+            linesN[wires[i][1]-1][1]++;
+        }
+        
+        //가장 많이 연결되어 있는 숫자 찾기
+        Arrays.sort(linesN, new Comparator&lt;int[]&gt;() {
+            public int compare(int[] o1, int[] o2) {
+                return o2[1] - o1[1];
+            }
+        });
+        
+        int maxConnectionNumber = linesN[0][0];
+        int maxConnection = linesN[0][1];
+        boolean visited[] = new boolean[n];
+        int[] cutIndex = new int[maxConnection];
+        
+        //가장 많이 연결되어 있는 숫자가 들어잇는 wires 인덱스 찾기
+        int cutIndexPlus = 0;
+        for(int i =0; i &lt; wires.length; i++) {
+                if(wires[i][0] == maxConnectionNumber || wires[i][1] == maxConnectionNumber) {
+                    cutIndex[cutIndexPlus] = i;
+                    cutIndexPlus++;
+                }
+        }
+        
+        //하나 씩 가장 많이 연결되어 있는 숫자가 들어잇는 인덱스 없애면서 wires 탐색하며 그룹마다 연결 개수 확인
+        Set&lt;Integer&gt; set1 = new HashSet&lt;&gt;();
+        Set&lt;Integer&gt; set2 = new HashSet&lt;&gt;();
+        int min = Integer.MAX_VALUE;
+        for(int i =0; i &lt; cutIndex.length; i++) {
+            visited[cutIndex[i]] = true;
+            for(int j =0; j &lt; wires.length; j++) {
+                if(visited[j] == false) {
+                    if(set1.isEmpty()) {
+                        set1.add(wires[j][0]);
+                        set1.add(wires[j][1]);
+                    }
+                    else{
+                        if(set1.contains(wires[j][0]) || set1.contains(wires[j][1])) {
+                            set1.add(wires[j][0]);
+                            set1.add(wires[j][1]);
+                        }
+                        else{
+                            set2.add(wires[j][0]);
+                            set2.add(wires[j][1]);
+                        }
+                    }
+                }
+            }
+            min = Math.min(min, Math.abs(set1.size() - set2.size()));
+            visited[cutIndex[i]] = false;
+        }
+        
+        return  min;
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/6271e140ea79a49d4fa0cf24.png" loading="lazy" width="622" height="339" /></span></figure>
+<p></p>
+<p>위에 알고리즘 설명은 두 줄로 끝인데 저 말은 구현하려다보니 코드가 되게 길어졌다.<br />테스트 실패도 실패지만 문제 난이도를 봐서는 절대 이 코드의 길이가 나오면 안된다 싶다. 짜면서도 아 ~ 산으로 가고 있구나 하면서도 내 구현능력을 테스트 해보고 싶어 끝까지 작성했다.</p>
+<p> </p>
+<p>디버깅하는 법을 몰라 System.out.println으로 값을 찍어봤다.</p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/f51d4e9edbf7d058053e164f.png" loading="lazy" width="404" height="223" /></span></figure>
+<p></p>
+<h3><span><b>2 번째 시도  </b></span></h3>
+<ul>
+<li>maxConneciontNumber가 포함되고 선을 잘라야 하는 인덱스에서 maxConneciontNumber아닌 숫자를 다른 set에 못 넣고 있다.</li>
+<li>cutIndex : 1일 때를 보면 cutIndex:1이 포함이 안되긴 했지만, {3,4}가 포함되어 set1 번에 {1,2,3,4}가 포함되어있는 거를 확인할 수 있다. </li>
+</ul>
+<p> </p>
+<ul>
+<li>set1,set2가 반복문을 돌 때 초기화가 되지 않았다.
+<ul>
+<li>set1,set2 선언을 반복문 안에 넣는다.</li>
+</ul>
+</li>
+<li>선이 잘린 인덱스를 포함(visited[i] == true) 하는 가정문을 추가해준다.</li>
+</ul>
+<p>결과 테스트케이스 3개가 통과해 돌려보았지만 제출테스트에서는 2개밖에 성공하지 못했다.</p>
+<p> </p>
+<pre id="code_1713344623667" class="java"><code>import java.util.*;
+
+class Solution {
+    public int solution(int n, int[][] wires) {
+
+        int group1N = 0;
+        int group2N = 0;
+        int[][] linesN = new int[n][2]; 
+        int k = 1;
+        
+        //linesN = 숫자마다 연결되어 있는 숫자 개수 구하기
+        for(int[] l : linesN) {
+            l[0] = k;
+            l[1] = 0;
+            k++;
+        }
+        for(int i = 0; i &lt; wires.length; i++ ) {
+            linesN[wires[i][0]-1][1]++;
+            linesN[wires[i][1]-1][1]++;
+        }
+        
+        //가장 많이 연결되어 있는 숫자 찾기
+        Arrays.sort(linesN, new Comparator&lt;int[]&gt;() {
+            public int compare(int[] o1, int[] o2) {
+                return o2[1] - o1[1];
+            }
+        });
+        
+        int maxConnectionNumber = linesN[0][0];
+        int maxConnection = linesN[0][1];
+        boolean visited[] = new boolean[n];
+        int[] cutIndex = new int[maxConnection];
+        
+        //가장 많이 연결되어 있는 숫자가 들어잇는 wires 인덱스 찾기
+        int cutIndexPlus = 0;
+        for(int i =0; i &lt; wires.length; i++) {
+                if(wires[i][0] == maxConnectionNumber || wires[i][1] == maxConnectionNumber) {
+                    cutIndex[cutIndexPlus] = i;
+                    cutIndexPlus++;
+                }
+        }
+        // System.out.println("maxConnectionNumber: " + maxConnectionNumber);
+        // for(int i: cutIndex) {
+        //     // System.out.println("cutIndex: " + i);
+        // }
+        
+        //하나 씩 가장 많이 연결되어 있는 숫자가 들어잇는 인덱스 없애면서 wires 탐색하며 그룹마다 연결 개수 확인
+       
+        int min = Integer.MAX_VALUE;
+        for(int i =0; i &lt; cutIndex.length; i++) {
+            Set&lt;Integer&gt; set1 = new HashSet&lt;&gt;();
+            Set&lt;Integer&gt; set2 = new HashSet&lt;&gt;();
+            visited[cutIndex[i]] = true;
+            for(int j =0; j &lt; wires.length; j++) {
+                if(visited[j] == false) {
+                    if(set1.isEmpty()) {
+                        set1.add(wires[j][0]);
+                        set1.add(wires[j][1]);
+                        // System.out.println("set1.isEmpty()");
+                    }
+                    else{
+                        if(set1.contains(wires[j][0]) || set1.contains(wires[j][1])) {
+                            set1.add(wires[j][0]);
+                            set1.add(wires[j][1]);
+                            // System.out.println("set1.contains(wires[j][0]) || set1.contains(wires[j][1])");
+
+                        }
+                        else{
+                            // System.out.println("set1.contains(wires[j][0]) || set1.contains(wires[j][1]) else");
+                            set2.add(wires[j][0]);
+                            set2.add(wires[j][1]);
+                        }
+                    }
+                    // System.out.println("Set1: " + set1);
+                    // System.out.println("Set2: " + set2);
+                } 
+                else {
+                    if(wires[j][0] == maxConnectionNumber){
+                        set2.add(wires[j][1]);
+                    }
+                    else {
+                         set2.add(wires[j][0]);
+                    }
+                }
+            }
+            // System.out.println("final Set1: " + set1);
+            // System.out.println("final Set2: " + set2);
+
+            min = Math.min(min, Math.abs(set1.size() - set2.size()));
+            visited[cutIndex[i]] = false;
+        }
+        
+        return  min;
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/ce79b179d4436dc5f0f86431.png" loading="lazy" width="336" height="393" /></span></figure>
+<p></p>
+<h3><span><b>3 번째 시도   </b></span></h3>
+<p>이 망가진 코드를 어떻게든 수정해보려고 했지만, 접근법부터 틀렸다는 것을 깨달았습니다. 연결이 가장 많이 되어있는 노드의 선을 잘라도 정답이 아닐 수도 있다는 거입니다. </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/d668be41614366ba711b1a26.png" loading="lazy" width="156" height="241" /></span></figure>
+<p></p>
+<p> </p>
+<p>도저히 유지보수가 힘들어 다른 사람들의 코드를 보며 공부해봤습니다.</p>
+<ul>
+<li>노드의 관계를 인접리스트를 활용한다.</li>
+<li>인접리스트에서 하나씩 삭제해가며 탐색해보며 최솟값을 업데이트한다.</li>
+<li>탐색은 dfs로 구현한다.</li>
+</ul>
+<pre id="code_1713427332453" class="java"><code>import java.util.ArrayList;
+ 
+class Solution {
+    static ArrayList&lt;Integer&gt;[] graph;
+    static int min;
+ 
+    public int solution(int n, int[][] wires) {
+        graph = new ArrayList[n + 1];
+        min = Integer.MAX_VALUE;
+ 
+        // 그래프 ArrayList 초기화. 노드 개수만큼 ArrayList 생성
+        for (int i = 1; i &lt;= n; i++) {
+            graph[i] = new ArrayList&lt;&gt;();
+        }
+ 
+        // 양방향 간선 구조이므로 두 번 add를 해준다
+        for (int i = 0; i &lt; wires.length; i++) {
+            int v1 = wires[i][0];
+            int v2 = wires[i][1];
+            graph[v1].add(v2);
+            graph[v2].add(v1);
+        }
+ 
+        for (int i = 0; i &lt; wires.length; i++) {
+            int v1 = wires[i][0];
+            int v2 = wires[i][1];
+ 
+            boolean[] visited = new boolean[n + 1];
+ 
+            // 해당 간선을 그래프에서 제거
+            graph[v1].remove(Integer.valueOf(v2));
+            graph[v2].remove(Integer.valueOf(v1));
+ 
+            int cnt = dfs(1, visited); // 임의의 시작점에서 dfs 탐색
+ 
+            int diff = Math.abs(cnt - (n - cnt));
+            min = Math.min(min, diff);
+ 
+            // 그래프에 다시 간선 추가
+            graph[v1].add(v2);
+            graph[v2].add(v1);
+        }
+ 
+        return min;
+    }
+ 
+    static int dfs(int v, boolean[] visited) {
+        visited[v] = true;
+        int cnt = 1;
+ 
+        for (int next : graph[v]) {
+            if (!visited[next]) {
+                cnt += dfs(next, visited);
+            }
+        }
+ 
+        return cnt;
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/c8b082818675c0130d3dd775.png" loading="lazy" width="308" height="360" /></span></figure>
+<p></p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

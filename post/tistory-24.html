@@ -1,0 +1,163 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제1 ONLINE_SALE 테이블에서 동일한 회원이 동일한 상품을 재구매한 데이터를 구하여, 재구매한 회원 ID와 재구매한 상품 ID를 출력하는 SQL문을 작성해주세요. 결과는 회원 ID를 기준으로 오름차순 정렬해주시고 회원 ID가 같다면 상품 ID를 기준으로 내림차순 정렬해주세요. "><title>프로그래머스 sql 문제 풀이하면서 배운 점(1) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="프로그래머스 sql 문제 풀이하면서 배운 점(1) — 아무튼, 쓰기"><meta property="og:description" content="문제1 ONLINE_SALE 테이블에서 동일한 회원이 동일한 상품을 재구매한 데이터를 구하여, 재구매한 회원 ID와 재구매한 상품 ID를 출력하는 SQL문을 작성해주세요. 결과는 회원 ID를 기준으로 오름차순 정렬해주시고 회원 ID가 같다면 상품 ID를 기준으로 내림차순 정렬해주세요. "><link rel="canonical" href="https://sunwon12.github.io/post/tistory-24"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-24"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-02-08T12:30:46.000Z"><meta property="article:modified_time" content="2024-02-08T12:30:46.000Z"><meta property="article:section" content="CS/SQL"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"프로그래머스 sql 문제 풀이하면서 배운 점(1)","description":"문제1 ONLINE_SALE 테이블에서 동일한 회원이 동일한 상품을 재구매한 데이터를 구하여, 재구매한 회원 ID와 재구매한 상품 ID를 출력하는 SQL문을 작성해주세요. 결과는 회원 ID를 기준으로 오름차순 정렬해주시고 회원 ID가 같다면 상품 ID를 기준으로 내림차순 정렬해주세요. ","datePublished":"2024-02-08T12:30:46.000Z","dateModified":"2024-02-08T12:30:46.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-24","inLanguage":"ko","articleSection":"CS/SQL"}</script></head><body><div id="root"><article><p>CS/SQL</p><h1>프로그래머스 sql 문제 풀이하면서 배운 점(1)</h1><p>정순원 · <time datetime="2024-02-08T12:30:46.000Z">2024-02-08</time></p>            
+
+
+
+            <div class="contents_style"><p> </p>
+<h4><b>문제1</b></h4>
+<p><span> ONLINE_SALE<span> 테이블에서 동일한 회원이 동일한 상품을 재구매한 데이터를 구하여, 재구매한 회원 ID와 재구매한 상품 ID를 출력하는 SQL문을 작성해주세요. 결과는 회원 ID를 기준으로 오름차순 정렬해주시고 회원 ID가 같다면 상품 ID를 기준으로 내림차순 정렬해주세요.</span> </span></p>
+<pre id="code_1707391183865" class="java"><code>SELECT USER_ID, PRODUCT_ID
+FROM (
+    SELECT USER_ID, PRODUCT_ID, COUNT(*) AS purchase_count
+    FROM ONLINE_SALE
+    GROUP BY USER_ID, PRODUCT_ID
+    HAVING COUNT(*) &gt; 1
+) AS repeat_sales
+ORDER BY USER_ID ASC, PRODUCT_ID DESC;</code></pre>
+<p> </p>
+<h4><b>배운점</b></h4>
+<p><b>테이블에 판단할 속성이 없으므로 테이블 재구성.</b></p>
+<p> </p>
+<p><b>동일한 동일한 사움 재구매 -&gt; </b><b>FROM 절 안에 GRUP BY 로 유저, 상품 묶은 후 구매 횟수로 나누기  </b></p>
+<hr />
+<h4><b>문제2</b></h4>
+<p><span> ONLINE_SALE<span> 테이블과 </span>OFFLINE_SALE<span> 테이블에서 2022년 3월의 오프라인/온라인 상품 판매 데이터의 판매 날짜, 상품ID, 유저ID, 판매량을 출력하는 SQL문을 작성해주세요. </span>OFFLINE_SALE<span> 테이블의 판매 데이터의 </span>USER_ID<span> 값은 NULL 로 표시해주세요. 결과는 판매일을 기준으로 오름차순 정렬해주시고 판매일이 같다면 상품 ID를 기준으로 오름차순, 상품ID까지 같다면 유저 ID를 기준으로 오름차순 정렬해주세요.</span> </span></p>
+<p> </p>
+<pre id="code_1707391870663" class="java"><code>SELECT 
+DATE_FORMAT(SALES_DATE,"%Y-%m-%d") AS SALES_DATE,
+PRODUCT_ID,
+USER_ID,
+SALES_AMOUNT
+FROM ONLINE_SALE
+WHERE DATE_FORMAT(SALES_DATE,"%Y-%m-%d") LIKE "2022-03%"
+
+UNION ALL
+
+SELECT 
+DATE_FORMAT(SALES_DATE,"%Y-%m-%d") AS SALES_DATE,
+PRODUCT_ID,
+NULL AS USER_ID,
+SALES_AMOUNT
+FROM OFFLINE_SALE
+WHERE DATE_FORMAT(SALES_DATE,"%Y-%m-%d") LIKE "2022-03%"
+
+ORDER BY SALES_DATE,PRODUCT_ID,USER_ID</code></pre>
+<p> </p>
+<h4><b>배운점</b></h4>
+<ol>
+<li>DATE type 다룰 때 부등호 말고 BETWEEN 연산자 다루기.</li>
+<li>테이블 합칠 때 -&gt; UNION ALL</li>
+<li>mysql 기본 정렬 ASC</li>
+<li>DATE_FORMAT(속성이름, "%Y-%m-%d")</li>
+</ol>
+<p> </p>
+<hr />
+<h4><b>문제3</b></h4>
+<p><span> MEMBER_PROFILE<span> 테이블에서 생일이 3월인 여성 회원의 ID, 이름, 성별, 생년월일을 조회하는 SQL문을 작성해주세요. 이때 전화번호가 NULL인 경우는 출력대상에서 제외시켜 주시고, 결과는 회원ID를 기준으로 오름차순 정렬해주세요.</span> </span></p>
+<h4> </h4>
+<pre id="code_1707393292955" class="java"><code>-- 코드를 입력하세요
+SELECT MEMBER_ID, MEMBER_NAME, GENDER, DATE_OF_BIRTH
+FROM MEMBER_PROFILE
+WHERE GENDER = 'W'
+  AND MONTH(DATE_OF_BIRTH) = 3
+  AND TLNO IS NOT NULL
+ORDER BY MEMBER_ID;</code></pre>
+<p> </p>
+<h4><b>배운점</b></h4>
+<ol>
+<li>DATE type MONTH YEAR로 표현가능</li>
+<li>IS NOT NULL</li>
+</ol>
+<p> </p>
+<hr />
+<h4><b>문제4</b></h4>
+<p><span> REST_INFO<span>와 </span>REST_REVIEW<span> 테이블에서 서울에 위치한 식당들의 식당 ID, 식당 이름, 음식 종류, 즐겨찾기수, 주소, 리뷰 평균 점수를 조회하는 SQL문을 작성해주세요. 이때 리뷰 평균점수는 소수점 세 번째 자리에서 반올림 해주시고 결과는 평균점수를 기준으로 내림차순 정렬해주시고, 평균점수가 같다면 즐겨찾기수를 기준으로 내림차순 정렬해주세요.</span> </span></p>
+<h4> </h4>
+<pre id="code_1707393409646" class="sql"><code>-- 코드를 입력하세요
+SELECT MEMBER_ID, MEMBER_NAME, GENDER, DATE_OF_BIRTH
+FROM MEMBER_PROFILE
+WHERE GENDER = 'W'
+  AND MONTH(DATE_OF_BIRTH) = 3
+  AND TLNO IS NOT NULL
+ORDER BY MEMBER_ID;</code></pre>
+<p> </p>
+<h4><b>배운점</b></h4>
+<ol>
+<li>
+<ol>
+<li>round 함수:<span> </span>ROUND<span> </span>함수를 사용하여 리뷰 점수의 평균을 소수점 두 번째 자리까지 반올림합니다.</li>
+<li><b>GROUP BY 절</b>: 평균을 계산할 속성을 기준으로 묶음</li>
+</ol>
+<b></b><b></b></li>
+</ol>
+<hr />
+<h4><b>문제5</b></h4>
+<p><span>REST_INFO<span>와 </span>REST_REVIEW<span> 테이블에서 서울에 위치한 식당들의 식당 ID, 식당 이름, 음식 종류, 즐겨찾기수, 주소, 리뷰 평균 점수를 조회하는 SQL문을 작성해주세요. 이때 리뷰 평균점수는 소수점 세 번째 자리에서 반올림 해주시고 결과는 평균점수를 기준으로 내림차순 정렬해주시고, 평균점수가 같다면 즐겨찾기수를 기준으로 내림차순 정렬해주세요.</span></span></p>
+<h4> </h4>
+<pre id="code_1707393911339" class="sql"><code>-- 코드를 입력하세요
+SELECT MEMBER_ID, MEMBER_NAME, GENDER, DATE_OF_BIRTH
+FROM MEMBER_PROFILE
+WHERE GENDER = 'W'
+  AND MONTH(DATE_OF_BIRTH) = 3
+  AND TLNO IS NOT NULL
+ORDER BY MEMBER_ID;</code></pre>
+<p> </p>
+<h4><b>배운점</b></h4>
+<ol>
+<li>
+<ol>
+<li>round 함수:<span> </span>ROUND<span> </span>함수를 사용하여 리뷰 점수의 평균을 소수점 두 번째 자리까지 반올림합니다.</li>
+<li><b>GROUP BY 절</b>: 평균을 계산할 속성을 기준으로 묶음</li>
+</ol>
+</li>
+</ol>
+<hr />
+<h4><b>문제6</b></h4>
+<p><span>REST_INFO<span>와 </span>REST_REVIEW<span> 테이블에서 서울에 위치한 식당들의 식당 ID, 식당 이름, 음식 종류, 즐겨찾기수, 주소, 리뷰 평균 점수를 조회하는 SQL문을 작성해주세요. 이때 리뷰 평균점수는 소수점 세 번째 자리에서 반올림 해주시고 결과는 평균점수를 기준으로 내림차순 정렬해주시고, 평균점수가 같다면 즐겨찾기수를 기준으로 내림차순 정렬해주세요.</span></span></p>
+<h4><b>정답1</b></h4>
+<pre id="code_1707395183682" class="java"><code>WITH julytotal AS (SELECT flavor, SUM(total_order) as total_order
+FROM july
+GROUP BY flavor)
+
+SELECT f.flavor
+FROM first_half f
+JOIN julytotal j
+ON f.flavor = j.flavor
+ORDER BY f.total_order + j.total_order DESC
+LIMIT 3</code></pre>
+<h4><b>정답2</b></h4>
+<pre id="code_1707395314018" class="java"><code>SELECT J.FLAVOR
+FROM (SELECT FLAVOR, SUM(TOTAL_ORDER) AS 'TOTAL' FROM JULY GROUP BY FLAVOR) AS J
+JOIN (SELECT FLAVOR, SUM(TOTAL_ORDER) AS 'TOTAL' FROM FIRST_HALF GROUP BY FLAVOR) AS F
+ON J.FLAVOR = F.FLAVOR
+ORDER BY J.TOTAL + F.TOTAL DESC LIMIT 3;</code></pre>
+<h4> </h4>
+<h4> </h4>
+<h4><b>배운점</b></h4>
+<ol>
+<li>
+<ol>
+<li>AS 사용법</li>
+<li>LIMIT</li>
+<li>SUM, AVG 계산함수 쓸 때 GROUP BY</li>
+</ol>
+</li>
+</ol>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

@@ -1,0 +1,79 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 DFS 이용 마지막 노드까지 도착했을 때 타켓 숫자면 카운팅 DFS "><title>항해99 24일차 TIL( 타겟 넘버 / 프로그래머스) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="항해99 24일차 TIL( 타겟 넘버 / 프로그래머스) — 아무튼, 쓰기"><meta property="og:description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 DFS 이용 마지막 노드까지 도착했을 때 타켓 숫자면 카운팅 DFS "><link rel="canonical" href="https://sunwon12.github.io/post/tistory-84"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-84"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-04-21T04:54:18.000Z"><meta property="article:modified_time" content="2024-04-21T04:54:18.000Z"><meta property="article:section" content="알고리즘/브루트포스"><meta property="og:image" content="https://sunwon12.github.io/media/e90364d69895eb1b58ef1ac3.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"항해99 24일차 TIL( 타겟 넘버 / 프로그래머스)","description":"문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 DFS 이용 마지막 노드까지 도착했을 때 타켓 숫자면 카운팅 DFS ","datePublished":"2024-04-21T04:54:18.000Z","dateModified":"2024-04-21T04:54:18.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-84","inLanguage":"ko","image":["https://sunwon12.github.io/media/e90364d69895eb1b58ef1ac3.png"],"articleSection":"알고리즘/브루트포스"}</script></head><body><div id="root"><article><p>알고리즘/브루트포스</p><h1>항해99 24일차 TIL( 타겟 넘버 / 프로그래머스)</h1><p>정순원 · <time datetime="2024-04-21T04:54:18.000Z">2024-04-21</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<figure id="og_1713674514862"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/43165" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">프로그래머스</p>
+<p class="og-desc">코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요.</p>
+<p class="og-host">programmers.co.kr</p>
+</div>
+</a></figure>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/e90364d69895eb1b58ef1ac3.png" loading="lazy" width="960" height="928" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<ul>
+<li>DFS 이용</li>
+<li>마지막 노드까지 도착했을 때 타켓 숫자면 카운팅</li>
+<li>DFS 파라미터에 들어가야 할 것들
+<ul>
+<li>DFS 실행시킬 배열</li>
+<li>깊이</li>
+<li>타켓 넘버</li>
+<li>이전합</li>
+</ul>
+</li>
+</ul>
+<pre id="code_1713675169170" class="java"><code>//dfs로 플러스 마이너스 다 붙여가며 해당 숫자 카운트
+
+import java.util.*;
+
+class Solution {
+    int answer = 0;
+    public int solution(int[] numbers, int target) {
+        dfs(numbers, 0, target, 0);
+        return answer;
+    }
+    
+   
+    void dfs(int[] numbers, int depth, int target, int exSum) {
+
+        if(depth == numbers.length) {
+            if(target == exSum) {
+                answer++;
+            }
+        }
+        else {
+            dfs(numbers,depth+1, target, exSum+numbers[depth]);
+            dfs(numbers,depth+1, target, exSum-numbers[depth]);
+        }
+    }
+}</code></pre>
+<p> </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/d4faa2b06c8be9e77358c0dd.png" loading="lazy" width="292" height="316" /></span></figure>
+<p></p>
+<p> </p>
+<h3><b>배움</b></h3>
+<ul>
+<li>dfs는 꼭 for 문을 사용해야 한다는 잘못된 생각을 깨줌</li>
+</ul>
+<h3> </h3>
+<p> </p>
+<p> </p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

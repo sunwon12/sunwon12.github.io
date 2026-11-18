@@ -1,0 +1,101 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 한 번에 정답을 도출할 수 있는가 Yes or No No, 숫자 가장"><title>항해99 22일차 TIL(큰 수 만들기 / 프로그래머스) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="항해99 22일차 TIL(큰 수 만들기 / 프로그래머스) — 아무튼, 쓰기"><meta property="og:description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 한 번에 정답을 도출할 수 있는가 Yes or No No, 숫자 가장"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-82"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-82"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-04-19T02:58:34.000Z"><meta property="article:modified_time" content="2024-04-19T02:58:34.000Z"><meta property="article:section" content="알고리즘/그리디"><meta property="og:image" content="https://sunwon12.github.io/media/ab8cef1b9b637e7317818ca7.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"항해99 22일차 TIL(큰 수 만들기 / 프로그래머스)","description":"문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 한 번에 정답을 도출할 수 있는가 Yes or No No, 숫자 가장","datePublished":"2024-04-19T02:58:34.000Z","dateModified":"2024-04-19T02:58:34.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-82","inLanguage":"ko","image":["https://sunwon12.github.io/media/ab8cef1b9b637e7317818ca7.png"],"articleSection":"알고리즘/그리디"}</script></head><body><div id="root"><article><p>알고리즘/그리디</p><h1>항해99 22일차 TIL(큰 수 만들기 / 프로그래머스)</h1><p>정순원 · <time datetime="2024-04-19T02:58:34.000Z">2024-04-19</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<figure id="og_1713487623928"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/42883" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">프로그래머스</p>
+<p class="og-desc">코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요.</p>
+<p class="og-host">programmers.co.kr</p>
+</div>
+</a></figure>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/ab8cef1b9b637e7317818ca7.png" loading="lazy" width="749" height="450" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<ul>
+<li>한 번에 정답을 도출할 수 있는가 Yes or No
+<ul>
+<li>No, 숫자 가장 앞에서부터 큰 숫자를 고른다고 해도 안 되고 가장 작은 숫자를 뺀다고 해도 안된다.</li>
+</ul>
+</li>
+<li>뺄 수 있는 숫자 다 빼보고 탐색해보기
+<ul>
+<li>완전 탐색이라라고 하기엔 시간복잡도에서 걸릴 것 같다</li>
+</ul>
+</li>
+<li>다시 2번으로 돌아가기 
+<ul>
+<li>한 번에 정답을 도출 할 수 있는가 Yes or No
+<ul>
+<li>Yes, <b>탐욕스러운 알고리즘</b> <br />정답을 만들어야 할 최소한의 숫자들을 뒤에 남겨놓고 앞에 숫자에서 하나 뽑는다. 그 과정을 반복한다.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>ex)<br />입출력 예2번<br /><b>{}선택 존         {}도출한 존</b></p>
+<p>{1231}234            {}<br />{<s>23</s>11}234            {3}<br />{<s>3112</s>}34              {32}<br /><span>{</span><s>112</s><span>3}4                {323}<br /></span>{<s>123</s>4}        <span><span>         </span>{3234}</span></p>
+<p>정답 3234</p>
+<pre id="code_1713493653143" class="java"><code>import java.util.*;
+class Solution {
+    public String solution(String number, int k) {
+        // 그리디 알고리즘
+        // 각 자리에서 최고로 높은 수가 나오는 경우를 생각하기
+        
+        String answer = "";
+        StringBuilder answerBuilder = new StringBuilder();
+
+        
+        char[] array = number.toCharArray();
+        
+        int len = array.length - k;
+        
+        // 문자 비교를 시작하는 인덱스를 나타내는 start 변수 
+        int start = 0;
+
+        for(int i =0; i&lt;len; i++){
+            char max = '0';
+            for(int j = start; j &lt;= i + k; j++){
+                // 가장 큰수를 골라서 그 다음 인덱스를 시작 인덱스로 설정하기 
+                if(array[j] &gt; max){
+                    max = array[j];
+                    start=j+1;
+                }
+            }
+            // 가장 큰 문자를 String에 넣어주기
+            answerBuilder.append(Character.toString(max));
+        }
+        
+        // k개의 수를 제거할 때 얻을 수 있는 가장 큰 숫자를 구하려 한다 
+        answer = answerBuilder.toString();
+        return answer;
+    }
+    
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/2a9d0064f46aac78583e86e4.png" loading="lazy" width="320" height="330" /></span></figure>
+<p></p>
+<h3><b>배움</b></h3>
+<ul>
+<li>char 숫자를 부등호로 비교할 수 있다</li>
+<li>그리드 알고리즘 심화</li>
+</ul>
+<h3> </h3>
+<p> </p>
+<p> </p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

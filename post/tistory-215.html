@@ -1,0 +1,53 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G5알고리즘: dfs풀이시간: 힌트 참조 유무: https://www.acmicpc.net/problem/1240 #문제 풀이 dfs + void static void dfs(int current, int end, int distance) { if (current == e"><title>[백준 1240] 노드사이의 거리 / 자바 / dfs (dfs구현연습) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 1240] 노드사이의 거리 / 자바 / dfs (dfs구현연습) — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G5알고리즘: dfs풀이시간: 힌트 참조 유무: https://www.acmicpc.net/problem/1240 #문제 풀이 dfs + void static void dfs(int current, int end, int distance) { if (current == e"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-215"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-215"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-08-16T02:35:35.000Z"><meta property="article:modified_time" content="2024-08-16T02:35:35.000Z"><meta property="article:section" content="알고리즘/DFS"><meta property="og:image" content="https://sunwon12.github.io/media/f50a299c14e0a88662f06d0f.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 1240] 노드사이의 거리 / 자바 / dfs (dfs구현연습)","description":"#문제 레벨: G5알고리즘: dfs풀이시간: 힌트 참조 유무: https://www.acmicpc.net/problem/1240 #문제 풀이 dfs + void static void dfs(int current, int end, int distance) { if (current == e","datePublished":"2024-08-16T02:35:35.000Z","dateModified":"2024-08-16T02:35:35.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-215","inLanguage":"ko","image":["https://sunwon12.github.io/media/f50a299c14e0a88662f06d0f.png"],"articleSection":"알고리즘/DFS"}</script></head><body><div id="root"><article><p>알고리즘/DFS</p><h1>[백준 1240] 노드사이의 거리 / 자바 / dfs (dfs구현연습)</h1><p>정순원 · <time datetime="2024-08-16T02:35:35.000Z">2024-08-16</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G5<br />알고리즘:  dfs</b><br /><b>풀이시간: <br />힌트 참조 유무:</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/1240" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/1240</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/f50a299c14e0a88662f06d0f.png" loading="lazy" width="1048" height="990" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p> </p>
+<p><b>dfs + void </b></p>
+<pre id="code_1723775639619" class="java"><code>    static void dfs(int current, int end, int distance) {
+        if (current == end) {
+            result = distance;
+            return;
+        }
+        visited[current] = true;
+        for (int[] next : tree[current]) {
+            if (!visited[next[0]]) {
+                dfs(next[0], end, distance + next[1]);
+                if (result != 0) return;  // 목표 노드를 찾았으면 더 이상 탐색하지 않음
+            }
+        }
+    }</code></pre>
+<p> </p>
+<p><b> dfs + 리턴 </b></p>
+<pre id="code_1723775651098" class="java"><code>    static int dfs(int current, int end, int distance) {
+        if (current == end) return distance;
+        visited[current] = true;
+        for (int[] next : tree[current]) {
+            if (!visited[next[0]]) {
+                int result = dfs(next[0], end, distance + next[1]);
+                if (result &gt; 0) return result;
+            }
+        }
+        return 0;
+    }</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

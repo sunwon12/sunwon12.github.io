@@ -1,0 +1,51 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="시그마xipi f(n)은 n^2이다 라고 &#39;일반 함수&#39;처럼 표현함 - overhead instructinos - control instructions (46P) - treshhold value, logn과 nx의 교점, - 21p차이남 - 59p 1번 설명/ f(n)은 g(n)의 하한선"><title>알고리즘 수업 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="알고리즘 수업 — 아무튼, 쓰기"><meta property="og:description" content="시그마xipi f(n)은 n^2이다 라고 &#39;일반 함수&#39;처럼 표현함 - overhead instructinos - control instructions (46P) - treshhold value, logn과 nx의 교점, - 21p차이남 - 59p 1번 설명/ f(n)은 g(n)의 하한선"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-246"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-246"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-09-26T08:42:08.000Z"><meta property="article:modified_time" content="2024-09-26T08:42:08.000Z"><meta property="article:section" content="For me"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"알고리즘 수업","description":"시그마xipi f(n)은 n^2이다 라고 '일반 함수'처럼 표현함 - overhead instructinos - control instructions (46P) - treshhold value, logn과 nx의 교점, - 21p차이남 - 59p 1번 설명/ f(n)은 g(n)의 하한선","datePublished":"2024-09-26T08:42:08.000Z","dateModified":"2024-09-26T08:42:08.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-246","inLanguage":"ko","articleSection":"For me"}</script></head><body><div id="root"><article><p>For me</p><h1>알고리즘 수업</h1><p>정순원 · <time datetime="2024-09-26T08:42:08.000Z">2024-09-26</time></p>            
+
+
+
+            <div class="contents_style"><p> </p>
+<p>시그마xipi <br /><br />f(n)은 n^2이다 라고 '일반 함수'처럼 표현함 <br /><br />- overhead instructinos <br />- control instructions (46P) <br />- treshhold value, logn과 nx의 교점,  <br />- 21p차이남 <br />- 59p 1번 설명/ f(n)은 g(n)의 하한선이다 <br />- loga m 와 logb m은 같은 세타 값을 가진다. <br />- b&gt;a&gt;0 일 때 a^n은 B^n과 같지 않다. <br /><br />[기대치 계산 표기법] <br />1. everything case         세타      **공부 <br />2. Average                  스몰오    **공부    <br />3. Worst(Upper Bound/상한)   빅오  <br />4. Best(Lowwer Bound/하한)   오메가 <br /><br />----ETC---- <br /><br />- order = 차수 <br />- 특별한 이야기가 없으면 log는 log2임 <br />- 기대치 계산 시험에 나옴 <br />---- 09.21 ---------- <br /><br />- 챕터2(분할 정복) <br />- 이분탐색, 합병정렬,  <br />- 병합정렬의 재귀횟수 <br />- w(n) = 2W 등등 이 공이 nlogn이 어떻게 되나 <br /><br />----09.24---------- <br />- pre,post,inorder에 대해서 (시험) / 방문 순서 <br />- pre,post,in fix는 연산자 위치 <br /><br />----09.26--------</p>
+<h2><br /><br />Quicksort: 세타 nlogn</h2>
+<p> </p>
+<ul>
+<li><b>Average case</b>:<span> </span><span><span>O(nlog⁡n)</span></span></li>
+<li><b>Worst case</b>:<span> </span><span><span>O(n2)</span></span></li>
+<li><b>Space complexity</b>:<span> </span><span><span>O(log⁡n)</span></span></li>
+</ul>
+<h2><br />Mergesort세타 nlogn</h2>
+<p> </p>
+<ul>
+<li><b>Best case</b>: <span><span>O(nlog⁡n)</span></span></li>
+<li><b>Worst case</b>: <span><span>O(nlog⁡n)</span></span></li>
+<li><b>Space complexity</b>: <span><span>O(n)</span></span></li>
+</ul>
+<p> </p>
+<h2><br />bubblesort: n^2 </h2>
+<p> </p>
+<ul>
+<li><b>Best case</b>: <span><span>O(n)</span></span></li>
+<li><b>Worst case</b>: <span><span>O(n2)</span></span></li>
+<li><b>Space complexity</b>: <span><span>O(1)</span></span></li>
+</ul>
+<p> </p>
+<p>68 - 22p차이남 <br />pivot partication  <br />최적: 반반으로 쪼갤 수 있을 때: logn <br />최악: 한쪽으로 쏠릴 떄/ 이미정렬되어 있을 때: n-1 <br /><br /><br />n이 작을 때는 bubblesort가 더 빠르지 않나 so, quicksort를 쓰다가 if(n &lt; 4) 일 때 bubble sort 쓴다</p>
+<p> </p>
+<p> </p>
+<h2><b>2.6 Arithmetic with Large Integers</b></h2>
+<p><b>큰 숫자(log으로 표현할 수 없는 수)를 계산할 때는 <br />567,123 * 9,432,232 <br />(567x10^3+123) x ( 9423x10^3 + 232)  <br />이와 같이 계산해라 Like 행렬 계산처럼   ---100p<br /></b></p>
+<p> </p>
+<p> </p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

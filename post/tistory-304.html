@@ -1,0 +1,222 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="[개요] 디프만 프로젝트인 혼밥 식당 추천 서비스 밥토리에서 PostgreSQL의 pgvector 확장을 사용해 유사 상점 추천 기능을 구현했습니다. 초기 프로토타이핑은 네이티브 쿼리(@Query(..., nativeQuery = true))로 진행했고, 엔티티 필드를 double[]로"><title>[디프만, 밥토리] Hibernate 벡터, &quot;묻고 double[]로 가!&quot; 가 아니라.. float[]로 가! — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[디프만, 밥토리] Hibernate 벡터, &quot;묻고 double[]로 가!&quot; 가 아니라.. float[]로 가! — 아무튼, 쓰기"><meta property="og:description" content="[개요] 디프만 프로젝트인 혼밥 식당 추천 서비스 밥토리에서 PostgreSQL의 pgvector 확장을 사용해 유사 상점 추천 기능을 구현했습니다. 초기 프로토타이핑은 네이티브 쿼리(@Query(..., nativeQuery = true))로 진행했고, 엔티티 필드를 double[]로"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-304"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-304"><meta property="og:type" content="article"><meta property="article:published_time" content="2025-11-07T06:59:07.000Z"><meta property="article:modified_time" content="2025-11-07T06:59:07.000Z"><meta property="article:section" content="스프링"><meta property="og:image" content="https://sunwon12.github.io/media/26e54200e75072260aafacc9.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[디프만, 밥토리] Hibernate 벡터, \"묻고 double[]로 가!\" 가 아니라.. float[]로 가!","description":"[개요] 디프만 프로젝트인 혼밥 식당 추천 서비스 밥토리에서 PostgreSQL의 pgvector 확장을 사용해 유사 상점 추천 기능을 구현했습니다. 초기 프로토타이핑은 네이티브 쿼리(@Query(..., nativeQuery = true))로 진행했고, 엔티티 필드를 double[]로","datePublished":"2025-11-07T06:59:07.000Z","dateModified":"2025-11-07T06:59:07.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-304","inLanguage":"ko","image":["https://sunwon12.github.io/media/26e54200e75072260aafacc9.png"],"articleSection":"스프링"}</script></head><body><div id="root"><article><p>스프링</p><h1>[디프만, 밥토리] Hibernate 벡터, &quot;묻고 double[]로 가!&quot; 가 아니라.. float[]로 가!</h1><p>정순원 · <time datetime="2025-11-07T06:59:07.000Z">2025-11-07</time></p>            
+
+
+
+            <div class="contents_style"><h3><b><span>[개요]</span></b></h3>
+<p>디프만 프로젝트인 혼밥 식당 추천 서비스 밥토리에서 PostgreSQL의 pgvector 확장을 사용해 유사 상점 추천 기능을 구현했습니다.</p>
+<p>초기 프로토타이핑은 네이티브 쿼리(@Query(..., nativeQuery = true))로 진행했고, 엔티티 필드를 double[]로 사용했음에도 쿼리는 잘 작동했습니다.</p>
+<p>문제는 이 쿼리를 컴파일 시점의 안정성을 확보하기 위해 QueryDSL로 리팩토링하는 순간 발생했습니다. 잘 되던 double[] 타입이 갑자기 FunctionArgumentException을 일으켰습니다.</p>
+<p>이 글은 이 FunctionArgumentException의 원인을 추적하고, 네이티브 쿼리와 HQL(QueryDSL)의 동작 방식 차이를 이해하며 문제를 해결한 과정을 담은 트러블 슈팅 기록입니다.</p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/26e54200e75072260aafacc9.png" loading="lazy" width="2466" height="1414" /></span><figcaption>하이버네이트는 float과 double 배열을 벡터로 지원한다는 내용</figcaption>
+</figure>
+<p></p>
+<hr />
+<h3><b>[요약]</b></h3>
+<p><b>문제 현상</b></p>
+<ul>
+<li><b>double[]</b> 엔티티 필드 + 네이티브 쿼리 = 성공</li>
+<li><b>double[]</b> 엔티티 필드 + QueryDSL/HQL = 실패 (<b>FunctionArgumentException: ... requires a vector type, but argument is of type 'double[]'</b>)</li>
+</ul>
+<p><b>핵심 원인</b></p>
+<ul>
+<li><b>네이티브 쿼리 (성공 이유)</b>: Hibernate가 SQL을 파싱하거나 검증하지 않습니다. <b>double[]</b> 파라미터를 그대로 JDBC 드라이버에 전달하고, PostgreSQL이 <b>double precision[]</b> → <b>vector</b>로 암묵적 형변환(손실 발생)하여 쿼리가 성공합니다.</li>
+<li><b>QueryDSL/HQL (실패 이유)</b>: Hibernate가 HQL을 파싱하고 검증(<b>VectorArgumentValidator</b>)합니다. 이 검증기는 pgvector 표준에 따라 vector를 <b>float[]</b> 기준으로 구현했기 때문에, <b>double[]</b> 타입은 알 수 없는 벡터 타입으로 간주하여 예외를 발생시킵니다.</li>
+</ul>
+<p><b>해결 방법</b></p>
+<ul>
+<li>네이티브 쿼리의 성공에 속지 말고, Hibernate의 표준 구현인 float[]로 필드 타입을 변경합니다.</li>
+</ul>
+<hr />
+<h3><b>[해결 과정]</b></h3>
+<h4>1. 문제의 초기 코드</h4>
+<p>처음에는 임베딩 벡터가 고정밀도일 필요는 없다고 생각했지만,  float[] 말고 double[]로 선언하면, 후에 타입 변경 없이 더 폭 넓은 vector 값을 담을 수 있어 double[]을 사용했습니다.</p>
+<pre id="code_1762277698115" class="java"><code>@Entity
+public class StoreEmbedding {
+    // ...
+
+    @Column
+    @JdbcTypeCode(SqlTypes.VECTOR)
+    @Array(length = 1024) // 1024차원
+    private double[] embedding; // 👈 문제의 시작
+}</code></pre>
+<pre id="code_1762277719903" class="java"><code>// Q-class는 ArrayPath&lt;double[], Double&gt;로 정상 생성됨
+QStoreEmbedding se = new QStoreEmbedding("se");
+QStoreEmbedding targetSe = new QStoreEmbedding("targetSe");
+
+// "의미적 거리" (0에 가까울수록 유사함)
+NumberExpression&lt;Float&gt; semanticDistance = Expressions.numberTemplate(
+        Double.class, 
+        "cosine_distance({0}, {1})",
+        se.embedding,       // 👈 double[] 타입
+        targetSe.embedding  // 👈 double[] 타입
+);
+
+// ...
+.orderBy(semanticDistance.asc()) // 👈 여기서 예외 발생
+// ...</code></pre>
+<h4> </h4>
+<p><b>에러 발생: <code>FunctionArgumentException</code></b></p>
+<p>쿼리를 실행하자마자 에러 메시지가 출력되었습니다.</p>
+<blockquote>
+<p><code>...requires a vector type, but argument is of type 'double[]'</code></p>
+</blockquote>
+<p><code>cosine_distance</code>라는 함수는 알지만, 인자로 <code>double[]</code>이 들어오는 것을 허용하지 않는다는 의미였습니다. 아니,, float[]이랑 double[] 지원한다며,,, </p>
+<hr />
+<h4><b><b>[가설 1: 버전 문제인가? (기각)]</b></b></h4>
+<p>네이티브 지원이 제대로 안 되나?라는 생각에 스택을 점검했습니다.</p>
+<ul>
+<li><b>Spring Boot:</b><span> </span>3.3.0<span> </span>(확인)</li>
+<li><b>Hibernate:</b><span> </span>6.5.2<span> </span>(확인)</li>
+<li><b>Hibernate-Vector:</b><span> </span>6.5.2(확인)</li>
+<li><b>PostgreSQL JDBC:</b><span> </span>42.7.3<span> </span>(vector<span> </span>지원을 위해 42.7.0 이상 필요)</li>
+</ul>
+<p>스택 자체는 하이버네이트 vector<span> </span>지원을 위한 조합이 갖춰져 있었습니다. <b>버전 문제는 아니었습니다.</b></p>
+<hr />
+<h4><b>[가설 2: Q-Class가 벡터가 아닌 배열을 반환해서? (기각)]</b></h4>
+<p>네이티브 쿼리는 단순히 SQL 문자열이지만, QueryDSL은 엔티티의 메타모델(Q-Class)을 기반으로 쿼리를 생성합니다. 그렇다면 <span>Q-Class 생성 단계에서 문제가 발생했을 수도 있겠다</span>는 가설을 세웠습니다.</p>
+<p>에러 메시지 ... requires a vector type, but argument is of type 'double[]를 보고 가장 먼저 든 생각은 QueryDSL Q-Class 생성 문제였습니다.</p>
+<p>엔티티에 double[]을 선언하니, QueryDSL은 ArrayPath&lt;double[], Double&gt;라는 Q-Class를 생성했습니다. 혹시 Hibernate는 <b>VectorPath</b> 같은 특별한 타입을 기대하는데, QueryDSL이 이를 벡터로 인식하지 못하고 단순 배열(ArrayPath)로 반환해서 문제가 생긴 것 아닐까?</p>
+<p>즉, double[]을 감싸는 모종의 벡터 래퍼 객체가 필요하고, Q-Class가 그 래퍼 객체 타입으로 생성되어야 한다고 추측했습니다.</p>
+<p><b>하지만 이 가설은 접었습니다.</b></p>
+<p>@JdbcTypeCode(SqlTypes.VECTOR)는 Hibernate 6에서 도입된 <b>런타임 JDBC 타입 힌트</b>로, Hibernate가 실제로 SQL을 실행할 때 어떤 JDBC 타입으로 바인딩할지 결정하는 데 사용됩니다.</p>
+<p>하지만 QueryDSL의 Q-Class 생성은 <b>컴파일 타임</b>에 일어나며, 이 시점에는:</p>
+<ul>
+<li><b>@JdbcTypeCode</b> 애노테이션이 붙어 있어도, annotation processor는 이를 읽지 않습니다.</li>
+<li>단순히 Java 필드 타입(<b>double[]</b>)만 보고 ArrayPath&lt;double[], Double&gt;를 생성합니다.</li>
+<li>Hibernate가 런타임에 <b>SqlTypes.VECTOR</b>로 변환한다는 정보는 Q-Class 생성에 반영되지 않습니다.</li>
+</ul>
+<p><b>왜 "벡터 타입"을 생성하지 않나?</b></p>
+<p>QueryDSL은 Hibernate의 커스텀 타입 메타정보(<b>@JdbcTypeCode</b>, <b>UserType</b> 등)를 인식할 수 없기 때문입니다. QueryDSL은 JPA 표준만 따르는 범용 프레임워크입니다. Hibernate 6의 <b>@JdbcTypeCode</b>는 Hibernate 특화 기능이며, JPA 표준이 아닙니다.</p>
+<p>따라서 QueryDSL은 double[]을 그대로 <b>ArrayPath</b>로 생성하고, 이것이 PostgreSQL의 <b>vector</b> 타입으로 매핑된다는 사실을 알 수 없습니다.</p>
+<p><b>문제는 Q-Class 생성이 아니라, Q-Class가 전달한 double[] 타입을 Hibernate가 거부하고 있다는 것이었습니다.</b></p>
+<hr />
+<h2><b>[✅ 가설 3: 네이티브 쿼리와 QueryDSL의 동작 방식 차이]</b></h2>
+<p>가설 2가 기각되니 새로운 의문이 생겼습니다.</p>
+<p><b>double[] 타입이 Q-Class에 정상적으로 반영되고 있는데, 왜 네이티브 쿼리에서는 작동하고 QueryDSL에서는 작동하지 않을까?</b></p>
+<p>동일한 double[] 필드를 사용하는데 쿼리 방식에 따라 결과가 다르니, 둘의 동작 방식을 살펴볼 필요가 있었습니다.</p>
+<blockquote><span><b>QueryDSL (HQL) 플로우</b></span><br /><span>QueryDSL 코드(개발자) → </span><b><span>컴파일 타임 타입/문법 검증(Java 컴파일러 + Q-Class) → JPQL/HQL 문자열 생성 + 쿼리 구조 검증(QueryDSL 라이브러리) → HQL 파싱/검증/SQL 번역(Hibernate)</span></b><span>→ SQL 실행 요청(Hibernate) → DB 통신(JDBC) → SQL 실행 -&gt; (DB) 결과 반환(JDBC) → 객체 매핑(Hibernate)</span><b><span><br /><br /><b>네이티브 쿼리 (Native SQL) 플로우<br /></b></span></b><span><span>Native SQL 문자열(개발자) →<span> </span></span></span><span><span>[HQL 파싱/검증/SQL 번역 SKIP]</span><span>→ SQL 실행 요청(Hibernate) → DB 통신(JDBC) → SQL 실행(DB) → 결과 반환(JDBC) → 객체 매핑(Hibernate)</span></span><b></b><b></b></blockquote>
+<p><b>가설2에서 QueryDSL 쪽을 살펴봤으니 하이버네이트 HQL 파싱 로직을 살펴보겠습니다.</b></p>
+<p> </p>
+<p>Hibernate의 <b>VectorArgumentValidator</b> 클래스를 확인해보니, HQL 함수(<b>cosine_distance</b>, <b>euclidean_distance</b> 등)의 인자로 <b>float[]만 허용</b>하도록 구현되어 있었습니다.</p>
+<p><b>왜 float[]만 허용할까요?</b></p>
+<p>pgvector 깃허브와 스택오버플로우를 뒤져가며 조사해봤습니다.</p>
+<p> pgvector의 <b>vector</b> 타입은 내부적으로 <b>32비트 float(single-precision)만 지원</b>합니다. 64비트 double vector 타입은 아직 추가되지 않았습니다. double[]로 벡터 연산 시 손실이 발생합니다.</p>
+<p> Hibernate 개발팀은 pgvector 표준을 따라, vector 타입의 네이티브 지원 및 HQL 함수를 float[]을 기준으로 구현했습니다.</p>
+<p><span>+) OpenAI 등 대부분의 임베딩 모델은 32비트 float을 표준으로 사용합니다.(Oracle 23AI만 double 지원)</span></p>
+<hr />
+<p><b>[Native Query vs HQL/QueryDSL: 동작 방식]</b></p>
+<p><b>Native Query (성공)</b></p>
+<ol>
+<li><b>Hibernate가 SQL을 파싱하거나 검증하지 않습니다. </b>(nativeQuery = true)</li>
+<li><b>VectorArgumentValidator가 실행되지 않습니다.</b></li>
+<li><b>double[]</b> 파라미터를 그대로 JDBC 드라이버에 전달합니다.</li>
+<li>PostgreSQL JDBC 드라이버는 이를 <b>double precision[]</b> (PostgreSQL의 double 배열 타입)으로 DB에 전송합니다.</li>
+<li>PostgreSQL 서버가 cosine_distance(double precision[], double precision[])를 만나면, <b>cosine_distance</b> 함수가 <b>vector</b> 타입을 요구하므로 <b>double precision[]</b> → <b>vector</b>로 암묵적 형변환을 시도합니다.<b>(손실 발생)</b></li>
+<li>형변환이 성공하고 쿼리가 정상 실행됩니다.</li>
+</ol>
+<pre id="code_1762497508729" class="sql"><code>   String sql = """
+                SELECT s.*
+                FROM store s
+                INNER JOIN store_embedding se ON s.id = se.store_id
+                INNER JOIN store_embedding target_se ON target_se.store_id = :storeId
+                WHERE s.id IN (:candidateIds)
+                  AND se.embedding IS NOT NULL
+                  AND target_se.embedding IS NOT NULL
+                  AND se.embedding_status = :embeddingStatus
+                  AND target_se.embedding_status = :embeddingStatus
+                ORDER BY se.embedding &lt;=&gt; target_se.embedding
+                LIMIT :limit
+                """;</code></pre>
+<p><b>HQL/QueryDSL (실패)</b></p>
+<ol>
+<li>Hibernate가 HQL을 파싱하고 <b>VectorArgumentValidator로 함수 인자를 검증</b>합니다.</li>
+<li>이 검증기는 HQL 함수 인자로 <b>float[]만 허용</b>하도록 등록되어 있습니다. ← <b>double[]로 벡터 변환 시 손실 발생 방지</b></li>
+<li>double[]이 들어오자, "등록되지 않은 벡터 타입"으로 간주하고 <b>FunctionArgumentException</b>을 발생시킵니다.</li>
+</ol>
+<h4> </h4>
+<p><b>최종 수정 코드</b></p>
+<p><b>1. 엔티티 수정 (<code>double[]</code> -&gt; <code>float[]</code>)</b></p>
+<pre class="groovy"><code>@Entity
+public class StoreEmbedding {
+    // ...
+
+    @Column(columnDefinition = "vector(1024)")
+    private float[] embedding; // 👈 float[]로 변경
+}</code></pre>
+<hr />
+<h3><b>[결과]</b></h3>
+<p>엔티티 필드를 double[]에서 float[]로 변경하고 관련 코드를 수정한 뒤, QueryDSL 쿼리가 정상적으로 동작하는 것을 확인했습니다.</p>
+<p>이번 트러블 슈팅의 가장 큰 성과는, cosine_distance 같은 HQL 함수 호출이 막혔을 때, 포기하지 않고 <b>네이티브 쿼리로 우회하지 않았다</b>는 점입니다. 만약 네이티브 쿼리를 사용했다면, double[]을 벡터를 계속 사용했을 것이고, 후에 손실이 발생하는 추천 결과를 반환했을 수도 있었을 겁니다. </p>
+<hr />
+<h3><b>[배운점]</b></h3>
+<p>네이티브 쿼리는 실행을 JDBC 드라이버와 DB에게 바로 위임하지만, QueryDSL(HQL)은 Hibernate라는 추상화 계층을 통과하며 검증 단계를 한 번 더 거친다는 차이를 알게되었습니다. </p>
+<p> </p>
+<p> </p>
+<p>이번 기회에 그동안 트러블 슈팅을 해결하는 과정에서 기술의 동작방식을 명확히 규정하지 않고, 눈에 보이는 차이점부터 주먹구구식으로 가설을 세웠구나라는 생각이 들었습니다 . 처음부터 두 방식의 동작 원리를 명확히 구분했다면, Hibernate 예외를 QueryDSL 예외로 오해하는 일 없이 더 빨리 근본 원인을 찾았을 것입니다.<br /><br /></p>
+<p>이번 경험을 바탕으로, 앞으로는 문제가 발생했을 때 눈앞의 현상에 매몰되지 않고, 각 기술 스택의 플로우에 기반한 체계적인 가설을 세우고 검증하는 개발자로 성장하겠습니다!</p>
+<hr />
+<p><b>참고</b></p>
+<p><a href="https://docs.spring.io/spring-data/jpa/reference/4.0/repositories/vector-search.html" target="_blank" rel="noopener noreferrer">https://docs.spring.io/spring-data/jpa/reference/4.0/repositories/vector-search.html</a></p>
+<figure id="og_1762278198539"><a href="https://docs.spring.io/spring-data/jpa/reference/4.0/repositories/vector-search.html" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">Vector Search :: Spring Data JPA</p>
+<p class="og-desc">With the rise of Generative AI, Vector databases have gained strong traction in the world of databases. These databases enable efficient storage and querying of high-dimensional vectors, making them well-suited for tasks such as semantic search, recommenda</p>
+<p class="og-host">docs.spring.io</p>
+</div>
+</a></figure>
+<p> </p>
+<p><a href="https://discourse.hibernate.org/t/how-to-use-criteria-api-to-build-query-with-vector-operation-such-as-euclidean-distance/11789" target="_blank" rel="noopener noreferrer">https://discourse.hibernate.org/t/how-to-use-criteria-api-to-build-query-with-vector-operation-such-as-euclidean-distance/11789</a></p>
+<figure id="og_1762278724709"><a href="https://discourse.hibernate.org/t/how-to-use-criteria-api-to-build-query-with-vector-operation-such-as-euclidean-distance/11789" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">How to use criteria Api to build query with vector operation such as euclidean distance</p>
+<p class="og-desc">Hi everyone, I am posting my issue here but please let me know if this is not the appropriate place to do so. I am trying to write a criteria query that order the results based on a vector distance. My entity field holding the vector (an embedding coming f</p>
+<p class="og-host">discourse.hibernate.org</p>
+</div>
+</a></figure>
+<p> </p>
+<p><a href="https://docs.hibernate.org/orm/7.1/userguide/html_single/#vector-module" target="_blank" rel="noopener noreferrer">https://docs.hibernate.org/orm/7.1/userguide/html_single/#vector-module</a></p>
+<figure id="og_1762284711345"><a href="https://docs.hibernate.org/orm/7.1/userguide/html_single/#vector-module" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">Hibernate ORM User Guide</p>
+<p class="og-desc">Starting in 6.0, Hibernate allows to configure the default semantics of List without @OrderColumn via the hibernate.mapping.default_list_semantics setting. To switch to the more natural LIST semantics with an implicit order-column, set the setting to LIST.</p>
+<p class="og-host">docs.hibernate.org</p>
+</div>
+</a></figure>
+<p><a href="https://github.com/pgvector/pgvector/tree/master/src" target="_blank" rel="noopener noreferrer">https://github.com/pgvector/pgvector/tree/master/src</a></p>
+<figure id="og_1762286917444"><a href="https://github.com/pgvector/pgvector/tree/master/src" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">pgvector/src at master · pgvector/pgvector</p>
+<p class="og-desc">Open-source vector similarity search for Postgres. Contribute to pgvector/pgvector development by creating an account on GitHub.</p>
+<p class="og-host">github.com</p>
+</div>
+</a></figure>
+<p> </p>
+<p><a href="https://github.com/hibernate/hibernate-orm/blob/7.1/hibernate-vector/src/main/java/org/hibernate/vector/PGVectorTypeContributor.java" target="_blank" rel="noopener noreferrer">https://github.com/hibernate/hibernate-orm/blob/7.1/hibernate-vector/src/main/java/org/hibernate/vector/PGVectorTypeContributor.java</a></p>
+<figure id="og_1762287623182"><a href="https://github.com/hibernate/hibernate-orm/blob/7.1/hibernate-vector/src/main/java/org/hibernate/vector/PGVectorTypeContributor.java" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">hibernate-orm/hibernate-vector/src/main/java/org/hibernate/vector/PGVectorTypeContributor.java at 7.1 · hibernate/hibernate-orm</p>
+<p class="og-desc">Idiomatic persistence for Java and relational databases - hibernate/hibernate-orm</p>
+<p class="og-host">github.com</p>
+</div>
+</a></figure>
+<p> </p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

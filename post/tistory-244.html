@@ -1,0 +1,124 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G1알고리즘: 수학(포함배제원리 + 모듈러 연산) 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/16565 #문제 풀이 쌍이 맞는 조합 카드 4개를 뽑고 나서 나머지 카드를 뽑으면 된다. 쌍이 맞는 4개의 카드를 뽑는 경우의"><title>[백준 16565] N포커 / 자바 / 수학(포함배제원리 + 모듈러 연산) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 16565] N포커 / 자바 / 수학(포함배제원리 + 모듈러 연산) — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G1알고리즘: 수학(포함배제원리 + 모듈러 연산) 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/16565 #문제 풀이 쌍이 맞는 조합 카드 4개를 뽑고 나서 나머지 카드를 뽑으면 된다. 쌍이 맞는 4개의 카드를 뽑는 경우의"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-244"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-244"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-09-23T04:59:17.000Z"><meta property="article:modified_time" content="2024-09-23T04:59:17.000Z"><meta property="article:section" content="알고리즘/수학"><meta property="og:image" content="https://sunwon12.github.io/media/db2ef0d9761fbab41560c442.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 16565] N포커 / 자바 / 수학(포함배제원리 + 모듈러 연산)","description":"#문제 레벨: G1알고리즘: 수학(포함배제원리 + 모듈러 연산) 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/16565 #문제 풀이 쌍이 맞는 조합 카드 4개를 뽑고 나서 나머지 카드를 뽑으면 된다. 쌍이 맞는 4개의 카드를 뽑는 경우의","datePublished":"2024-09-23T04:59:17.000Z","dateModified":"2024-09-23T04:59:17.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-244","inLanguage":"ko","image":["https://sunwon12.github.io/media/db2ef0d9761fbab41560c442.png"],"articleSection":"알고리즘/수학"}</script></head><body><div id="root"><article><p>알고리즘/수학</p><h1>[백준 16565] N포커 / 자바 / 수학(포함배제원리 + 모듈러 연산)</h1><p>정순원 · <time datetime="2024-09-23T04:59:17.000Z">2024-09-23</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G1<br />알고리즘: 수학(포함배제원리 + 모듈러 연산) </b><br /><b>풀이시간: 1시간<br />힌트 참조 유무: 유</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/16565" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/16565</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/db2ef0d9761fbab41560c442.png" loading="lazy" width="1070" height="1318" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p>쌍이 맞는 조합 카드 4개를 뽑고 나서 나머지 카드를 뽑으면 된다. </p>
+<p>쌍이 맞는 4개의 카드를 뽑는 경우의 수는 13이고 나머지 카드를 뽑는 건 52-4= 48에서 N-4를 뽑으면 되니</p>
+<p>48C(N-4)를 해주면된다. 13x 48C(N-4)</p>
+<p><b>위는 틀렸다.</b></p>
+<p>위 공식은 두 개 이상의 포카드가 있는 경우를 <b>중복 계산</b>할 수 있다. 예를 들면 N=8일 때 K 조합을 뽑고  48C4에서 포카드 조합이 나오거나 안 나오거나 두 케이스를 커버칠 수 있는 거 아니야? 라고 생각할 수 있다. 그 생각이 맞다. 그러나 우리는 중복을 해결하지 못했다. </p>
+<p>1. 처음에 조합카드를 뽑을 때 K조합을 뽑고 남은 카드 중 무작위로 4장을 뽑을 때 에이스 조합이 나왔다.</p>
+<p>2. 처음에 조합카드를 뽑을 때 에이스 조합을 뽑고 남은 카드 중 무작위로 4장을 뽑을 때 K 조합이 나왔다.</p>
+<p>이 두가지 케이스가 같다. 즉, <span><span> </span>13x<span> </span></span>48C(N-4)에는 중복이 발생하는 공식이다.</p>
+<hr />
+<p>우린 조합이 1일 때, 조합이 2일 떄 .... 조합이 13일 때를 케이스 별로 나눠서 구해야 한다.</p>
+<p>여기서 배워가는 게<b> 포함배제 원리, 모듈러 연산</b>이다.</p>
+<p>모듈러 연산은 아래 링크에서 학습하고 오자.</p>
+<p><a href="https://jsw5913.tistory.com/204" target="_blank" rel="noopener noreferrer">https://jsw5913.tistory.com/204</a></p>
+<figure id="og_1727066923969"><a href="https://jsw5913.tistory.com/204" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">[백준 11401] 이항 계수3 / 자바 / 수학(파스칼 + 모듈러)</p>
+<p class="og-desc">#문제         레벨: G1알고리즘: 수학(파스칼 + 모듈러풀이시간: 1시간 힌트 참조 유무: 유https://www.acmicpc.net/problem/11401#문제 풀이          이항 개수란 N개에서 순서상관없이 K개를 뽑는 것을</p>
+<p class="og-host">jsw5913.tistory.com</p>
+</div>
+</a></figure>
+<p> </p>
+<p> </p>
+<ul>
+<li>포함-배제의 원리를 써서 1개 이상의 포카드 세트를 포함하는 모든 경우를 계산한다.</li>
+<li>각 단계:
+<ul>
+<li>i개의 포카드 세트를 고르는 방법의 수를 계산한다 (13Ci).</li>
+<li>남은 카드를 고르는 방법의 수를 계산한다 ((52-4i)C(N-4i)).</li>
+<li>이 두 값을 곱한다.</li>
+</ul>
+</li>
+<li>홀수 개의 세트를 고르는 경우는 더하고, 짝수 개의 세트를 고르는 경우는 뺀다 (포함-배제 원리).</li>
+</ul>
+<p> </p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1727066649098" class="java"><code>import java.util.*;
+
+public class Main {
+    static final int MOD = 10007;
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int N = sc.nextInt();
+        System.out.println(solve(N));
+        sc.close();
+    }
+
+    static int solve(int N) {
+        if (N &lt; 4) return 0;
+        
+        long total = 0;
+        int maxSets = Math.min(N / 4, 13);  // 최대 가능한 포카드 세트 수
+
+        for (int i = 1; i &lt;= maxSets; i++) {
+            long ways = combination(13, i);  // i개의 포카드 세트 선택
+            ways = (ways * combination(52 - 4*i, N - 4*i)) % MOD;  // 나머지 카드 선택
+            if (i % 2 == 1) {
+                total = (total + ways) % MOD;  // 홀수 개의 세트: 더하기
+            } else {
+                total = (total - ways + MOD) % MOD;  // 짝수 개의 세트: 빼기
+            }
+        }
+
+        return (int)total;
+    }
+
+    static long combination(int n, int r) {
+        if (r &gt; n) return 0;
+        long result = 1;
+        r = Math.min(r, n - r);
+        for (int i = 0; i &lt; r; i++) {
+            result = (result * (n - i)) % MOD;
+            result = (result * modInverse(i + 1, MOD)) % MOD;
+        }
+        return result;
+    }
+
+    static long modInverse(int a, int m) {
+        return power(a, m - 2, m);
+    }
+
+    
+    static long power(long base, int exponent, int mod) {
+        long result = 1;
+        base %= mod;
+        //제곱 계산 수를 줄여주기 위함
+        while (exponent &gt; 0) {
+            if (exponent % 2 == 1) {
+                result = (result * base) % mod;
+            }
+            exponent &gt;&gt;= 1;
+            base = (base * base) % mod;
+        }
+        return result;
+    }
+}</code></pre>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

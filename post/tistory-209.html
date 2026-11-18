@@ -1,0 +1,184 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G3알고리즘: dp + dfs풀이시간: 힌트 참조 유무: https://www.acmicpc.net/problem/2186 #문제 풀이 처음 문제를 봤을 때 별 생각없이 아래와 같이 dfs 코드를 짰다. 코드는 문제에 맞게 구현됐다. 단지, 시간 초과가 날 뿐이다... 잠"><title>[백준 2186] 문자판 / 자바 / dp + dfs — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 2186] 문자판 / 자바 / dp + dfs — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G3알고리즘: dp + dfs풀이시간: 힌트 참조 유무: https://www.acmicpc.net/problem/2186 #문제 풀이 처음 문제를 봤을 때 별 생각없이 아래와 같이 dfs 코드를 짰다. 코드는 문제에 맞게 구현됐다. 단지, 시간 초과가 날 뿐이다... 잠"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-209"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-209"><meta property="og:type" content="article"><meta property="article:published_time" content="2025-01-22T11:23:37.000Z"><meta property="article:modified_time" content="2025-01-22T11:23:37.000Z"><meta property="article:section" content="알고리즘/DP"><meta property="og:image" content="https://sunwon12.github.io/media/851b12c1e331a528dfe25158.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 2186] 문자판 / 자바 / dp + dfs","description":"#문제 레벨: G3알고리즘: dp + dfs풀이시간: 힌트 참조 유무: https://www.acmicpc.net/problem/2186 #문제 풀이 처음 문제를 봤을 때 별 생각없이 아래와 같이 dfs 코드를 짰다. 코드는 문제에 맞게 구현됐다. 단지, 시간 초과가 날 뿐이다... 잠","datePublished":"2025-01-22T11:23:37.000Z","dateModified":"2025-01-22T11:23:37.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-209","inLanguage":"ko","image":["https://sunwon12.github.io/media/851b12c1e331a528dfe25158.png"],"articleSection":"알고리즘/DP"}</script></head><body><div id="root"><article><p>알고리즘/DP</p><h1>[백준 2186] 문자판 / 자바 / dp + dfs</h1><p>정순원 · <time datetime="2025-01-22T11:23:37.000Z">2025-01-22</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G3<br />알고리즘: dp + dfs</b><br /><b>풀이시간: <br />힌트 참조 유무:</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/2186" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/2186</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/851b12c1e331a528dfe25158.png" loading="lazy" width="1041" height="1433" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p> </p>
+<p>처음 문제를 봤을 때 별 생각없이 아래와 같이 dfs 코드를 짰다. 코드는 문제에 맞게 구현됐다. 단지, 시간 초과가 날 뿐이다...</p>
+<p>잠시 이 dfs 코드를 흝어봐주고 내려와주라.</p>
+<p><b>dfs코드</b></p>
+<pre id="code_1723345357323" class="arduino"><code>import java.io.*;
+import java.util.*;
+
+public class Main {
+    static int N, M, K;
+    static char[][] board;
+    static String word;
+    static int[] dx = {-1, 1, 0, 0};
+    static int[] dy = {0, 0, -1, 1};
+    static long count = 0;
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        N = Integer.parseInt(st.nextToken());
+        M = Integer.parseInt(st.nextToken());
+        K = Integer.parseInt(st.nextToken());
+
+        board = new char[N][M];
+        for (int i = 0; i &lt; N; i++) {
+            board[i] = br.readLine().toCharArray();
+        }
+
+        word = br.readLine();
+
+        for (int i = 0; i &lt; N; i++) {
+            for (int j = 0; j &lt; M; j++) {
+                if (board[i][j] == word.charAt(0)) {
+                    dfs(1, i, j);
+                }
+            }
+        }
+
+        System.out.println(count);
+    }
+
+    static void dfs(int index, int x, int y) {
+        if (index == word.length()) {
+            count++;
+            return;
+        }
+
+        for (int dir = 0; dir &lt; 4; dir++) {
+            for (int k = 1; k &lt;= K; k++) {
+                int nx = x + dx[dir] * k;
+                int ny = y + dy[dir] * k;
+                
+                if (nx &lt; 0 || nx &gt;= N || ny &lt; 0 || ny &gt;= M) {
+                    break;  // 범위를 벗어나면 더 이상 이 방향으로 진행하지 않음
+                }
+                
+                if (board[nx][ny] == word.charAt(index)) {
+                    dfs(index + 1, nx, ny);
+                }
+            }
+        }
+    }
+}</code></pre>
+<p> </p>
+<p> </p>
+<p>나의 경우는 잘못된 접근 방법이다.<b> 무조건 풀이 알고리즘을 생각하고 알고리즘의 시간복잡도를 예측해봐야 한다.</b> 위 dfs 알고리즘의 빅오는 아래와 같다.</p>
+<p><b>최악의 경우 계산:</b></p>
+<ul>
+<li>각 위치(N×M)에서 시작 가능</li>
+<li>각 단계에서 4방향, K칸씩 이동 가능 (4×K 가지 선택)</li>
+<li>단어 길이(L)만큼 반복</li>
+</ul>
+<p>따라서 <b>시간복잡도는 O(N x M x 4k^L)</b>와 같고, 숫자를 대입해 보면 <span>100 × 100 × 20^80 이다. 연산 수가 2억이 훨씬은 넘기 때문에 자명하게 통과할 수 없는 알고리즘이라는 것을 확인할 수 있다.</span></p>
+<div>
+<div> </div>
+</div>
+<p><br />우린 dfs에서 시간초과가 난다면, 규칙이 있는 문제이거나 dp를 고려해야 한다. 이 문제에는 규칙이 없음이 극명해 dfs 코드에 dp를 접목시켰다. </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/c39342d7ba7e0c8af429d09c.png" loading="lazy" width="301" height="282" /></span></figure>
+<p></p>
+<p>만약 위와 같은 예시라면 맨 아래 B에서 시작할 때 위와 같이 탐색 할 것입니다. </p>
+<p> </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/48e65219593f77092cdc136a.png" loading="lazy" width="289" height="276" /></span></figure>
+<p></p>
+<p>만약 dp를 적용하려고 한다면, 두 번 째 B에서 부터 탐색할 때 맨 아래 B가 탐색한 거와 똑같이 탐색할 것입니다. 근데 그럴 필요가 있을 때까요? 그 경로는 이미 R이 탐색을 해봤기 때문에 알고 있습니다. 그래서 dp를 이용하다면 R에서 탐색을 진행하지 않고 이전의 탐색을 이용해서 저장했던 값을 리턴해주는 것입니다.</p>
+<p><b>dp[x][y][index]</b><span>는 (x, y) 위치에서 시작하여 단어의<span> </span></span>index<span>번째 문자부터 끝까지 만들 수 있는 경로의 수를 저장한다. 예를 들면</span></p>
+<ul>
+<li>dp[2][3][0] = 5는 (2, 3) 위치에서 시작하여 단어 전체를 만들 수 있는 경로가 5개 있다는 의미이다.</li>
+<li>dp[1][1][2] = 3은 (1, 1) 위치에서 시작하여 단어의 3번째 문자부터 끝까지 만들 수 있는 경로가 3개 있다는 의미이다.</li>
+</ul>
+<p> </p>
+<p>이 문제의 dp의 최악의 시간복잡도는 dp 배열을 한 번씩 값을 넣어보는 것이기 때문에 식은 아래와 같습니다.</p>
+<p><b><span><span><span>상태</span><span> </span><span>공간</span><span> </span><span>크기</span></span><span>×</span></span><span><span><span>각</span><span> </span><span>상태</span><span> </span><span>계산</span><span> </span><span>비용</span></span><span>=</span></span><span><span>O</span><span>(</span><span>N</span><span>×</span></span><span><span>M</span><span>×</span></span><span><span>L</span><span>×4</span></span><span><span>K</span><span>)</span></span></b></p>
+<p>100 x 100 x 80 x 20 = 1600백만입니다. 2억 미만이기 때문에 충분히 통과 가능한 시간 복잡도입니다.</p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<p><b>dp + dfs 코드</b></p>
+<pre id="code_1723345488403" class="java"><code>import java.io.*;
+import java.util.*;
+
+public class Main {
+    static int N, M, K;
+    static char[][] board;
+    static String word;
+    static long[][][] dp;
+    static int[] dx = {-1, 1, 0, 0};
+    static int[] dy = {0, 0, -1, 1};
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        N = Integer.parseInt(st.nextToken());
+        M = Integer.parseInt(st.nextToken());
+        K = Integer.parseInt(st.nextToken());
+
+        board = new char[N][M];
+        for (int i = 0; i &lt; N; i++) {
+            board[i] = br.readLine().toCharArray();
+        }
+
+        word = br.readLine();
+        dp = new long[N][M][word.length()];
+        for (int i = 0; i &lt; N; i++) {
+            for (int j = 0; j &lt; M; j++) {
+                Arrays.fill(dp[i][j], -1);
+            }
+        }
+
+        long result = 0;
+        for (int i = 0; i &lt; N; i++) {
+            for (int j = 0; j &lt; M; j++) {
+                if (board[i][j] == word.charAt(0)) {
+                    result += dfs(i, j, 0);
+                }
+            }
+        }
+
+        System.out.println(result);
+    }
+
+    static long dfs(int x, int y, int index) {
+        if (index == word.length() - 1) return 1;
+        if (dp[x][y][index] != -1) return dp[x][y][index];
+
+        dp[x][y][index] = 0;
+        for (int i = 0; i &lt; 4; i++) {
+            for (int k = 1; k &lt;= K; k++) {
+                int nx = x + dx[i] * k;
+                int ny = y + dy[i] * k;
+                if (nx &gt;= 0 &amp;&amp; nx &lt; N &amp;&amp; ny &gt;= 0 &amp;&amp; ny &lt; M &amp;&amp; board[nx][ny] == word.charAt(index + 1)) {
+                    dp[x][y][index] += dfs(nx, ny, index + 1);
+                }
+            }
+        }
+
+        return dp[x][y][index];
+    }
+}</code></pre>
+<p> </p>
+<p> </p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

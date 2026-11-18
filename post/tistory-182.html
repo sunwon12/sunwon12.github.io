@@ -1,0 +1,91 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G2알고리즘: dfs 풀이시간: 1시간 힌트 참조 유무: 유 https://www.acmicpc.net/problem/3109 #문제 풀이 1. 왼쪽에서 오른쪽으로 움직인다. 2. X는 갈 수 없는 곳이다. 3. 최대한 많은 곳을 가기 위해서는 왼쪽 맨위부터 시작해 오른쪽"><title>[백준 3109] 빵집 / 자바 / dfs — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 3109] 빵집 / 자바 / dfs — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G2알고리즘: dfs 풀이시간: 1시간 힌트 참조 유무: 유 https://www.acmicpc.net/problem/3109 #문제 풀이 1. 왼쪽에서 오른쪽으로 움직인다. 2. X는 갈 수 없는 곳이다. 3. 최대한 많은 곳을 가기 위해서는 왼쪽 맨위부터 시작해 오른쪽"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-182"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-182"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-07-23T06:10:12.000Z"><meta property="article:modified_time" content="2024-07-23T06:10:12.000Z"><meta property="article:section" content="알고리즘/DFS"><meta property="og:image" content="https://sunwon12.github.io/media/f253c5188a2b42c4e4c557f5.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 3109] 빵집 / 자바 / dfs","description":"#문제 레벨: G2알고리즘: dfs 풀이시간: 1시간 힌트 참조 유무: 유 https://www.acmicpc.net/problem/3109 #문제 풀이 1. 왼쪽에서 오른쪽으로 움직인다. 2. X는 갈 수 없는 곳이다. 3. 최대한 많은 곳을 가기 위해서는 왼쪽 맨위부터 시작해 오른쪽","datePublished":"2024-07-23T06:10:12.000Z","dateModified":"2024-07-23T06:10:12.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-182","inLanguage":"ko","image":["https://sunwon12.github.io/media/f253c5188a2b42c4e4c557f5.png"],"articleSection":"알고리즘/DFS"}</script></head><body><div id="root"><article><p>알고리즘/DFS</p><h1>[백준 3109] 빵집 / 자바 / dfs</h1><p>정순원 · <time datetime="2024-07-23T06:10:12.000Z">2024-07-23</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G2<br />알고리즘: dfs </b><br /><b>풀이시간: 1시간 <br />힌트 참조 유무: 유</b><b></b></p>
+<p><b><a href="https://www.acmicpc.net/problem/3109" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/3109</a></b></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/f253c5188a2b42c4e4c557f5.png" loading="lazy" width="1034" height="1391" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p> </p>
+<p>1. 왼쪽에서 오른쪽으로 움직인다.</p>
+<p>2.  X는 갈 수 없는 곳이다. </p>
+<p>3. 최대한 많은 곳을 가기 위해서는 왼쪽 맨위부터 시작해 오른쪽에 놓을 수 있는 가장 위 부터 차근차근 파이프를 설치해야 한다.</p>
+<p> </p>
+<p>문제에서는 말해준다. <b>세 방향으로 움직일 수 있다고.</b> (오른쪽 위, 오른쪽, 오른쪽 아래 ) 그러면 dfs 탐색을 4방향{ dx = {1,0,0,-1}  dy = { 0,1,-1,0} } 처럼 오른쪽으로 가는 건 고정이니<b> dy = {1, 0, -1} 로 만들 수 있겠다.</b> 여기서 놓치면 안 되는 게 dy의 순서이다. <b>가장 위부터 놓여야 많이 놓을 수 있으니 1,0,-1 꼭 이 순으로 탐색해야 한다.</b></p>
+<p><b>이미 탐색한 점은 파이프를 놓는데 실패했는지 성공했는지 알았기 때문에 더 탐색 안해도 된다.</b> 더 쉽게 말하면 성공했으면 파이프는 겹치면 안되므로 그 점을 탐색하면 안되는 거고, 실패했으면, 이미 그 점을 통해봤자 실패한 경로이기 때문에 탐색을 안 해도 된다. 그래서 탐색한 경로는 건물과 같이 'X' 로 표시할 거다.</p>
+<p> </p>
+<p><b>그럼 (0,0) (1,0) (2,0)  .... 이렇게 차례대로 dfs하면 된다.</b></p>
+<p> </p>
+<p><b>+) 값을 파라미터로 넘겨줘 전역변수를 수정하거나, 조건에 해당하면 reurn int로 해서 값을 받거나 하는 dfs문만 짜본 사람 같은 경우는 return 타입이 boolean인 dfs를 작성해볼 수 있는 문제이다.</b></p>
+<p> </p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1721714332709" class="java"><code>import java.io.*;
+import java.util.*;
+
+public class Main {
+    static int R, C;
+    static char[][] map;
+    static int[] dy = {-1, 0, 1}; // 오른쪽 위, 오른쪽, 오른쪽 아래
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+
+        R = Integer.parseInt(st.nextToken());
+        C = Integer.parseInt(st.nextToken());
+        map = new char[R][C];
+
+        for (int i = 0; i &lt; R; i++) {
+            map[i] = br.readLine().toCharArray();
+        }
+
+        int count = 0;
+        for (int i = 0; i &lt; R; i++) {
+            if (dfs(i, 0)) {
+                count++;
+            }
+        }
+
+        System.out.println(count);
+    }
+
+    static boolean dfs(int x, int y) {
+        if (y == C - 1) {
+            return true;
+        }
+
+        for (int i = 0; i &lt; 3; i++) {
+            int nx = x + dy[i];
+            int ny = y + 1;
+
+            if (nx &gt;= 0 &amp;&amp; nx &lt; R &amp;&amp; ny &lt; C &amp;&amp; map[nx][ny] == '.') {
+                map[nx][ny] = 'x'; // 방문한 곳을 표시
+                if (dfs(nx, ny)) {
+                    return true;
+                }
+                // 백트래킹하지 않음
+            }
+        }
+
+        return false;
+    }
+}</code></pre>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

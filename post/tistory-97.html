@@ -1,0 +1,121 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 레벨: G5알고리즘: 그리디풀이시간: 1시간힌트 참조 유무: 무 https://www.acmicpc.net/problem/11000 1 번째 시도 끝나는 시간으로 정렬 현재 인덱스 끝나는 시간이 다음 인덱스 시작 시간보다 크다면 answer++ 방의 개수를 새는 자료구조 고민 mi"><title>항해99 32일차 TIL(강의실 배정 / 백준) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="항해99 32일차 TIL(강의실 배정 / 백준) — 아무튼, 쓰기"><meta property="og:description" content="문제 레벨: G5알고리즘: 그리디풀이시간: 1시간힌트 참조 유무: 무 https://www.acmicpc.net/problem/11000 1 번째 시도 끝나는 시간으로 정렬 현재 인덱스 끝나는 시간이 다음 인덱스 시작 시간보다 크다면 answer++ 방의 개수를 새는 자료구조 고민 mi"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-97"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-97"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-05-01T02:30:08.000Z"><meta property="article:modified_time" content="2024-05-01T02:30:08.000Z"><meta property="article:section" content="알고리즘/그리디"><meta property="og:image" content="https://sunwon12.github.io/media/4f5ee81a9882258f7b074ada.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"항해99 32일차 TIL(강의실 배정 / 백준)","description":"문제 레벨: G5알고리즘: 그리디풀이시간: 1시간힌트 참조 유무: 무 https://www.acmicpc.net/problem/11000 1 번째 시도 끝나는 시간으로 정렬 현재 인덱스 끝나는 시간이 다음 인덱스 시작 시간보다 크다면 answer++ 방의 개수를 새는 자료구조 고민 mi","datePublished":"2024-05-01T02:30:08.000Z","dateModified":"2024-05-01T02:30:08.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-97","inLanguage":"ko","image":["https://sunwon12.github.io/media/4f5ee81a9882258f7b074ada.png"],"articleSection":"알고리즘/그리디"}</script></head><body><div id="root"><article><p>알고리즘/그리디</p><h1>항해99 32일차 TIL(강의실 배정 / 백준)</h1><p>정순원 · <time datetime="2024-05-01T02:30:08.000Z">2024-05-01</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<p><b>레벨:  G5<br />알고리즘: 그리디</b><br /><b>풀이시간: 1시간<br />힌트 참조 유무: 무</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/11000" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/11000</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/4f5ee81a9882258f7b074ada.png" loading="lazy" width="941" height="796" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<ul>
+<li>끝나는 시간으로 정렬 </li>
+<li>현재 인덱스 끝나는 시간이 다음 인덱스 시작 시간보다 크다면 answer++ </li>
+<li>방의 개수를 새는 자료구조 고민 
+<ul>
+<li> min변수에 방 최소 개수 담고 우선순위에큐에 끝나는 시간 담기 </li>
+</ul>
+</li>
+</ul>
+<pre id="code_1714368963364" class="java"><code>import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader((new InputStreamReader(System.in)));
+        int N = Integer.parseInt(br.readLine());
+
+        int[][] times = new int[N][2];
+        for (int i = 0; i &lt; N; i++) {
+            String[] s = br.readLine().split(" ");
+            times[i][0] = Integer.parseInt(s[0]);
+            times[i][1] = Integer.parseInt(s[1]);
+        }
+
+        Arrays.sort(times, (o1, o2) -&gt; o1[1] == o2[1] ? o1[0] - o2[0] : o1[1] - o2[1]);
+
+        int min = 0;
+        PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;();
+        //0시간으로 하나 초기화
+        pq.add(0);
+        for (int i = 0; i &lt; N; i++) {
+
+            //가장 빨리 끝나는 강의실이 현재인덱스 강의 시작 시간보다 빨리 끝나는 경우
+            if (pq.peek() &lt;= times[i][0]) {
+                pq.poll();
+                pq.add(times[i][1]);
+            } else {
+                pq.add(times[i][1]);
+            }
+
+            min = Math.max(min, pq.size());
+        }
+
+        System.out.println(min);
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/4d55436b3d907cd6c902f4ec.png" loading="lazy" width="989" height="89" /></span></figure>
+<p></p>
+<h3><span><b>2 번째 시도  </b></span></h3>
+<ul>
+<li>굳이 min변수가 필요 없어 없앴다.</li>
+</ul>
+<pre id="code_1714368976671" class="java"><code>import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader((new InputStreamReader(System.in)));
+        int N = Integer.parseInt(br.readLine());
+
+        int[][] times = new int[N][2];
+        for (int i = 0; i &lt; N; i++) {
+            String[] s = br.readLine().split(" ");
+            times[i][0] = Integer.parseInt(s[0]);
+            times[i][1] = Integer.parseInt(s[1]);
+        }
+
+        Arrays.sort(times, (o1, o2) -&gt; o1[0] == o2[0] ? o1[1] - o2[1] : o1[0] - o2[0]);
+
+        PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;();
+        //0시간으로 하나 초기화
+        pq.add(0);
+        for (int i = 0; i &lt; N; i++) {
+
+            //가장 빨리 끝나는 강의실이 현재인덱스 강의 시작 시간보다 빨리 끝나는 경우
+            if (pq.peek() &lt;= times[i][0]) {
+                pq.poll();
+                pq.add(times[i][1]);
+            } else {
+                pq.add(times[i][1]);
+            }
+        }
+
+        System.out.println(pq.size());
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/ec7712d98e48485c9626da64.png" loading="lazy" width="976" height="71" /></span></figure>
+<p></p>
+<p> </p>
+<p>min 변수만 없앴을 뿐인데 성공했다. </p>
+<p>min 변수가 있어도 현로직이랑 다를 게 없을 것 같은데 왜 틀렸는지 모르겠다.(시간초과도 아니고...)</p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

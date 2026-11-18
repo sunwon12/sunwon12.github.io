@@ -1,0 +1,115 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: P3알고리즘: bfs 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/16930 #문제 풀이 위 문제는 dp + bfs(우선순위 큐) 문제이다. 기존 비슷한 문제와 다른 점은 1초에 1칸 움직이는 것이 아니라 1 ~ K 개수 "><title>[백준 16930] 달리기 / 자바 / bfs + dp — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 16930] 달리기 / 자바 / bfs + dp — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: P3알고리즘: bfs 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/16930 #문제 풀이 위 문제는 dp + bfs(우선순위 큐) 문제이다. 기존 비슷한 문제와 다른 점은 1초에 1칸 움직이는 것이 아니라 1 ~ K 개수 "><link rel="canonical" href="https://sunwon12.github.io/post/tistory-213"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-213"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-08-13T04:32:54.000Z"><meta property="article:modified_time" content="2024-08-13T04:32:54.000Z"><meta property="article:section" content="알고리즘/BFS"><meta property="og:image" content="https://sunwon12.github.io/media/0caa17c5fe1f7927d26024ea.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 16930] 달리기 / 자바 / bfs + dp","description":"#문제 레벨: P3알고리즘: bfs 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/16930 #문제 풀이 위 문제는 dp + bfs(우선순위 큐) 문제이다. 기존 비슷한 문제와 다른 점은 1초에 1칸 움직이는 것이 아니라 1 ~ K 개수 ","datePublished":"2024-08-13T04:32:54.000Z","dateModified":"2024-08-13T04:32:54.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-213","inLanguage":"ko","image":["https://sunwon12.github.io/media/0caa17c5fe1f7927d26024ea.png"],"articleSection":"알고리즘/BFS"}</script></head><body><div id="root"><article><p>알고리즘/BFS</p><h1>[백준 16930] 달리기 / 자바 / bfs + dp</h1><p>정순원 · <time datetime="2024-08-13T04:32:54.000Z">2024-08-13</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: P3<br />알고리즘: bfs </b><br /><b>풀이시간: 1시간<br />힌트 참조 유무: 유</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/16930" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/16930</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/0caa17c5fe1f7927d26024ea.png" loading="lazy" width="1042" height="1513" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p>위 문제는 dp + bfs(우선순위 큐) 문제이다. 기존 비슷한 문제와 다른 점은 1초에 1칸 움직이는 것이 아니라 1 ~ K 개수 만큼 이동할 수 있다는 거다. 그래서 우선순위큐를 사용하더라도 해당 위치에 도달하기 까지가 최소 이동횟수가 아닐 수도 있다. 최소이동횟수가 아닐 것을 이용해 계속 탐색하면 의미가 없지 않은가?(시간초과) 그래서 우린 이때, dp를 도입하는 거다. dp를 도입하여 각 칸에 도달한 최소 이동횟수를 적어준다. 그보다 많다면 break해줘 탐색시간을 줄이는 거다.</p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1723522830699" class="java"><code>import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.LinkedList;
+import java.util.Objects;
+import java.util.PriorityQueue;
+import java.util.Queue;
+import java.util.StringTokenizer;
+import java.util.function.Function;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine()," ");
+        Function&lt;String,Integer&gt; stoi = Integer::parseInt;
+        int n = stoi.apply(st.nextToken());
+        int m = stoi.apply(st.nextToken());
+        int k = stoi.apply(st.nextToken());
+        char[][] map = new char[n][m];
+        for(int i = 0 ; i &lt; n ; i++){
+            String command = br.readLine();
+            for(int j = 0 ; j &lt; m ; j++){
+                map[i][j] = command.charAt(j);
+            }
+        }
+        st = new StringTokenizer(br.readLine()," ");
+        int startY = stoi.apply(st.nextToken()) - 1;
+        int startX = stoi.apply(st.nextToken()) - 1;
+        int endY = stoi.apply(st.nextToken()) - 1;
+        int endX = stoi.apply(st.nextToken()) - 1;
+        System.out.println(bfs(map,n,m,k,startY,startX,endY,endX));
+    }
+    private static class Node implements Comparable&lt;Node&gt; {
+        int y;
+        int x;
+        int cnt;
+
+        public Node(int y, int x, int cnt) {
+            this.y = y;
+            this.x = x;
+            this.cnt = cnt;
+        }
+
+        @Override
+        public int compareTo(Node o) {
+            return this.cnt - o.cnt;
+        }
+    }
+    private static int bfs(char[][] map, int n ,int m , int k, int startY, int startX, int endY, int endX) {
+        final int dy[] = {-1,0,1,0};
+        final int dx[] = {0,1,0,-1};
+        final int INF = 987654321;
+        Queue&lt;Node&gt; q = new PriorityQueue&lt;&gt;();
+        int[][] dp = new int[n][m];
+        for(int i = 0 ; i &lt; n ; i++){
+            Arrays.fill(dp[i],INF);
+        }
+        q.offer(new Node(startY,startX,0));
+        while(!q.isEmpty()){
+            Node now = q.poll();
+            if(now.y == endY &amp;&amp; now.x == endX){
+                return now.cnt;
+            }
+            for(int i = 0 ; i &lt; 4; i++){
+                int ny = now.y;
+                int nx = now.x;
+                for(int j = 1 ; j &lt;= k ; j++){
+                    ny += dy[i];
+                    nx += dx[i];
+                    if(ny &gt;= 0 &amp;&amp; ny &lt; n &amp;&amp; nx &gt;= 0 &amp;&amp; nx &lt; m){
+                        if(map[ny][nx] == '#' || dp[ny][nx] &lt; now.cnt +1){
+                            break;
+                        }
+                        if(dp[ny][nx] == INF){
+                            dp[ny][nx] = now.cnt + 1;
+                            q.offer(new Node(ny,nx,now.cnt + 1));
+                        }
+                    }
+                }
+            }
+        }
+        return -1;
+    }
+}</code></pre>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

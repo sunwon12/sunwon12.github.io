@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="위와 같은 사유로 saveFrontIdcard에 @Transactional를 선언하지 않았다. 승건님의 도움으로 transactional의 부족한 부분을 알게 되어서 공부하게 되었습니다. 기본적인 트랙젝션 선언은 REQUIRED 가 기본적인 옵션이어서 부모 트랜잭션과 합류하게 된다. 그"><title>Transactional Propagation(트랜잭션 전파) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="Transactional Propagation(트랜잭션 전파) — 아무튼, 쓰기"><meta property="og:description" content="위와 같은 사유로 saveFrontIdcard에 @Transactional를 선언하지 않았다. 승건님의 도움으로 transactional의 부족한 부분을 알게 되어서 공부하게 되었습니다. 기본적인 트랙젝션 선언은 REQUIRED 가 기본적인 옵션이어서 부모 트랜잭션과 합류하게 된다. 그"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-10"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-10"><meta property="og:type" content="article"><meta property="article:published_time" content="2023-10-12T02:11:53.000Z"><meta property="article:modified_time" content="2023-10-12T02:11:53.000Z"><meta property="article:section" content="분류 없음"><meta property="og:image" content="https://sunwon12.github.io/media/a83d1272b76c7c97104f78d7.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Transactional Propagation(트랜잭션 전파)","description":"위와 같은 사유로 saveFrontIdcard에 @Transactional를 선언하지 않았다. 승건님의 도움으로 transactional의 부족한 부분을 알게 되어서 공부하게 되었습니다. 기본적인 트랙젝션 선언은 REQUIRED 가 기본적인 옵션이어서 부모 트랜잭션과 합류하게 된다. 그","datePublished":"2023-10-12T02:11:53.000Z","dateModified":"2023-10-12T02:11:53.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-10","inLanguage":"ko","image":["https://sunwon12.github.io/media/a83d1272b76c7c97104f78d7.png"],"articleSection":"분류 없음"}</script></head><body><div id="root"><article><p>분류 없음</p><h1>Transactional Propagation(트랜잭션 전파)</h1><p>정순원 · <time datetime="2023-10-12T02:11:53.000Z">2023-10-12</time></p>            
+
+
+
+            <div class="contents_style"><p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/a83d1272b76c7c97104f78d7.png" loading="lazy" width="431" height="368" /></span></figure>
+<figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/e80dd37764e373988f7b11de.png" loading="lazy" width="437" height="310" /></span></figure>
+<p></p>
+<p><br /><br />위와 같은 사유로 saveFrontIdcard에 @Transactional를 선언하지 않았다.</p>
+<p>승건님의 도움으로 transactional의 부족한 부분을 알게 되어서</p>
+<p>공부하게 되었습니다.</p>
+<p> </p>
+<p>기본적인 트랙젝션 선언은 <b>REQUIRED 가 기본적인 옵션이어서</b> 부모 트랜잭션과 합류하게 된다. 그렇다면 부모 메소드에서 트랜잭션이 선언되었다면 굳이 왜 자식 메소드에도 트랜잭션이 선언되어야 하나?</p>
+<p>⇒ 명시성, 코드의 가독성을 위해, 특정 작업이 트랜잭션 경계 내에서 실행되어야 한다는 것을 명시적으로 나타내기 위해 자식 메소드에도 **@Transactional**을 추가할 수 있습니다.<br /><br /><br /><span>참고:<span> </span></span><a href="https://devlog-wjdrbs96.tistory.com/424" rel="noopener noreferrer">https://devlog-wjdrbs96.tistory.com/424</a> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+</article></div></body></html>

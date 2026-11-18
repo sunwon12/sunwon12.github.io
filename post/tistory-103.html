@@ -1,0 +1,162 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 레벨: G4알고리즘: 브루트포스(그래프 순회)풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/14502 1 번째 시도 벽을 세우는 규칙이 안 보이는 것 같다 결국 완전탐색 선택 또 하나, 힌트인 것은 입력 값 N,M이 8이하이다. 결국"><title>[백준] 연구소 / 자바 / 브루트포스(그래프 순회) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준] 연구소 / 자바 / 브루트포스(그래프 순회) — 아무튼, 쓰기"><meta property="og:description" content="문제 레벨: G4알고리즘: 브루트포스(그래프 순회)풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/14502 1 번째 시도 벽을 세우는 규칙이 안 보이는 것 같다 결국 완전탐색 선택 또 하나, 힌트인 것은 입력 값 N,M이 8이하이다. 결국"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-103"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-103"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-05-08T06:27:51.000Z"><meta property="article:modified_time" content="2024-05-08T06:27:51.000Z"><meta property="article:section" content="알고리즘/브루트포스"><meta property="og:image" content="https://sunwon12.github.io/media/f8247b9b29528fdd533eb0d7.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준] 연구소 / 자바 / 브루트포스(그래프 순회)","description":"문제 레벨: G4알고리즘: 브루트포스(그래프 순회)풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/14502 1 번째 시도 벽을 세우는 규칙이 안 보이는 것 같다 결국 완전탐색 선택 또 하나, 힌트인 것은 입력 값 N,M이 8이하이다. 결국","datePublished":"2024-05-08T06:27:51.000Z","dateModified":"2024-05-08T06:27:51.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-103","inLanguage":"ko","image":["https://sunwon12.github.io/media/f8247b9b29528fdd533eb0d7.png"],"articleSection":"알고리즘/브루트포스"}</script></head><body><div id="root"><article><p>알고리즘/브루트포스</p><h1>[백준] 연구소 / 자바 / 브루트포스(그래프 순회)</h1><p>정순원 · <time datetime="2024-05-08T06:27:51.000Z">2024-05-08</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<p><b>레벨: G4<br />알고리즘: 브루트포스(그래프 순회)</b><br /><b>풀이시간: 1시간<br />힌트 참조 유무: 유</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/14502" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/14502</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/f8247b9b29528fdd533eb0d7.png" loading="lazy" width="1044" height="2218" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<ul>
+<li>벽을 세우는 규칙이 안 보이는 것 같다</li>
+<li>결국 완전탐색 선택</li>
+<li>또 하나, 힌트인 것은 입력 값 N,M이 8이하이다. 결국 완전탐색을 해도 된다는 소리이다.</li>
+<li><b>깊은 복사</b> 필수!!
+<ul>
+<li><b><b>1. 얕은 복사 : <span>'주소 값'을 복사한다는 의미입니다.</span> <br />2. 깊은 복사 : <span>'실제 값'을 새로운 메모리 공간에 복사하는 것을 의미하며,</span> </b></b></li>
+</ul>
+</li>
+</ul>
+<p> </p>
+<ul>
+<li>dfs로 벽을 세울 경우의 수를 탐색하고 3개의 벽을 세우면 bfs함수 호출하여 바이러스를 퍼트리기</li>
+<li>바이러스를 퍼트릴 때 원본배열에서 퍼트리는 것이 아니라 얕은 복사를 한 배열에 퍼트린 것이다. </li>
+</ul>
+<pre id="code_1714368963364" class="java"><code>import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.StringTokenizer;
+
+public class Main {
+    public static int N;
+    public static int M;
+    public static int[] dx = {1, -1, 0, 0};
+    public static int[] dy = {0, 0, 1, -1};
+    public static int[][] map;
+    public static int[][] copyMap;
+
+    public static Queue&lt;virus&gt; queue = new LinkedList&lt;virus&gt;();
+    public static int maxSafetyRoom = Integer.MIN_VALUE;
+
+    static class virus{
+        int x;
+        int y;
+        public virus(int x, int y){
+            this.x = x;
+            this.y = y;
+        }
+    }
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+
+        N = Integer.parseInt(st.nextToken());
+        M = Integer.parseInt(st.nextToken());
+
+        map = new int[N][M];
+
+        for (int i = 0; i &lt; N; i++) {
+            st = new StringTokenizer(br.readLine());
+            for (int j = 0; j &lt; M; j++) {
+                map[i][j] = Integer.parseInt(st.nextToken());
+            }
+        }
+
+
+        dfs(0);
+
+        System.out.println(maxSafetyRoom);
+    }
+
+
+    public  static void dfs(int wallCnt) {
+        if(wallCnt == 3) {
+            bfs();
+            return;
+        }
+
+        for(int i=0; i&lt;N; i++) {
+            for(int j=0; j&lt;M; j++) {
+                if(map[i][j] == 0) {
+                    map[i][j] = 1;
+                    dfs(wallCnt+1);
+                    map[i][j] = 0;
+                }
+            }
+        }
+    }
+
+    public static void bfs(){
+
+
+        for(int i=0; i&lt;N; i++) {
+            for(int j=0; j&lt;M; j++) {
+                if(map[i][j] == 2) {
+                    queue.offer(new virus(i,j));
+                }
+            }
+        }
+
+        copyMap = new int[N][M];
+
+        for (int i = 0; i &lt; N; i++) {
+            copyMap[i] = map[i].clone();
+        }
+
+        while (!queue.isEmpty()){
+            virus v = queue.poll();
+
+            for(int i=0; i&lt;4; i++) {
+                int nx = v.x + dx[i];
+                int ny = v.y + dy[i];
+
+                if(0 &lt;= nx &amp;&amp; nx &lt;N &amp;&amp; 0&lt;= ny &amp;&amp; ny &lt;M) {
+                    if(copyMap[nx][ny] == 0) {
+                        copyMap[nx][ny] = 2;
+                        queue.add(new virus(nx, ny));
+                    }
+                }
+            }
+
+        }
+
+        funcSafeZone(copyMap);
+    }
+
+    private static void funcSafeZone(int[][] copyMap) {
+        int safeZone =0;
+        for(int i=0; i&lt;N ; i++) {
+            for(int j=0; j&lt;M; j++) {
+                if(copyMap[i][j] == 0) {
+                    safeZone++;
+                }
+            }
+        }
+
+        maxSafetyRoom = Math.max(safeZone, maxSafetyRoom);
+
+    }
+}</code></pre>
+<p> </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/4af355603ea94c0feeaaf2f4.png" loading="lazy" width="1066" height="93" /></span></figure>
+<p></p>
+<p> </p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

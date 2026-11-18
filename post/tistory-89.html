@@ -1,0 +1,92 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="99클럽 모의고사를 보고나서 나의 문제점을 발견했다. 문제를 보면 어떤 유형인지 파악하지 못한다는 것이다. 유형을 생각지도 않은 채 무작정 문제를 풀어 생긴 문제라 본다. 알고리즘 문제 별로 푸는 연습을 해야겠다. 오늘은 Stack 문제를 풀어볼 것이다. 문제 9012번: 괄호 괄호 문"><title>항해99 27일차 TIL( 괄호 / 백준) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="항해99 27일차 TIL( 괄호 / 백준) — 아무튼, 쓰기"><meta property="og:description" content="99클럽 모의고사를 보고나서 나의 문제점을 발견했다. 문제를 보면 어떤 유형인지 파악하지 못한다는 것이다. 유형을 생각지도 않은 채 무작정 문제를 풀어 생긴 문제라 본다. 알고리즘 문제 별로 푸는 연습을 해야겠다. 오늘은 Stack 문제를 풀어볼 것이다. 문제 9012번: 괄호 괄호 문"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-89"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-89"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-04-25T10:38:52.000Z"><meta property="article:modified_time" content="2024-04-25T10:38:52.000Z"><meta property="article:section" content="알고리즘/스택"><meta property="og:image" content="https://sunwon12.github.io/media/c8da7a98296880e50d974272.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"항해99 27일차 TIL( 괄호 / 백준)","description":"99클럽 모의고사를 보고나서 나의 문제점을 발견했다. 문제를 보면 어떤 유형인지 파악하지 못한다는 것이다. 유형을 생각지도 않은 채 무작정 문제를 풀어 생긴 문제라 본다. 알고리즘 문제 별로 푸는 연습을 해야겠다. 오늘은 Stack 문제를 풀어볼 것이다. 문제 9012번: 괄호 괄호 문","datePublished":"2024-04-25T10:38:52.000Z","dateModified":"2024-04-25T10:38:52.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-89","inLanguage":"ko","image":["https://sunwon12.github.io/media/c8da7a98296880e50d974272.png"],"articleSection":"알고리즘/스택"}</script></head><body><div id="root"><article><p>알고리즘/스택</p><h1>항해99 27일차 TIL( 괄호 / 백준)</h1><p>정순원 · <time datetime="2024-04-25T10:38:52.000Z">2024-04-25</time></p>            
+
+
+
+            <div class="contents_style"><p>99클럽 모의고사를 보고나서 나의 문제점을 발견했다. 문제를 보면 어떤 유형인지 파악하지 못한다는 것이다. 유형을 생각지도 않은 채 무작정 문제를 풀어 생긴 문제라 본다. 알고리즘 문제 별로 푸는 연습을 해야겠다. 오늘은 Stack 문제를 풀어볼 것이다.</p>
+<h3> </h3>
+<h3><span><b>문제         </b></span></h3>
+<figure id="og_1714039821951"><a href="https://www.acmicpc.net/problem/9012" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">9012번: 괄호</p>
+<p class="og-desc">괄호 문자열(Parenthesis String, PS)은 두 개의 괄호 기호인 ‘(’ 와 ‘)’ 만으로 구성되어 있는 문자열이다. 그 중에서 괄호의 모양이 바르게 구성된 문자열을 올바른 괄호 문자열(Valid PS, VPS)이라고</p>
+<p class="og-host">www.acmicpc.net</p>
+</div>
+</a></figure>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/c8da7a98296880e50d974272.png" loading="lazy" width="1176" height="1191" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<ul>
+<li>조건에 부합하면 스택에 넣고 차례차례 빼는 느낌의 문제면 Stack문제라 생각하기</li>
+</ul>
+<pre id="code_1714041262146" class="java"><code>import java.util.*;
+import java.io.*;
+
+class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+
+        int T = Integer.parseInt(br.readLine());
+
+        for (int i = 0; i &lt; T; i++) {
+            String input = br.readLine();
+            if (isValidParentheses(input))
+                System.out.println("YES");
+            else
+                System.out.println("NO");
+        }
+    }
+
+    private static boolean isValidParentheses(String s) {
+        Stack&lt;Character&gt; stack = new Stack&lt;&gt;();
+
+        for (char c : s.toCharArray()) {
+            if (c == '(') {
+                stack.push(c);
+            } else if (c == ')') {
+                if (stack.isEmpty()) {
+                    return false;  
+                }
+                stack.pop(); 
+            }
+        }
+
+        return stack.isEmpty();  
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/279f8aea2c78e4d582a35c67.png" loading="lazy" width="663" height="79" /></span></figure>
+<p></p>
+<ul>
+<li>스택 구현체<br />
+<ul>
+<li>new Stack&lt;&gt;();</li>
+</ul>
+</li>
+<li>String을 String 배열로 만들기 
+<ul>
+<li>String.split("")</li>
+</ul>
+</li>
+<li>char도 스택에 넣을 수 있다
+<ul>
+<li>Stack&lt;Character&gt;</li>
+</ul>
+</li>
+</ul>
+<p> </p>
+<p> </p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

@@ -1,0 +1,463 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="Version Note: 이 문서는 Resilience4j v2.x (v2.3 이상) 및 v3.0.0 소스 코드를 기준으로 작성되었습니다. (v1.x 버전과는 설정 변수명 등이 다를 수 있습니다.) Resilience4j 라이브러리의 내부 코드를 뜯어, 각 모듈이 실제로 어떤 알고리즘과"><title>Resilience4j 딮다이브 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="Resilience4j 딮다이브 — 아무튼, 쓰기"><meta property="og:description" content="Version Note: 이 문서는 Resilience4j v2.x (v2.3 이상) 및 v3.0.0 소스 코드를 기준으로 작성되었습니다. (v1.x 버전과는 설정 변수명 등이 다를 수 있습니다.) Resilience4j 라이브러리의 내부 코드를 뜯어, 각 모듈이 실제로 어떤 알고리즘과"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-310"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-310"><meta property="og:type" content="article"><meta property="article:published_time" content="2026-02-07T16:55:28.000Z"><meta property="article:modified_time" content="2026-02-07T16:55:28.000Z"><meta property="article:section" content="스프링"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Resilience4j 딮다이브","description":"Version Note: 이 문서는 Resilience4j v2.x (v2.3 이상) 및 v3.0.0 소스 코드를 기준으로 작성되었습니다. (v1.x 버전과는 설정 변수명 등이 다를 수 있습니다.) Resilience4j 라이브러리의 내부 코드를 뜯어, 각 모듈이 실제로 어떤 알고리즘과","datePublished":"2026-02-07T16:55:28.000Z","dateModified":"2026-02-07T16:55:28.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-310","inLanguage":"ko","articleSection":"스프링"}</script></head><body><div id="root"><article><p>스프링</p><h1>Resilience4j 딮다이브</h1><p>정순원 · <time datetime="2026-02-07T16:55:28.000Z">2026-02-08</time></p>            
+
+
+
+            <div class="contents_style"><blockquote>
+<p><b>Version Note</b>: 이 문서는 Resilience4j v2.x (v2.3 이상) 및 v3.0.0 소스 코드를 기준으로 작성되었습니다. (v1.x 버전과는 설정 변수명 등이 다를 수 있습니다.)</p>
+</blockquote>
+<p>Resilience4j 라이브러리의 내부 코드를 뜯어, 각 모듈이 실제로 어떤 알고리즘과 자료구조로 동작하는지 정리했습니다. 주요 설정의 기본값과 동작 예시 레퍼런스도 함께 담았습니다.</p>
+<h2>요약</h2>
+<p>이 글의 핵심만 추렸습니다. 궁금한 항목은 해당 섹션(§)으로.</p>
+<ul>
+<li><b>Lock 없이 어떻게 스레드 안전을 보장하나?</b> — synchronized 대신 AtomicReference·LongAdder로 CAS(원자적 연산)를 씁니다. 불변 State 객체를 CAS로 갈아끼워 병목을 없앱니다. (§1-2, §4-1)</li>
+<li><b>CAS는 하드웨어에서 어떻게 원자적으로 도나?</b> — x86은 LOCK CMPXCHG 한 명령어로, LOCK 접두사가 캐시 라인을 잠급니다(캐시 코히런스). ARM은 LL/SC(LDXR/STXR) 쌍으로, 읽은 뒤 값이 바뀌었으면 쓰기가 실패해 재시도합니다. 스핀·캐시 라인 바운싱·ABA 문제가 대가입니다. (§1-2)</li>
+<li><b>Count-based와 Time-based Sliding Window의 차이는?</b> — 배열 한 칸에 뭘 담느냐입니다. Count는 호출 1건, Time은 1초치 집계(Bucket). TPS가 폭증하면 Count는 윈도우가 순식간에 회전해 1초 전 데이터도 날아가고, Time은 설정한 시간만큼 이력이 남습니다. (§2-2, §2-3)</li>
+<li><b>왜 BitSet을 안 쓰나?</b> — BitSet은 성공/실패(0·1)만 담습니다. 느린 호출을 판단하려면 실행 시간이 필요해서, long duration을 가진 Measurement 객체를 씁니다. (§2-3)</li>
+<li><b>HALF_OPEN에서 첫 요청이 실패하면 바로 OPEN 되나?</b> — 아니요. 허용한 N개가 다 끝날 때까지 실패율 판정을 보류하고, N개를 다 모아서 OPEN/CLOSED를 정합니다. 대신 카운터가 0이 되면 N+1번째 요청은 앞선 게 아직 실행 중이어도 즉시 차단됩니다. (§2-7)</li>
+<li><b>동시 요청이 몰리면 서킷이 딱 막나?</b> — CLOSED는 입구 컷이 없어 다 들어갑니다(Lock-Free). HALF_OPEN만 AtomicInteger로 정확히 N개만 태웁니다. (§2-6)</li>
+<li><b>분산 환경에서의 한계는?</b> — 단일 JVM 안에서만 돕니다. 서버 10대면 서킷도 10개. 전체 트래픽 제어가 필요하면 Redis+Bucket4j나 API Gateway를 써야 합니다. (§1-4)</li>
+<li><b>Retry와 RateLimiter를 같이 쓸 때 함정은?</b> — 기본값이면 RateLimiter의 차단 예외까지 재시도 대상이라 Retry Storm(무한 재시도)이 납니다. ignoreExceptions에 RequestNotPermitted를 반드시 넣어야 합니다. (§3-2)</li>
+<li><b>RateLimiter 기본값의 함정은?</b> — limitRefreshPeriod 기본이 500ns라, 사실상 무제한과 같습니다. 1s 이상으로 꼭 바꿔야 합니다. (§4-4)</li>
+<li><b>Fallback 안에서 예외가 또 나면?</b> — 그대로 상위로 전파됩니다. Fallback의 Fallback은 없습니다. 그래서 Fallback엔 절대 안 죽는 로직(Static 리턴, 로컬 캐시)만 넣습니다. (§2-8)</li>
+<li><b>어노테이션을 여러 개 붙이면 실행 순서는?</b> — 바깥부터 Retry → CircuitBreaker → RateLimiter → TimeLimiter → Bulkhead. (§7-1)</li>
+<li><b>서킷 상태를 k8s Liveness Probe에 연동해도 되나?</b> — 안 됩니다. 서킷 열렸다고 파드를 재시작하면 안 됩니다. (§8-2)</li>
+</ul>
+<h2>1. 알아보기 전에: 왜 Resilience4j여야 하는가?</h2>
+<p>사용법을 넘어 설계자 관점에서 Resilience4j를 뜯어봅니다.</p>
+<h3>1-1. 탄생 배경과 문맥</h3>
+<p><b>왜 Netflix Hystrix는 저물고 Resilience4j가 표준이 되었나?</b></p>
+<p>Netflix Hystrix는 Java 6 시절에 만들어져 객체 지향적인 강결합 설계와 RxJava(무거운 의존성)를 필수로 요구했습니다. Java 8이 등장해 Lambda와 함수형 프로그래밍이 주류가 되자, 이에 맞춰 나온 Resilience4j는 함수형 디자인을 채택했습니다.</p>
+<p>그래서 의존성이 가볍고, 서킷·리트라이 등 필요한 모듈만 골라 쓸 수 있습니다. 목표는 분산 시스템의 연쇄 장애를 막고, Fail Fast로 시스템 전체의 회복 탄력성을 지키는 것입니다.</p>
+<h3>1-2. 내부 동작과 추상화</h3>
+<p><b>이 라이브러리는 어떻게 Lock 없이 스레드 안전성을 보장하는가?</b></p>
+<p>Resilience4j는 고성능을 위해 synchronized 키워드를 거의 쓰지 않습니다. 대신 상태 변경이나 카운팅에 AtomicReference, LongAdder 같은 CPU 수준의 원자적 연산(CAS)을 써서 병목(Contention)을 제거했습니다.</p>
+<p>메모리 효율도 마찬가지입니다. 초기 버전(v1)에서는 BitSet을 썼지만, v2부터는 정밀한 시간 측정을 위해 Object Ring Buffer (Measurement[]) 방식으로 최적화했습니다. (자세한 내용은 CircuitBreaker 섹션 참조)</p>
+<p><b>CAS는 하드웨어에서 어떻게 원자적으로 일어나는가?</b></p>
+<p>CAS는 "이 메모리 값이 아직 A이면 B로 바꿔라"를 <b>읽기-비교-쓰기 한 덩어리로</b>, 중간에 다른 코어가 끼어들 수 없게 처리하는 연산입니다. Java의 AtomicInteger.compareAndSet()은 결국 Unsafe → JIT 인트린식을 거쳐 CPU 명령어 하나로 컴파일됩니다.</p>
+<ul>
+<li><b>x86</b>: LOCK CMPXCHG 명령어 하나로 처리합니다. 핵심은 LOCK 접두사입니다. 옛날에는 이게 메모리 버스 전체를 잠갔지만(Bus Lock), 요즘 CPU는 대상 값이 캐시 라인 하나 안에 들어가면 <b>그 캐시 라인만 잠급니다</b>(Cache Lock). MESI 같은 캐시 코히런스 프로토콜로 "이 라인은 지금 내가 독점 수정 중"이라고 다른 코어에 알리고, 그동안 다른 코어의 접근을 막습니다. 그래서 버스 전체를 세우지 않고도 원자성이 보장됩니다.</li>
+<li><b>ARM (AArch64)</b>: 방식이 다릅니다. 단일 명령어 대신 LL/SC(Load-Linked / Store-Conditional) 쌍을 씁니다. LDXR로 주소를 "감시 대상"으로 걸어 읽고, STXR로 쓰는데, <b>읽은 뒤 그 주소에 다른 쓰기가 있었으면 STXR가 실패</b>합니다. 실패하면 루프를 돌아 다시 시도합니다. (ARMv8.1부터는 x86처럼 CAS 단일 명령어도 생겼습니다.)</li>
+</ul>
+<p>LOCK 접두사가 붙은 명령어는 원자성만 주는 게 아니라 <b>메모리 배리어(fence) 역할</b>도 겸합니다. 그래서 volatile처럼 다른 스레드에 변경이 바로 보이는 가시성까지 함께 얻습니다.</p>
+<p>공짜는 아닙니다. 여러 코어가 같은 값을 동시에 두드리면 CAS가 실패하고 루프를 다시 도는 <b>스핀</b>이 생기고, 캐시 라인이 코어 사이를 왔다 갔다 하는 <b>캐시 라인 바운싱</b>으로 성능이 떨어집니다. LongAdder가 카운터를 여러 칸(Cell)으로 쪼개는 이유가 바로 이 한 라인 경합을 분산시키기 위함입니다. 또 CAS는 값이 같은지만 보므로, A→B→A로 바뀌면 안 바뀐 걸로 착각하는 <b>ABA 문제</b>가 있습니다. (해결책: 버전을 함께 비교하는 AtomicStampedReference)</p>
+<h3>1-3. 트레이드오프</h3>
+<p><b>Resilience4j를 도입하면 무엇을 치러야 하는가?</b></p>
+<ul>
+<li><b>지연 시간</b>: 아무리 가볍다 해도 모든 요청에 CircuitBreaker.acquirePermission() 같은 검사 로직이 추가됩니다. (Nano-second 단위라 무시할 만하지만, 초고빈도 trading 시스템에서는 고려 대상입니다.)</li>
+<li><b>복잡도</b>
+<ul>
+<li>설정 폭탄: 타임아웃, 임계치, 윈도우 크기 등 튜닝할 파라미터가 많습니다. 잘못 잡으면 멀쩡한 요청도 차단하는 False Positive가 납니다.</li>
+<li>디버깅의 어려움: AOP로 감싸져 있어 스택 트레이스가 복잡해지고, "왜 차단됐는지" 즉각 알기 어려울 때가 있습니다. (그래서 writableStackTraceEnabled=false 같은 옵션도 존재합니다.)</li>
+</ul>
+</li>
+</ul>
+<h3>1-4. 한계와 임계점</h3>
+<p><b>이 서킷브레이커 자체가 장애 포인트가 될 수 있는가?</b></p>
+<ul>
+<li><b>메모리 한계</b>
+<ul>
+<li>slidingWindowSize를 너무 크게 잡으면(예: 1,000,000) 요청마다 비트 연산과 집계 비용이 커져 CPU 오버헤드가 납니다.</li>
+</ul>
+</li>
+<li><b>분산 환경의 한계와 해결책</b>
+<ul>
+<li>한계: Resilience4j는 단일 JVM(인스턴스) 내부에서만 동작합니다. (서버 10대 = 서킷 10개)</li>
+<li>해결책 1 (Client-side Load Balancing): Spring Cloud LoadBalancer와 결합해 인스턴스별로 서킷을 격리합니다. (A서버용 서킷 OPEN → B서버로 라우팅)</li>
+<li>해결책 2 (Global Rate Limiting): 전체 트래픽 제어가 필요하면 Resilience4j 대신 Redis + Bucket4j 조합이나 API Gateway(Kong, Spring Cloud Gateway)의 RateLimiter를 써야 합니다.</li>
+</ul>
+</li>
+<li><b>Sticky Session</b>: 스티키 세션을 쓰면 인스턴스별 서킷 동작이 의미 있지만, 라운드 로빈 환경에서는 "운 나쁜" 인스턴스만 서킷이 열리는 불균형이 생길 수 있습니다.</li>
+</ul>
+<h3>1-5. 대안과 타당성</h3>
+<p><b>꼭 Resilience4j여야 하는가? Service Mesh는?</b></p>
+<p>대안 기술장점단점적합한 상황</p>
+<table>
+<tbody>
+<tr>
+<td colspan="1" rowspan="1"><span>Spring Retry</span></td>
+<td colspan="1" rowspan="1"><span>매우 단순함. 어노테이션 하나로 끝.</span></td>
+<td colspan="1" rowspan="1"><span>서킷 브레이커(상태 관리) 기능이 없음. 무지성 재시도만 가능.</span></td>
+<td colspan="1" rowspan="1"><span>단순 API 재시도용</span></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"><span>Istio (Service Mesh)</span></td>
+<td colspan="1" rowspan="1"><span>인프라 레벨에서 처리. 언어 종속성 없음(Polyglot). 중앙 제어 가능.</span></td>
+<td colspan="1" rowspan="1"><span>구축·운영 복잡도가 매우 높음(Kubernetes 필수). Fallback 로직 구현이 까다로움.</span></td>
+<td colspan="1" rowspan="1"><span>대규모 MSA, 인프라 팀이 별도로 있는 경우</span></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"><span>Sentinel (Alibaba)</span></td>
+<td colspan="1" rowspan="1"><span>유량 제어(Flow Control)에 특화됨. 대시보드 강력함.</span></td>
+<td colspan="1" rowspan="1"><span>중국어 문서 비중이 높음. Spring Cloud Alibaba 의존성.</span></td>
+<td colspan="1" rowspan="1"><span>트래픽 세이핑이 주 목적일 때</span></td>
+</tr>
+</tbody>
+</table>
+<p><b>결론</b></p>
+<ul>
+<li>비즈니스 로직(Fallback 처리, 데이터 기본값 반환 등)과 밀접하게 엮여야 한다면 Resilience4j가 확실히 유리합니다.</li>
+<li>단순히 "죽은 서버로 요청 안 보내기"가 목적이라면 Istio 같은 인프라 솔루션이 더 깔끔할 수 있습니다.</li>
+</ul>
+<h2>2. Circuit Breaker</h2>
+<p>Circuit Breaker는 서비스의 가용성을 보호하기 위해 유한 상태 기계로 구현되어 있습니다.</p>
+<h3>2-1. 상태 관리</h3>
+<p>핵심 클래스인 CircuitBreakerStateMachine은 3가지 주요 상태(CLOSED, OPEN, HALF_OPEN)와 2가지 특수 상태(DISABLED, FORCED_OPEN)를 가집니다.</p>
+<ul>
+<li><b>CLOSED</b>: 모든 요청을 통과시킴. 실패율이나 느린 응답률을 모니터링.</li>
+<li><b>OPEN</b>: 모든 요청을 즉시 차단하고 CallNotPermittedException을 발생시킴. 설정된 waitDurationInOpenState만큼 대기.</li>
+<li><b>HALF_OPEN</b>: 제한된 수의 요청(permittedNumberOfCallsInHalfOpenState)만 허용해 백엔드 서버가 복구됐는지 확인.</li>
+<li><b>DISABLED</b>: 서킷 브레이커를 강제로 끕니다. 모든 요청을 허용하며 통계도 수집하지 않습니다. (장애 시 긴급 조치 혹은 부하 테스트용)</li>
+<li><b>FORCED_OPEN</b>: 서킷 브레이커를 강제로 엽니다. 모든 요청을 차단하며, 타임아웃이 지나도 자동으로 풀리지 않습니다. (완전한 점검이 필요할 때)</li>
+</ul>
+<h3>2-2. 통계 수집: Sliding Window (핵심 자료구조)</h3>
+<p>통계 수집은 Sliding Window 알고리즘을 씁니다. 메모리를 아끼려고 두 가지 타입으로 구현했습니다. 둘 다 통계는 AbstractAggregation을 상속받은 객체(Measurement 또는 PartialAggregation)에 저장합니다.</p>
+<p><b>[참고] 통계 객체(Measurement/Bucket)의 내부 구조</b></p>
+<ul>
+<li>numberOfCalls: 총 호출 수 (int)</li>
+<li>numberOfFailedCalls: 실패한 호출 수 (int)</li>
+<li>numberOfSlowCalls: 느린 호출 수 (int)</li>
+<li>numberOfSlowFailedCalls: 느리면서 실패한 호출 수 (int)</li>
+<li>totalDurationInMillis: 총 소요 시간 (long)</li>
+<li>약 24 Bytes Payload + Object Header (12~16 Bytes) ≈ 40 Bytes</li>
+</ul>
+<p><b>A. Count-based Sliding Window (횟수 기반)</b></p>
+<p>Count-based Sliding Window는 FixedSizeSlidingWindowMetrics 클래스 내부에서 Measurement 객체의 원형 배열(Ring Buffer)을 관리합니다.</p>
+<p>slidingWindowSize가 100이라면 정확히 100개의 Measurement 객체를 미리 만들어 두고, headIndex를 이동시키며 데이터를 덮어쓰는(Overwrite) 방식으로 동작합니다. 매번 객체를 만들지 않고 재사용(Reset)하므로 GC 부담이 적습니다. 메모리 사용량은 WindowSize * 40 Bytes 정도로, 10,000건 설정 시 약 400KB 수준입니다.</p>
+<p><b>B. Time-based Sliding Window (시간 기반)</b></p>
+<p>Time-based Sliding Window도 내부적으로 PartialAggregation 객체의 원형 배열을 씁니다. 차이는 배열의 각 칸(Slot)에 개별 요청이 아니라 1초 단위의 집계 데이터(Bucket)가 담긴다는 점입니다.</p>
+<p>예를 들어 slidingWindowSize가 10초라면, 1초 동안 100만 건의 요청이 들어와도 해당 초를 담당하는 단 1개의 버킷 객체 안 카운트 값만 증가합니다. 트래픽 양(TPS)과 무관하게 메모리 사용량이 일정(WindowSeconds * 40 Bytes)해서 대용량 트래픽에 유리합니다.</p>
+<p><b>C. TotalAggregation (실시간 합계 캐시)</b></p>
+<p>TotalAggregation은 O(1) 성능을 보장하기 위한 Check-sum 객체로, 시간 기반과 횟수 기반 모두에서 공통으로 씁니다.</p>
+<p>매번 100개 버킷을 루프 돌며 합산하면 O(N) 비용이 드니, 실시간 합계를 별도 객체에 유지합니다. 오래된 데이터가 빠질 때(Evict) 빼고, 새 데이터가 들어올 때 더하는 방식입니다.</p>
+<h3>2-3. [Q&amp;A] 자료구조와 동작 원리</h3>
+<p><b>Q. Measurement 객체는 BitSet을 사용하나요? (BitSet vs Object Array)</b></p>
+<p>아니요, 쓰지 않습니다.</p>
+<ul>
+<li>이유: BitSet은 0과 1(성공/실패)만 저장할 수 있습니다. 하지만 Resilience4j는 느린 호출을 판단하려면 실행 시간 정보가 필요합니다.</li>
+<li>BitSet으로는 "이 요청이 500ms 걸렸다"는 정보를 저장할 수 없어서, long duration 필드를 가진 Measurement 객체를 씁니다.</li>
+</ul>
+<p><b>Q. 횟수 기반(Count-based)과 시간 기반(Time-based)의 차이는 무엇인가요?</b></p>
+<p>핵심은 "배열의 한 칸(Slot)에 무엇을 담는가"입니다.</p>
+<ul>
+<li>Count-based: 배열 한 칸 = 단 1건의 호출 정보(Measurement). (오래된 개별 호출 기억)</li>
+<li>Time-based: 배열 한 칸 = 1초 동안의 집계(Bucket, PartialAggregation). (1초 단위로 퉁쳐서 기억)</li>
+</ul>
+<p>메모리는 둘 다 설정된 크기만큼만 쓰므로 일정(Constant)합니다. 차이는 대용량 트래픽(TPS) 환경에서 드러납니다.</p>
+<ul>
+<li>Count-based: TPS가 폭증하면 100건 윈도우가 순식간에 회전(Overwrite)해서, 바로 1초 전 데이터도 사라질 수 있습니다. (과거 추적 불가)</li>
+<li>Time-based: TPS가 아무리 높아도 설정된 시간(예: 10초) 동안의 이력을 안정적으로 보존합니다.</li>
+</ul>
+<p><b>Q. Count-based 방식의 Measurement는 어차피 1개 호출만 담는데, 왜 boolean이 아니라 int를 쓰나요?</b></p>
+<p>코드 재사용과 다형성 때문입니다.</p>
+<ul>
+<li>AbstractAggregation이라는 상위 클래스로 Time-based(Bucket)와 Count-based(Single)를 모두 처리하기 위함입니다.</li>
+<li>int끼리의 연산으로 Subtract-on-Evict(꼬리 빼기) 로직을 단순화할 수도 있습니다.</li>
+</ul>
+<p><b>Q. 서킷 브레이커는 Count-based와 Time-based 중 하나만 선택할 수 있나요?</b></p>
+<p>네. 동시에 쓸 수 없습니다. SlidingWindowType 설정 하나만 가집니다.</p>
+<h3>2-4. 주요 설정 디폴트값</h3>
+<p>설정값디폴트(Default)설명</p>
+<table>
+<tbody>
+<tr>
+<td colspan="1" rowspan="1"><span>slidingWindowType</span></td>
+<td colspan="1" rowspan="1"><span>COUNT_BASED</span></td>
+<td colspan="1" rowspan="1"><span>윈도우 타입 (횟수 기반 vs 시간 기반)</span></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"><span>slidingWindowSize</span></td>
+<td colspan="1" rowspan="1"><span>100</span></td>
+<td colspan="1" rowspan="1"><span>통계 집계에 쓸 윈도우 크기 (최근 100건)</span></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"><span>minimumNumberOfCalls</span></td>
+<td colspan="1" rowspan="1"><span>100</span></td>
+<td colspan="1" rowspan="1"><span>최소 집계 요청 수. 이 숫자보다 적을 땐 실패율이 높아도 서킷이 열리지 않음</span></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"><span>failureRateThreshold</span></td>
+<td colspan="1" rowspan="1"><span>50 (%)</span></td>
+<td colspan="1" rowspan="1"><span>실패율 임계치. 50% 이상 실패 시 OPEN</span></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"><span>slowCallRateThreshold</span></td>
+<td colspan="1" rowspan="1"><span>100 (%)</span></td>
+<td colspan="1" rowspan="1"><span>느린 응답 비율 임계치</span></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"><span>slowCallDurationThreshold</span></td>
+<td colspan="1" rowspan="1"><span>60000 (ms)</span></td>
+<td colspan="1" rowspan="1"><span>느린 응답으로 간주할 시간 기준 (60초)</span></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"><span>waitDurationInOpenState</span></td>
+<td colspan="1" rowspan="1"><span>60000 (ms)</span></td>
+<td colspan="1" rowspan="1"><span>OPEN 상태 유지 시간 (60초)</span></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"><span>permittedNumberOfCallsInHalfOpenState</span></td>
+<td colspan="1" rowspan="1"><span>10</span></td>
+<td colspan="1" rowspan="1"><span>HALF_OPEN 상태에서 허용할 테스트 요청 수</span></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"><span>automaticTransitionFromOpenToHalfOpen</span></td>
+<td colspan="1" rowspan="1"><span>false</span></td>
+<td colspan="1" rowspan="1"><span>대기 시간 종료 후 자동으로 HALF_OPEN 전환 여부. 기본은 요청이 들어와야 전환</span></td>
+</tr>
+</tbody>
+</table>
+<h3>2-5. 동작 예시</h3>
+<p>상황: slidingWindowSize=10, failureRateThreshold=50%</p>
+<ol>
+<li>초기 상태 (CLOSED): 요청이 계속 들어옵니다.</li>
+<li>집계: 10개 요청 중 4개 실패(40%). 상태 유지.</li>
+<li>임계치 초과: 1개가 더 들어와 실패 → 최근 10개 중 5개 실패(50%).</li>
+<li>OPEN 전환: 즉시 차단 시작. CallNotPermittedException 발생.</li>
+<li>대기(Wait): 60초 대기.</li>
+<li>HALF 상태 전환: 60초 후 첫 요청 진입 시 HALF_OPEN.</li>
+<li>테스트: 정확히 10개 요청만 허용(AtomicInteger로 카운팅). 나머지는 즉시 차단.</li>
+<li>결과 판단: 10개 처리 후 성공률·응답속도에 따라 CLOSED 또는 OPEN 결정.</li>
+</ol>
+<h3>2-6. [심화] 동시성 엣지 케이스</h3>
+<p><b>Q. 윈도우 크기 10(임계치 50%)인데 20명이 동시에 들어오면 어떻게 되나요?</b></p>
+<ul>
+<li>CLOSED 상태일 때
+<ul>
+<li>"입구 컷"은 없습니다. 20명 다 들어갑니다. (Lock-Free 구조상 진입을 막지 않음)</li>
+<li>10번째 요청이 끝나는 순간 서킷이 OPEN 되지만, 이미 진입한 20번째 요청까지는 정상 실행됩니다.</li>
+</ul>
+</li>
+<li>HALF_OPEN 상태일 때
+<ul>
+<li>철저하게 막습니다. permittedNumberOfCallsInHalfOpenState가 10이면 AtomicInteger로 정확히 10명만 태우고, 11번째부터는 CallNotPermittedException을 던집니다.</li>
+</ul>
+</li>
+</ul>
+<h3>2-7. [심화] HALF_OPEN 상태와 운영 엣지 케이스</h3>
+<p><b>Q. HALF_OPEN에서 10개 허용했는데, 처음 1개가 실패하면 바로 OPEN 되나요? (Fail Fast)</b></p>
+<p>아니요, 10개가 다 끝날 때까지 기다립니다.</p>
+<ul>
+<li>내부 로직상 minimumNumberOfCalls가 permittedNumberOfCallsInHalfOpenState와 동일하게 설정됩니다.</li>
+<li>10개 결과가 모두 집계되기 전까지는 실패율 계산을 보류(-1 반환)하고 상태를 유지합니다.</li>
+<li>10개가 모두 완료된 시점에 실패율을 계산해 OPEN vs CLOSED를 결정합니다.</li>
+</ul>
+<p><b>Q. 10개 중 5개 성공, 5개 실패면 어떻게 되나요?</b></p>
+<p>실패율(50%) ≥ 임계치(50%)라면 다시 OPEN 됩니다. 임계치보다 낮아야만 CLOSED로 복구됩니다.</p>
+<p><b>Q. 만약 10개가 모두 5초씩 걸리는 슬로우 쿼리라면? 11번째 요청은 50초를 기다려야 하나요?</b></p>
+<p>아니요, 즉시 차단됩니다.</p>
+<ul>
+<li>서킷 브레이커는 진입 시점(Entry)에 AtomicInteger 카운터를 감소시킵니다.</li>
+<li>앞선 10개가 아직 실행 중이더라도, 카운터가 0이 되면 11번째 요청은 대기 없이 바로 CallNotPermittedException을 받습니다.</li>
+</ul>
+<p><b>Q. minimumNumberOfCalls를 윈도우 크기보다 크게 잡으면(Min=200, Window=100) 고장 나나요?</b></p>
+<p>아니요, 자동으로 보정됩니다.</p>
+<ul>
+<li>생성자에서 Math.min(min, windowSize)를 수행하므로, 실질적으로는 윈도우 크기(100)만큼만 기다립니다.</li>
+<li>설정 실수로 인한 오동작을 막는 안전장치가 있습니다.</li>
+</ul>
+<h3>2-8. Fallback 전략 (Graceful Degradation)</h3>
+<p><b>A. 기본 사용법</b></p>
+<pre class="arduino"><code>@CircuitBreaker(name = "backendA", fallbackMethod = "fallback")
+public String doSomething(String param) {
+    return remoteService.call(param);
+}
+
+// Fallback 메서드 시그니처는 원본과 같아야 하며, 마지막 파라미터로 Throwable을 받아야 함
+private String fallback(String param, CallNotPermittedException e) {
+    return "차단됨: 캐시 데이터 반환";
+}
+
+private String fallback(String param, Exception e) {
+    return "그 외 에러: 기본값 반환";
+}</code></pre>
+<p><b>B. [Q&amp;A] Fallback의 함정</b></p>
+<p><b>Q. Fallback 메서드 안에서 또 예외가 터지면 어떻게 되나요?</b></p>
+<p>그 예외가 그대로 상위로 전파됩니다. Fallback의 Fallback은 지원하지 않습니다.</p>
+<ul>
+<li>해결책: Fallback 메서드 안에는 절대 실패하지 않는 로직(Static 리턴, 로컬 캐시 조회)만 넣으세요. DB 조회 같은 건 넣지 마세요.</li>
+</ul>
+<p><b>Q. 캐시된 데이터를 Fallback으로 쓰고 싶어요.</b></p>
+<p>Caffeine이나 Ehcache로 로컬 메모리에 있는 데이터를 반환하는 것이 가장 이상적인 패턴입니다.</p>
+<p><b>Q. Fallback도 실패하면 2차 Fallback을 하고 싶어요.</b></p>
+<p>Resilience4j 자체 기능으로는 불가능합니다. try-catch로 감싸거나 Spring @Recover를 혼용해야 하는데, 구조가 너무 복잡해져서 권장하지 않습니다.</p>
+<h2>3. Retry</h2>
+<p>Retry 모듈은 데코레이터 패턴으로 함수 실행을 감싸고, 예외가 나면 조건에 따라 재실행하는 단순하면서도 강력한 구조입니다.</p>
+<h3>3-1. 동작 메커니즘</h3>
+<p>Allowable 인터페이스로 재시도 가능한 예외인지 판단합니다.</p>
+<ul>
+<li>동기 방식: While 루프나 재귀 호출이 아니라, Supplier를 RetryContext로 감싸서 실행합니다.</li>
+<li>비동기 방식: Flux.retryWhen()과 유사하게 동작하며 Context 안에서 시도 횟수를 관리합니다.</li>
+</ul>
+<h3>3-2. [중요] RateLimiter와 함께 쓸 때 주의사항 (Critical Warning)</h3>
+<blockquote>
+<p><b>[WARNING] Retry Storm 방지</b> 기본값으로는 RateLimiter의 예외(RequestNotPermitted)도 재시도 대상에 포함됩니다. RateLimiter와 Retry를 같이 쓰는데 설정을 안 하면 무한 지옥(Retry Storm)이 발생합니다. (차단됨 → 재시도 → 또 차단됨 → 또 재시도…)</p>
+</blockquote>
+<p>해결책: 반드시 ignoreExceptions에 추가해야 합니다.</p>
+<pre class="reasonml"><code>RetryConfig config = RetryConfig.custom()
+    .ignoreExceptions(RequestNotPermitted.class) // 필수 설정!
+    .build();</code></pre>
+<h3>3-3. [Q&amp;A] Retry 설정</h3>
+<p><b>Q. retryExceptions / ignoreExceptions가 비어있으면(기본값) 어떻게 동작하나요?</b></p>
+<p>주의: 기본적으로 "모든 예외(Throwable)"에 대해 재시도합니다.</p>
+<ul>
+<li>RetryConfig 소스 코드를 보면, 예외 필터가 없을 경우 기본 Predicate가 throwable -&gt; true로 설정되어 있습니다.</li>
+<li>따라서 NullPointerException 같은 프로그래밍 오류도 무지성으로 재시도할 수 있으니, retryExceptions를 명시적으로 지정하는 것이 좋습니다.</li>
+</ul>
+<h3>3-4. 주요 설정 디폴트값</h3>
+<p>설정값디폴트(Default)설명</p>
+<table>
+<tbody>
+<tr>
+<td colspan="1" rowspan="1"><span>maxAttempts</span></td>
+<td colspan="1" rowspan="1"><span>3</span></td>
+<td colspan="1" rowspan="1"><span>최대 시도 횟수 (최초 시도 포함)</span></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"><span>waitDuration</span></td>
+<td colspan="1" rowspan="1"><span>500 (ms)</span></td>
+<td colspan="1" rowspan="1"><span>재시도 사이의 대기 시간</span></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"><span>retryExceptions</span></td>
+<td colspan="1" rowspan="1"><span>empty</span></td>
+<td colspan="1" rowspan="1"><span>재시도할 예외 클래스 목록 (비어있으면 모든 예외 재시도)</span></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"><span>ignoreExceptions</span></td>
+<td colspan="1" rowspan="1"><span>empty</span></td>
+<td colspan="1" rowspan="1"><span>재시도하지 않고 즉시 실패 처리할 예외</span></td>
+</tr>
+</tbody>
+</table>
+<h2>4. Rate Limiter</h2>
+<p>Rate Limiter는 Token Bucket 알고리즘을 기반으로 구현되어 있습니다.</p>
+<h3>4-1. AtomicRateLimiter</h3>
+<p>Resilience4j의 구현체인 AtomicRateLimiter는 락을 쓰지 않고 AtomicReference로 고성능을 보장합니다.</p>
+<p>남은 토큰 수, 현재 사이클 번호 같은 상태를 불변 State 객체에 담고, 이걸 CAS(Compare-And-Swap) 연산으로 업데이트해 동시성을 제어합니다. 토큰은 별도 스레드가 채우지 않습니다. 요청이 들어올 때마다 (현재 시간 - 마지막 갱신 시간) * 리필 속도만큼 그때그때 계산해 채웁니다. 이걸 Lazy Calculation이라고 합니다.</p>
+<h3>4-2. [Q&amp;A] Timeout 설정 팁</h3>
+<p><b>Q. 운영 환경에서 timeoutDuration은 보통 0s로 하나요?</b></p>
+<p>Case By Case지만, 'Fail Fast'가 원칙인 API 서버에서는 0s를 권장합니다.</p>
+<ul>
+<li>0s (Zero): 토큰이 없으면 즉시 거절(RequestNotPermitted). 사용자에게 빨리 실패를 알리는 것이 시스템 전체 안정성에 좋습니다.</li>
+<li>Large Wait: 절대 금지. 스레드 풀 고갈의 원인이 됩니다.</li>
+</ul>
+<h3>4-3. 고급 활용: 여러 개의 RateLimiter 조합 (RPM + RPD)</h3>
+<p>"하루 1500회(RPD) 제한과 동시에 1분당 60회(RPM) 제한"을 걸고 싶다면, 데코레이터를 중첩하면 됩니다.</p>
+<pre class="dts"><code>// RPD(하루) 안에 RPM(분당)을 넣어서 이중으로 감쌈
+Supplier&lt;String&gt; decorated = RateLimiter.decorateSupplier(rpdLimiter,
+    RateLimiter.decorateSupplier(rpmLimiter, service::call));</code></pre>
+<h3>4-4. 주요 설정 디폴트값</h3>
+<p>설정값디폴트(Default)설명</p>
+<table>
+<tbody>
+<tr>
+<td colspan="1" rowspan="1"><span>limitForPeriod</span></td>
+<td colspan="1" rowspan="1"><span>50</span></td>
+<td colspan="1" rowspan="1"><span>한 주기(Period) 동안 허용할 요청 수(토큰 수)</span></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"><span>limitRefreshPeriod</span></td>
+<td colspan="1" rowspan="1"><span>500 (ns)</span></td>
+<td colspan="1" rowspan="1"><span><b>[주의]</b> 기본값은 500 나노초(0.0005ms)입니다. limitForPeriod가 50이라면 사실상 초당 1억 건을 허용하는 "무제한" 설정과 같습니다. 반드시 1s(초) 이상으로 바꿔 쓰세요</span></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"><span>timeoutDuration</span></td>
+<td colspan="1" rowspan="1"><span>5000 (ms)</span></td>
+<td colspan="1" rowspan="1"><span>토큰이 없을 때 대기할 최대 시간</span></td>
+</tr>
+</tbody>
+</table>
+<h2>5. Bulkhead</h2>
+<p>시스템 리소스를 격리해 장애 전파를 막습니다.</p>
+<h3>5-1. 두 가지 구현체</h3>
+<ul>
+<li><b>SemaphoreBulkhead</b>: 세마포어로 동시 실행 스레드 수만 제한. (가볍다. 호출자 스레드 차단 가능성 있음)</li>
+<li><b>ThreadPoolBulkhead</b>: 별도의 스레드 풀과 큐를 생성해 완벽 격리. (가장 안전하지만 무겁다)</li>
+</ul>
+<h3>5-2. 주요 설정 디폴트값</h3>
+<p><b>SemaphoreBulkhead</b></p>
+<p>설정값디폴트설명</p>
+<table>
+<tbody>
+<tr>
+<td colspan="1" rowspan="1"><span>maxConcurrentCalls</span></td>
+<td colspan="1" rowspan="1"><span>25</span></td>
+<td colspan="1" rowspan="1"><span>동시 실행 최대 수</span></td>
+</tr>
+</tbody>
+</table>
+<p><b>ThreadPoolBulkhead</b></p>
+<p>설정값디폴트설명</p>
+<table>
+<tbody>
+<tr>
+<td colspan="1" rowspan="1"><span>maxThreadPoolSize</span></td>
+<td colspan="1" rowspan="1"><span>CPU 코어 수</span></td>
+<td colspan="1" rowspan="1"><span>스레드 풀 문 닫을 때 크기</span></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"><span>queueCapacity</span></td>
+<td colspan="1" rowspan="1"><span>100</span></td>
+<td colspan="1" rowspan="1"><span>대기 큐 크기</span></td>
+</tr>
+</tbody>
+</table>
+<h2>6. Time Limiter</h2>
+<p>작업의 실행 시간을 제한하며, 주로 비동기 작업(CompletableFuture)과 함께 씁니다.</p>
+<p>Time Limiter는 작업 실행과 타이머를 경주시키는 방식으로 동작합니다. 타이머가 먼저 끝나면 TimeoutException을 던지고 작업을 cancel 합니다. 단, 이건 자바의 인터럽트 메커니즘에 기댑니다. 그래서 작업 코드가 인터럽트를 무시하거나 블로킹돼 있으면, 타이머가 끝나도 실제로는 안 멈출 수 있습니다.</p>
+<p>디폴트값: timeoutDuration = 1000ms (1초)</p>
+<h2>7. 심화: 동작 원리와 동시성</h2>
+<h3>7-1. 어노테이션 우선순위</h3>
+<p>Spring Boot에서 여러 어노테이션을 동시에 붙였을 때 실행 순서(바깥 → 안쪽)는 다음과 같습니다.</p>
+<ol>
+<li>Retry (제일 바깥. 서킷 에러도 잡아서 재시도)</li>
+<li>CircuitBreaker</li>
+<li>RateLimiter</li>
+<li>TimeLimiter</li>
+<li>Bulkhead (제일 안쪽. 스레드 점유 직전)</li>
+</ol>
+<h2>8. 운영 모니터링</h2>
+<h3>8-1. Micrometer &amp; Prometheus 연동 및 주의사항</h3>
+<p>resilience4j-micrometer 모듈을 쓰면 서킷, 리트라이 등의 상태를 메트릭으로 노출할 수 있습니다.</p>
+<p><b>필수 Grafana 패널</b></p>
+<ul>
+<li>Circuit State: resilience4j_circuitbreaker_state (Value 0=CLOSED, 1=OPEN, 2=HALF_OPEN). StateChange 시점에 점이 찍히도록 시계열 그래프 추천.</li>
+<li>Failure Rate: resilience4j_circuitbreaker_failure_rate</li>
+<li>Slow Calls: resilience4j_circuitbreaker_slow_calls</li>
+</ul>
+<p><b>[Troubleshooting] Slow Call 메트릭이 안 떠요!</b></p>
+<ul>
+<li>slowCallDurationThreshold만 설정하고 slowCallRateThreshold를 설정 안 하면 집계조차 안 될 수 있습니다. (또는 호출 수가 minimumNumberOfCalls 미만일 때)</li>
+<li>반드시 두 설정을 세트로 맞춰주세요.</li>
+</ul>
+<h3>8-2. Spring Boot Actuator Health</h3>
+<p>management.health.circuitbreakers.enabled=true 설정으로 헬스 체크에 포함시킬 수 있습니다.</p>
+<ul>
+<li>주의: 쿠버네티스 Liveness Probe와 연동하지 마세요. 서킷 열렸다고 파드 재시작하면 안 됩니다.</li>
+</ul>
+<h3>8-3. Event Consumer 활용</h3>
+<p>상태 변화 시점에 로그를 남기거나 알람을 보내려면 EventConsumer를 등록하세요.</p>
+<pre class="mel"><code>// 예시: 서킷 상태가 변할 때마다 로그 남기기
+circuitBreaker.getEventPublisher()
+    .onStateTransition(event -&gt; log.warn("CircuitBreaker State Change: {} -&gt; {}",
+        event.getStateTransition().getFromState(),
+        event.getStateTransition().getToState()));</code></pre>
+<h2>References</h2>
+<ul>
+<li>Resilience4j 공식 깃허브: <a href="https://github.com/resilience4j/resilience4j" rel="noopener noreferrer">https://github.com/resilience4j/resilience4j</a></li>
+<li>Resilience4j 공식 문서: <a href="https://resilience4j.readme.io/docs/getting-started" rel="noopener noreferrer">https://resilience4j.readme.io/docs/getting-started</a></li>
+</ul></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

@@ -1,0 +1,68 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G3알고리즘: dfs + cycle풀이시간: 1시간힌트 참조 유무: https://www.acmicpc.net/problem/9466 #문제 풀이 본 유형은 나에게는 신유형이다. 보통 dfs라면 cycle를 돌지 않고 한 번 간 곳은 visited[] 배열로 방문하지 않는"><title>[백준 9466] 텀 프로젝트 / 자바 / dfs + cycle — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 9466] 텀 프로젝트 / 자바 / dfs + cycle — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G3알고리즘: dfs + cycle풀이시간: 1시간힌트 참조 유무: https://www.acmicpc.net/problem/9466 #문제 풀이 본 유형은 나에게는 신유형이다. 보통 dfs라면 cycle를 돌지 않고 한 번 간 곳은 visited[] 배열로 방문하지 않는"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-171"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-171"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-07-15T08:45:01.000Z"><meta property="article:modified_time" content="2024-07-15T08:45:01.000Z"><meta property="article:section" content="알고리즘/DFS"><meta property="og:image" content="https://sunwon12.github.io/media/b8b281afaea29b5328f0d78c.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 9466] 텀 프로젝트 / 자바 / dfs + cycle","description":"#문제 레벨: G3알고리즘: dfs + cycle풀이시간: 1시간힌트 참조 유무: https://www.acmicpc.net/problem/9466 #문제 풀이 본 유형은 나에게는 신유형이다. 보통 dfs라면 cycle를 돌지 않고 한 번 간 곳은 visited[] 배열로 방문하지 않는","datePublished":"2024-07-15T08:45:01.000Z","dateModified":"2024-07-15T08:45:01.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-171","inLanguage":"ko","image":["https://sunwon12.github.io/media/b8b281afaea29b5328f0d78c.png"],"articleSection":"알고리즘/DFS"}</script></head><body><div id="root"><article><p>알고리즘/DFS</p><h1>[백준 9466] 텀 프로젝트 / 자바 / dfs + cycle</h1><p>정순원 · <time datetime="2024-07-15T08:45:01.000Z">2024-07-15</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G3<br />알고리즘: dfs + cycle</b><br /><b>풀이시간: 1시간<br />힌트 참조 유무:</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/9466" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/9466</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/b8b281afaea29b5328f0d78c.png" loading="lazy" width="1101" height="1111" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p>본 유형은 나에게는 신유형이다. 보통 dfs라면 cycle를 돌지 않고 한 번 간 곳은 visited[] 배열로 방문하지 않는다. 그러나 이 문제는 done[] 배열을 만들어 두 번 순회하여 dfs를 마친다. 한 번 순회로 dfs를 마칠 수 있지 않나? (그럴 수도 있을 것 같긴 하다..) 그러나. 가볍게 이해하기 위해서는 dfs를 두 번 도는 것이 좋다. 한 번 돌 때는 연결고리를 만드는 과정이고 두 번 순회할 때는 cycle인지 판별하여 팀원인지 가려내기 위함이다. </p>
+<p> </p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1721032823319" class="java"><code>import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.util.StringTokenizer;
+
+public class Main {
+    private static int T, N, res;
+    private static int arr[];
+    private static boolean visited[], done[];
+
+    public static void dfs(int idx) {
+        if(done[idx]) return; // 이전에 이미 검사했다는 뜻이므로 더 이상 들어갈 필요가 없다.
+        if(visited[idx]) { // 방문을 했었다 == 사이클 구성원이다
+            done[idx] = true; // 이제 다시 볼 일 없으므로 done 체크
+            res++; // 사이클 구성원이므로 + 1
+        }
+        visited[idx] = true; // 방문 체크
+        dfs(arr[idx]);
+        done[idx] = true; // 사이클이 아닌 애들도 검사 끝났으니까 done 체크
+        visited[idx] = false; // 방문 체크한 거 초기화
+    }
+
+    public static void main(String[] args) throws Exception{
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        T = Integer.parseInt(br.readLine());
+        for(int t = 1; t &lt;= T; t++) {
+            N = Integer.parseInt(br.readLine()); res = 0;
+            arr = new int[N + 1]; done = new boolean[N + 1]; visited = new boolean[N + 1];
+            StringTokenizer st = new StringTokenizer(br.readLine());
+            for(int n = 1; n &lt;= N; n++) arr[n] = Integer.parseInt(st.nextToken());
+
+            for(int i = 1; i &lt;= N; i++) {
+                if(done[i]) continue; // 이미 검사한 애들은 스킵한다.
+                dfs(i);
+            }
+            System.out.println(N - res); // 사이클에 해당하지 않는 학생 수 출력
+        }
+    }
+}</code></pre>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

@@ -1,0 +1,102 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 레벨: G2알고리즘: DFS풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/1167 1 번째 시도 dfs를 통해 임의의 정점 하나에서 가장 먼 정점을 구한다. (임의의 정점은 아무거나 상관없다.) dfs를 통해 구한 정점으로 부터 가장"><title>[백준 1167] 트리의 지름 / 자바 / 트리순회(dfs) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 1167] 트리의 지름 / 자바 / 트리순회(dfs) — 아무튼, 쓰기"><meta property="og:description" content="문제 레벨: G2알고리즘: DFS풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/1167 1 번째 시도 dfs를 통해 임의의 정점 하나에서 가장 먼 정점을 구한다. (임의의 정점은 아무거나 상관없다.) dfs를 통해 구한 정점으로 부터 가장"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-101"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-101"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-05-06T14:56:30.000Z"><meta property="article:modified_time" content="2024-05-06T14:56:30.000Z"><meta property="article:section" content="알고리즘/DFS"><meta property="og:image" content="https://sunwon12.github.io/media/a867620c57edf8bf536d1697.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 1167] 트리의 지름 / 자바 / 트리순회(dfs)","description":"문제 레벨: G2알고리즘: DFS풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/1167 1 번째 시도 dfs를 통해 임의의 정점 하나에서 가장 먼 정점을 구한다. (임의의 정점은 아무거나 상관없다.) dfs를 통해 구한 정점으로 부터 가장","datePublished":"2024-05-06T14:56:30.000Z","dateModified":"2024-05-06T14:56:30.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-101","inLanguage":"ko","image":["https://sunwon12.github.io/media/a867620c57edf8bf536d1697.png"],"articleSection":"알고리즘/DFS"}</script></head><body><div id="root"><article><p>알고리즘/DFS</p><h1>[백준 1167] 트리의 지름 / 자바 / 트리순회(dfs)</h1><p>정순원 · <time datetime="2024-05-06T14:56:30.000Z">2024-05-06</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<p><b>레벨: G2<br />알고리즘: DFS</b><br /><b>풀이시간: 1시간<br />힌트 참조 유무: 유</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/1167" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/1167</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/a867620c57edf8bf536d1697.png" loading="lazy" width="886" height="759" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<ul>
+<li>dfs를 통해 임의의 정점 하나에서 가장 먼 정점을 구한다. (임의의 정점은 아무거나 상관없다.)</li>
+<li>dfs를 통해 구한 정점으로 부터 가장 먼 정점까지의 거리를 구한다.</li>
+</ul>
+<p> </p>
+<p>이게 가장 긴 지름임을 보장하는 이유는 예를 들어 설명하겠다.</p>
+<p>1 - 2 - 3 - 4 - 5 - 6 이런 일직선의 트리를 생각해보자</p>
+<p>가장 긴 지름을 구하려면 끝점 두 개를 구해야 한다. </p>
+<p>1. 임의점에서 dfs를 하면 끝점 하나가 찾아진다.</p>
+<p>2. 그 끝점을 기준으로 dfs 하면 다른 끝점이 찾아진다.</p>
+<pre id="code_1714368963364" class="java"><code>import java.util.*;
+ 
+public class Main {    
+ 
+    static ArrayList&lt;Node&gt;[] list;
+    static boolean[] visited;
+    static int max = 0;
+    static int node;
+    
+    public static void main(String args[]) {
+        Scanner scan = new Scanner(System.in);
+        
+        int n = scan.nextInt();
+        list = new ArrayList[n + 1]; 
+        for(int i = 1; i &lt; n + 1; i++) {
+            list[i] = new ArrayList&lt;&gt;();
+        }
+        
+        for(int i = 0; i &lt; n; i++) {
+            int s = scan.nextInt();
+            while(true) {
+                int e = scan.nextInt();
+                if(e == -1) break;
+                int cost = scan.nextInt();
+                list[s].add(new Node(e, cost));
+            }
+        }
+        
+        //임의의 노드(1)에서 부터 가장 먼 노드를 찾는다. 이때 찾은 노드를 node에 저장한다.
+        visited = new boolean[n + 1];
+        dfs(1, 0);
+        
+        //node에서 부터 가장 먼 노트까지의 거리를 구한다.
+        visited = new boolean[n + 1];
+        dfs(node, 0);
+        
+        System.out.println(max);
+    }
+    
+    public static void dfs(int x, int len) {
+        if(len &gt; max) {
+            max = len;
+            node = x;
+        }
+        visited[x] = true;
+        
+        for(int i = 0; i &lt; list[x].size(); i++) {
+            Node n = list[x].get(i);
+            if(visited[n.e] == false) {
+                dfs(n.e, n.cost + len);
+                visited[n.e] = true;
+            }
+        }
+        
+    }
+    
+    public static class Node {
+        int e;
+        int cost;
+        
+        public Node(int e, int cost) {
+            this.e = e;
+            this.cost = cost;
+        }
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/e43e893a63a3ec94bd0e9eb3.png" loading="lazy" width="856" height="29" /></span></figure>
+<p></p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

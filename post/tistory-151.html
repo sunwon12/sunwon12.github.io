@@ -1,0 +1,57 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="[버전 주의] 스프링3을 쓰는 분들은 Springdoc 2.x.x를 써야한다. Swagger -- springfox(옛날 버전 / 업데이트 멈춤) | |-- springdoc(최신버전) //swager implementation &#39;org.springdoc:springdoc-openapi"><title>Springboot3 + Swagger, Whitelabel 해결 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="Springboot3 + Swagger, Whitelabel 해결 — 아무튼, 쓰기"><meta property="og:description" content="[버전 주의] 스프링3을 쓰는 분들은 Springdoc 2.x.x를 써야한다. Swagger -- springfox(옛날 버전 / 업데이트 멈춤) | |-- springdoc(최신버전) //swager implementation &#39;org.springdoc:springdoc-openapi"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-151"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-151"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-06-24T09:59:36.000Z"><meta property="article:modified_time" content="2024-06-24T09:59:36.000Z"><meta property="article:section" content="스프링"><meta property="og:image" content="https://sunwon12.github.io/media/96a5000372ef480742f2e70a.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Springboot3 + Swagger, Whitelabel 해결","description":"[버전 주의] 스프링3을 쓰는 분들은 Springdoc 2.x.x를 써야한다. Swagger -- springfox(옛날 버전 / 업데이트 멈춤) | |-- springdoc(최신버전) //swager implementation 'org.springdoc:springdoc-openapi","datePublished":"2024-06-24T09:59:36.000Z","dateModified":"2024-06-24T09:59:36.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-151","inLanguage":"ko","image":["https://sunwon12.github.io/media/96a5000372ef480742f2e70a.png"],"articleSection":"스프링"}</script></head><body><div id="root"><article><p>스프링</p><h1>Springboot3 + Swagger, Whitelabel 해결</h1><p>정순원 · <time datetime="2024-06-24T09:59:36.000Z">2024-06-24</time></p>            
+
+
+
+            <div class="contents_style"><p> </p>
+<h2><b>[버전 주의]</b></h2>
+<p><b>스프링3</b>을 쓰는 분들은  <b>Springdoc  2.x.x</b>를 써야한다. </p>
+<p>Swagger --   springfox(옛날 버전 / 업데이트 멈춤)<br />               |<br />               |--  springdoc(최신버전)</p>
+<pre id="code_1719222575685"><code>    //swager
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.0.2'</code></pre>
+<p>이하 버전을 쓰거나 다른 dependenci를 받게된다면 Whitelabel Page가 뜰 것이다. </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/96a5000372ef480742f2e70a.png" loading="lazy" width="689" height="359" /></span></figure>
+<p></p>
+<p> </p>
+<p>만약 버전을 맞게 했는데도 해결이 안되었다면 <b>접속 URL</b>를 확인해보세요!</p>
+<p> </p>
+<p> </p>
+<h2><b>[어노테이션 마이그레이션]</b></h2>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/e387a3a9c496972c0dcb6008.png" loading="lazy" width="955" height="672" /></span></figure>
+<p></p>
+<h2> </h2>
+<h2><b>[한글 깨짐 오류]</b></h2>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/a4be778e80c9606eaf64a7f1.png" loading="lazy" width="1508" height="561" /></span></figure>
+<p></p>
+<p> </p>
+<p>소스코드르 빌딩할 때 UTF-8로 안되어 있어서 그렇다 </p>
+<p>File -&gt; Setting -&gt; File Encodings </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/263ecb107dc5e54338015aa5.png" loading="lazy" width="911" height="720" /></span></figure>
+<p></p>
+<p> </p>
+<p> </p>
+<p>다른 궁금점들은 공식문서를 참고하시길 바랍니다. 뭐니뭐니 해도 공식문서가 짱입니다~ </p>
+<p> </p>
+<p><a href="https://springdoc.org/#how-can-i-hide-an-operation-or-a-controller-from-documentation" target="_blank" rel="noopener noreferrer">https://springdoc.org/#how-can-i-hide-an-operation-or-a-controller-from-documentation</a></p>
+<figure id="og_1719223146628"><a href="https://springdoc.org/#how-can-i-hide-an-operation-or-a-controller-from-documentation" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">OpenAPI 3 Library for spring-boot</p>
+<p class="og-desc">Library for OpenAPI 3 with spring boot projects. Is based on swagger-ui, to display the OpenAPI description.Generates automatically the OpenAPI file.</p>
+<p class="og-host">springdoc.org</p>
+</div>
+</a></figure>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

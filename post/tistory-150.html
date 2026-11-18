@@ -1,0 +1,84 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 레벨: G4알고리즘: 그리드 풀이시간: 30분힌트 참조 유무: 무 https://www.acmicpc.net/problem/12904 1 번째 시도 [로직 설명] T에 룰을 거꾸로 적용해서 하나씩 빼주고 마지막에 비교한다. [배운점] String 함수 되짚기 import org.w"><title>[백준 12904] A와 B / 자바 / 그리드 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 12904] A와 B / 자바 / 그리드 — 아무튼, 쓰기"><meta property="og:description" content="문제 레벨: G4알고리즘: 그리드 풀이시간: 30분힌트 참조 유무: 무 https://www.acmicpc.net/problem/12904 1 번째 시도 [로직 설명] T에 룰을 거꾸로 적용해서 하나씩 빼주고 마지막에 비교한다. [배운점] String 함수 되짚기 import org.w"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-150"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-150"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-06-23T14:50:25.000Z"><meta property="article:modified_time" content="2024-06-23T14:50:25.000Z"><meta property="article:section" content="알고리즘/그리디"><meta property="og:image" content="https://sunwon12.github.io/media/0d802ecc292348933f43488c.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 12904] A와 B / 자바 / 그리드","description":"문제 레벨: G4알고리즘: 그리드 풀이시간: 30분힌트 참조 유무: 무 https://www.acmicpc.net/problem/12904 1 번째 시도 [로직 설명] T에 룰을 거꾸로 적용해서 하나씩 빼주고 마지막에 비교한다. [배운점] String 함수 되짚기 import org.w","datePublished":"2024-06-23T14:50:25.000Z","dateModified":"2024-06-23T14:50:25.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-150","inLanguage":"ko","image":["https://sunwon12.github.io/media/0d802ecc292348933f43488c.png"],"articleSection":"알고리즘/그리디"}</script></head><body><div id="root"><article><p>알고리즘/그리디</p><h1>[백준 12904] A와 B / 자바 / 그리드</h1><p>정순원 · <time datetime="2024-06-23T14:50:25.000Z">2024-06-23</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<p><b>레벨: G4<br />알고리즘: 그리드 </b><br /><b>풀이시간: 30분<br />힌트 참조 유무: 무</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/12904" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/12904</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/0d802ecc292348933f43488c.png" loading="lazy" width="867" height="835" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<h4><b>[로직 설명]</b></h4>
+<p>T에 룰을 거꾸로 적용해서 하나씩 빼주고 마지막에 비교한다.</p>
+<h4><b>[배운점]</b></h4>
+<p>String 함수 되짚기</p>
+<pre id="code_1714368963364" class="java"><code>import org.w3c.dom.Node;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.Arrays;
+
+
+public class Main {
+
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        String S = br.readLine();
+        String T = br.readLine();
+        int N = T.length() - S.length();
+        
+        for (int i = 0; i &lt; N ; i++) {
+            if (T.charAt(T.length()-1) == 'A') {
+                T = rule1(T);
+            }
+            else {
+                T = rule2(T);
+            }
+        }
+
+        if(S.equals(T))
+            System.out.println(1);
+        else {
+            System.out.println(0);
+        }
+
+    }
+
+    public static String rule1(String T) {
+       return  T.substring(0, T.length()-1);
+    }
+
+
+
+    public static String rule2(String T) {
+        String substring = T.substring(0, T.length() - 1);
+        StringBuilder sb = new StringBuilder();
+        for(int i = substring.length()-1 ; i &gt;= 0 ; i--) {
+            sb.append(substring.charAt(i));
+        }
+        return sb.toString();
+    }
+}</code></pre>
+<p> </p>
+<p> </p>
+<p> </p>
+<h4><b>[보충해야 할 점]</b></h4>
+<p>subString을 이용해서 문자열을 빼는 게 아니라 StringBuilder의 deleteCharAt() 함수를 이용할 수 있다.</p>
+<p>또 하나, StringBuilder에는 뒤지는 함수 reverse() 가 있다.</p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

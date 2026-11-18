@@ -1,0 +1,68 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="HashMap은 Key와 Value의 묶음모음으로 이루어져 있는 자료구조입니다. HashMap 생성법 HashMap&amp;lt;String, String&amp;gt; h1 = new HashMap&amp;lt;String, String&amp;gt;( ); // 기본 capacity:16, load factor"><title>HashMap 사용법 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="HashMap 사용법 — 아무튼, 쓰기"><meta property="og:description" content="HashMap은 Key와 Value의 묶음모음으로 이루어져 있는 자료구조입니다. HashMap 생성법 HashMap&amp;lt;String, String&amp;gt; h1 = new HashMap&amp;lt;String, String&amp;gt;( ); // 기본 capacity:16, load factor"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-46"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-46"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-03-28T13:52:52.000Z"><meta property="article:modified_time" content="2024-03-28T13:52:52.000Z"><meta property="article:section" content="CS/자료구조"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"HashMap 사용법","description":"HashMap은 Key와 Value의 묶음모음으로 이루어져 있는 자료구조입니다. HashMap 생성법 HashMap&lt;String, String&gt; h1 = new HashMap&lt;String, String&gt;( ); // 기본 capacity:16, load factor","datePublished":"2024-03-28T13:52:52.000Z","dateModified":"2024-03-28T13:52:52.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-46","inLanguage":"ko","articleSection":"CS/자료구조"}</script></head><body><div id="root"><article><p>CS/자료구조</p><h1>HashMap 사용법</h1><p>정순원 · <time datetime="2024-03-28T13:52:52.000Z">2024-03-28</time></p>            
+
+
+
+            <div class="contents_style"><h4><b>HashMap은 Key와 Value의 묶음모음으로 이루어져 있는 자료구조입니다.</b></h4>
+<p> </p>
+<h3><span><b>HashMap 생성법               </b></span></h3>
+<ul>
+<li><span><b> HashMap&lt;<span>String</span>, <span>String</span>&gt; h1 = <span>new</span> HashMap&lt;<span>String</span>, <span>String</span>&gt;( );         </b><i>// 기본 capacity:16, load factor:0.75</i></span></li>
+<li><span><b> HashMap&lt;<span>String</span>, <span>String</span>&gt; h2 = <span>new</span> HashMap&lt;<span>String</span>, <span>String</span>&gt;(20);       </b><i>// capacity:20으로 설정</i></span></li>
+<li><span><b> HashMap&lt;<span>String</span>, <span>String</span>&gt; h3 = <span>new</span> HashMap&lt;<span>String</span>, <span>String</span>&gt;(20, 0.8); </b><i>// capacity:20, load factor:0.8로 설정</i></span></li>
+<li><span><b> HashMap&lt;<span>String</span>, <span>String</span>&gt; h4 = <span>new</span> HashMap&lt;<span>String</span>, <span>String</span>&gt;(h1);      </b><i>// 다른 Map(h1)의 데이터로 초기화</i></span></li>
+</ul>
+<p><span>c capacity는 데이터 저장 용량, load factor는 데이터 저장공간을 추가로 확보해야 하는 시점을 지정합니다. load factor 0.8 은 저장공간이 80% 채워져 있을 경우 추가로 저장공간을 확보합니다. </span></p>
+<h3> </h3>
+<h3> </h3>
+<h3><b><span>HashMap 함수                         </span></b></h3>
+<p><span><b>1) 데이터 추가</b></span></p>
+<ol>
+<li><span><b><span>V</span> put(<span>K</span> key, <span>V</span> value) :</b> key와 value를 저장합니다. </span></li>
+<li><span><b><span>void</span> putAll(<span>Map&lt;? extends K, ? extends V&gt;</span> m) :</b> Map m의 데이터를 전부 저장합니다. </span></li>
+<li><span><b><span>V</span> putIfAbsent(<span>K</span> key, <span>V</span> value) :</b> 기존 데이터에 key가 없으면  key와 value를 저장합니다. </span></li>
+</ol>
+<p> </p>
+<p><span><b>2) 데이터 삭제</b></span></p>
+<ol>
+<li><span><b><span>void</span> clear( ) :</b> 모든 데이터를 삭제합니다. </span></li>
+<li><span><b><span>V</span> remove(<span>Object</span> key) :</b> key와 일치하는 기존 데이터( key와 value)를 삭제합니다. </span></li>
+<li><span><b><span>boolean</span> remove(<span>Object</span> key, <span>Object</span> value) :</b> key와 value가 동시에 일치하는 데이터를 삭제합니다. </span></li>
+</ol>
+<p> </p>
+<p><span><b>3) 데이터 수정</b></span></p>
+<ol>
+<li><span><b><span>V</span> replace(<b><span>K</span> key, <span>V</span> value</b>) :</b> key와 일치하는 기존 데이터의 value를 변경합니다. </span></li>
+<li><span><b><span>V</span> replace(<b><span>K</span> key, <span>V</span> oldValue<b><b>, <span>V</span> newValue</b></b></b>) :</b> key와 oldValue가 동시에 일치하는 데이터의 value를 newValue로 변경합니다. </span></li>
+</ol>
+<p> </p>
+<p><span><b>4) 데이터 확인</b></span></p>
+<ol>
+<li><span><b><span>boolean</span> containsKey(<span>Object</span> key) :</b> key와 일치하는 데이터가 있는지 여부를 반환합니다. (있으면 true)</span></li>
+<li><span><b><span>boolean</span> containsValue(<span>Object</span> value) :</b> value가 일치하는 데이터가 있는지 여부를 반환합니다. (있으면 true)</span></li>
+<li><span><b><span>boolean</span> isEmpty( ) :</b> 데이터가 빈 상태인지 여부를 반환합니다. (빈 상태면 true)</span></li>
+<li><span><b><span>int</span> size(<span> </span>) :</b> key-value 맵핑 데이터의 개수를 반환합니다. </span></li>
+</ol>
+<p> </p>
+<p><span><b>5) 데이터 반환</b></span></p>
+<ol>
+<li><span><b><span>V</span> get(<span>Object</span><b> key</b>) :</b> key와 맵핑된 value값을 반환합니다. </span></li>
+<li><span><b><span>V</span> getOrDefault(<span>Object</span><b><span> </span>key, <span>V</span> defaultValue</b>) :</b> key와 맵핑된 value값을 반환하고 없으면 defaultValue값을 반환합니다.</span></li>
+<li><span><b><span>Set&lt;Map.Entry&lt;K, V&gt;&gt;</span> entrySet( ) :</b> 모든 key-value 맵핑 데이터를 가진 Set 데이터를 반환합니다. </span></li>
+<li><span><b><span>Set&lt;K&gt;</span> keySet( ) :</b> 모든 key 값을 가진 Set 데이터를 반환합니다. </span></li>
+<li><span><b><span>Collection&lt;V&gt; </span>values( ) :</b> 모든 value 값을 가진 Collection 데이터를 반환합니다. </span></li>
+</ol>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

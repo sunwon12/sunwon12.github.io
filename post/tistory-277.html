@@ -1,0 +1,167 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="LTS(Long Term Support) 버전을 선택하는 것이 안정적인 운영에 유리하기 때문에 LTS 버전만 기록하겠습니다. Java 8 : 2030년 12월까지 Java 11 : 2026년 9월까지 Java 17 : 2029년 9월까지 Java 21 (2031년까지 지원) Java 8"><title>자바 버전 별 선택 이유 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="자바 버전 별 선택 이유 — 아무튼, 쓰기"><meta property="og:description" content="LTS(Long Term Support) 버전을 선택하는 것이 안정적인 운영에 유리하기 때문에 LTS 버전만 기록하겠습니다. Java 8 : 2030년 12월까지 Java 11 : 2026년 9월까지 Java 17 : 2029년 9월까지 Java 21 (2031년까지 지원) Java 8"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-277"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-277"><meta property="og:type" content="article"><meta property="article:published_time" content="2025-01-10T14:27:19.000Z"><meta property="article:modified_time" content="2025-01-10T14:27:19.000Z"><meta property="article:section" content="자바"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"자바 버전 별 선택 이유","description":"LTS(Long Term Support) 버전을 선택하는 것이 안정적인 운영에 유리하기 때문에 LTS 버전만 기록하겠습니다. Java 8 : 2030년 12월까지 Java 11 : 2026년 9월까지 Java 17 : 2029년 9월까지 Java 21 (2031년까지 지원) Java 8","datePublished":"2025-01-10T14:27:19.000Z","dateModified":"2025-01-10T14:27:19.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-277","inLanguage":"ko","articleSection":"자바"}</script></head><body><div id="root"><article><p>자바</p><h1>자바 버전 별 선택 이유</h1><p>정순원 · <time datetime="2025-01-10T14:27:19.000Z">2025-01-10</time></p>            
+
+
+
+            <div class="contents_style"><p><b>LTS(Long Term Support) 버전을 선택하는 것이 안정적인 운영에 유리하기 때문에 LTS 버전만 기록하겠습니다.</b></p>
+<ul>
+<li>Java 8 : 2030년 12월까지</li>
+<li>Java 11 : 2026년 9월까지</li>
+<li>Java 17 : 2029년 9월까지</li>
+<li>Java 21 (2031년까지 지원)</li>
+</ul>
+<hr />
+<h2><b>Java 8 (LTS)</b></h2>
+<ul>
+<li>선택 이유:
+<ul>
+<li>안정성이 매우 높고 <b>레거시 시스템과 호환성 우수</b></li>
+<li>Lambda와 Stream API 도입으로 함수형 프로그래밍 지원</li>
+<li>서드파티 라이브러리 지원이 가장 풍부</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2><b>Java 11 (LTS)</b></h2>
+<ul>
+<li><b>Spring Boot 2.x의 권장 버전 - Spring Framework 5 -</b></li>
+<li>가비지 컬렉터 성능 향상
+<ul>
+<li><b>Java 11의 기본 가비지 수집기는 G1GC(가비지 우선 가비지 수집기)</b>
+<ul>
+<li>전체 힙을 일정 크기로 나누어 영역 별로 가장 많은 가비지가 쌓인 영역부터 수집합니다.
+<ul>
+<li>더 예측 가능한 GC 시간</li>
+</ul>
+</li>
+<li>기존 GC였던 CMS(Collector-Mark-Sweep)
+<ul>
+<li>문제점: 객체 제거 후 빈 공간들이 불연속적으로 발생 (단편화)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>HTTP Client API가 표준으로 포함</li>
+<li>String, Files 등 핵심 API 개선</li>
+<li>모듈 시스템(Jigsaw) 안정화</li>
+</ul>
+<hr />
+<h2><b>Java 17 (LTS)</b></h2>
+<ul>
+<li>Spring Boot 3.x의 권장 버전</li>
+<li>GC 성능 대폭 개선
+<ul>
+<li>G1 GC의 주요 개선사항:
+<ul>
+<li>Region 병합 처리 최적화</li>
+<li>동시성 처리 향상</li>
+<li>메모리 할당/해제 속도 개선</li>
+<li>기존 대비 평균 25% 처리량 향상</li>
+</ul>
+</li>
+<li>ZGC(Z Garbage Collector)의 주요 개선사항:
+<ul>
+<li>pause time이 최대 1ms 미만으로 감소</li>
+<li>힙 크기에 관계없이 일정한 GC 시간 보장</li>
+<li>멀티 테라바이트 힙도 효율적으로 처리</li>
+<li>Java 11 대비 최대 3배 처리량 향상</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><b>Record</b>, Sealed Class 등 새로운 클래스 추가</li>
+<li>Pattern Matching 강화</li>
+<li>Apple Silicon 등 최신 하드웨어 지원 강화</li>
+<li>Stream.toList() 사용 가능</li>
+</ul>
+<hr />
+<h2><b>Java 21 (LTS)</b></h2>
+<ul>
+<li>Virtual Threads로 동시성 프로그래밍 혁신
+<ul>
+<li>기존 스레드(플랫폼 스레드)의 한계 극복을 위한 경량 스레드</li>
+</ul>
+</li>
+<li>String Templates 도입</li>
+<li>Pattern Matching for Switch 완성</li>
+<li>Sequenced Collections 도입</li>
+<li>Record Patterns 도입으로 데이터 처리 개선</li>
+</ul>
+<hr />
+<h2><b>Spring Boot 2.xx VS 3.xx</b></h2>
+<ul>
+<li>2.xx
+<ul>
+<li>레퍼런스가 많음많은 자료들이 2.xx를 기준으로 제공</li>
+</ul>
+</li>
+<li>3.xx
+<ul>
+<li>Java 17 이상 지원</li>
+<li>변경 사항
+<ul>
+<li>Java EE를 jakarta EE 로 대체
+<ul>
+<li>javax. 에서 jakarta. 로 변경</li>
+</ul>
+</li>
+<li>보안상 이슈로 /api/hello 와 /api/hello/ 는 더 이상 일치하지 않음.</li>
+</ul>
+</li>
+<li>GraalVM 기반의 Spring Native 공식 지원
+<ul>
+<li>MSA의 서버 실행 시간 및 메모리 사용률의 많은 비용 문제를 해결하기 위해 나온것인데 우리는 필요한가??</li>
+</ul>
+</li>
+<li>HTTP/RSocket Interface Client를 제공</li>
+<li>Micrometer Observation API가 자동으로 구성되며, Observability 공식 지원</li>
+<li>HTTP API 에러 처리를 위한 RFC 7807 스펙 지원</li>
+<li>이미 Spring Boot 2.xx로 개발된 서비스에서는 마이그레이션 비용을 감당하면서 까지 3.xx로 넘어갈 이유는 없다고 생각(시기상조)</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2><b>결론</b></h2>
+<ul>
+<li><b>스타트업/중소규모:</b>
+<ul>
+<li><b>장기 운영 고려, 최신 기능 사용, 성능 개선(GC) 필요:</b>
+<ul>
+<li><b>Java 17 + Spring Boot 3.x</b></li>
+</ul>
+</li>
+<li><span><b>안정성, 레퍼런스 풍부(개인적으로는 체감은 안됩니다)</b></span>
+<ul>
+<li><span><b>Java 11 + Spring Boot 2.x</b></span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><b>마이크로서비스:</b>
+<ul>
+<li><b>가상 스레드, GC 최적화 이점</b>
+<ul>
+<li><b>Java 21 + Spring Boot 3.x</b></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3><b>추가 학습</b></h3>
+<p><a href="https://jsw5913.tistory.com/278" target="_blank" rel="noopener noreferrer"><b>자바 가비지 컬렉션 CMS -&gt; G1 GC -&gt; ZGC 버전 별 발전 과정</b></a></p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

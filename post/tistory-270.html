@@ -1,0 +1,115 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="1. 문제 레벨: G4알고리즘: dfs(백트래킹)풀이시간: 30분힌트 참조 유무: 유 https://www.acmicpc.net/problem/9663 2. 문제 풀이 실패 시도: 서로 공격하지 않는 경우의 수로 구하려고 하였으나 N^2 C N 의 시간 복잡도가 나왔습니다. 이는 한 눈"><title>[9663]  N-Queen , 자바 , dfs(백트래킹) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[9663]  N-Queen , 자바 , dfs(백트래킹) — 아무튼, 쓰기"><meta property="og:description" content="1. 문제 레벨: G4알고리즘: dfs(백트래킹)풀이시간: 30분힌트 참조 유무: 유 https://www.acmicpc.net/problem/9663 2. 문제 풀이 실패 시도: 서로 공격하지 않는 경우의 수로 구하려고 하였으나 N^2 C N 의 시간 복잡도가 나왔습니다. 이는 한 눈"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-270"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-270"><meta property="og:type" content="article"><meta property="article:published_time" content="2025-01-19T05:54:14.000Z"><meta property="article:modified_time" content="2025-01-19T05:54:14.000Z"><meta property="article:section" content="알고리즘/DFS"><meta property="og:image" content="https://sunwon12.github.io/media/1ed75f7a8edf23fdaab58a6a.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[9663]  N-Queen , 자바 , dfs(백트래킹)","description":"1. 문제 레벨: G4알고리즘: dfs(백트래킹)풀이시간: 30분힌트 참조 유무: 유 https://www.acmicpc.net/problem/9663 2. 문제 풀이 실패 시도: 서로 공격하지 않는 경우의 수로 구하려고 하였으나 N^2 C N 의 시간 복잡도가 나왔습니다. 이는 한 눈","datePublished":"2025-01-19T05:54:14.000Z","dateModified":"2025-01-19T05:54:14.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-270","inLanguage":"ko","image":["https://sunwon12.github.io/media/1ed75f7a8edf23fdaab58a6a.png"],"articleSection":"알고리즘/DFS"}</script></head><body><div id="root"><article><p>알고리즘/DFS</p><h1>[9663]  N-Queen , 자바 , dfs(백트래킹)</h1><p>정순원 · <time datetime="2025-01-19T05:54:14.000Z">2025-01-19</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>1. 문제</b></span></h2>
+<hr />
+<p><b>레벨: G4<br />알고리즘: dfs(백트래킹)</b><br /><b>풀이시간: 30분<br />힌트 참조 유무: 유</b></p>
+<p><b><a href="https://www.acmicpc.net/problem/9663" rel="noopener noreferrer">https://www.acmicpc.net/problem/9663</a></b></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/1ed75f7a8edf23fdaab58a6a.png" loading="lazy" width="2300" height="1532" /></span></figure>
+<p></p>
+<h2><span><b>2. 문제 풀이</b></span></h2>
+<hr />
+<h2><b>실패 시도:</b></h2>
+<ul>
+<li>서로 공격하지 않는 경우의 수로 구하려고 하였으나 N^2 C N 의 시간 복잡도가 나왔습니다. 이는 한 눈에 봐도 큰 경우의 수 입니다. 아무리 백트래킹을 한다그래도 N = 15, 시간제한 = 10초 안에 불가능할 거라 판단하였습니다.</li>
+<li><b><i>전체 경우의 수 - 서로 공격하는 경우 </i></b>로 구하려고 하였으나 서로 공격하는 경우에서 2 ~ N이 서로 공격하는 경우를 구할 때 중복이 발생함으로 중복을 해결하는 과정이 너무 복잡해보였습니다.  &lt;--- <b>잘못된 방법인 냄새</b></li>
+</ul>
+<h3><b>실패 원인: N^2 C N에 대한 오해</b></h3>
+<p><b>N^2 C N</b>은 "N^2개의 칸에서 N개의 퀸을 선택하여 배치하는 경우의 수"를 의미합니다. 즉, 단순히 <b>N개의 퀸을 N^2개의 칸에 놓는 방법</b>을 계산하는 것입니다. 이는 퀸을 체스판의 모든 칸에 놓는 경우의 수를 세는 방식(<b>브루트 포스)</b>으로, <b>퀸들이 서로 공격할 수 없는지</b>는 고려하지 않은 계산입니다. 퀸들이 서로 공격할 수 없는지(<b>백트래킹</b>)를 고려해서 최악의 시간 복잡도를 생각해보면 <b>O(N!)</b>입니다.</p>
+<h3><b>올바른 풀이:</b><b></b></h3>
+<p><b>이차원 배열로 체스판을 구현할 수 있겠지만, 퀸의 특성인 직선, 대각선만 살펴보면 되므로 체스판을 일차원 배열로 구현하였습니다. 이 말이 이해가 안 가시면 코드에서 possible 함수를 보시면 됩니다.</b></p>
+<p><b>일차원 배열의 인덱스는 행을 나타내고 요소의 값은 열을 나타냅니다.</b></p>
+<p> </p>
+<p> </p>
+<ul>
+<li>for문의 역할 - 가로로 둘 곳 찾기:
+<ul>
+<li>체스판의 현재 행에서 왼쪽부터 오른쪽으로 이동하며</li>
+</ul>
+</li>
+<li>DFS(재귀)의 역할 - 다음 줄로 내려가기:
+<ul>
+<li>한 위치에 퀸을 두고 나면</li>
+</ul>
+</li>
+</ul>
+<p> </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/485034d540175b79dc367865.png" loading="lazy" width="1340" height="454" /></span></figure>
+<p></p>
+<h2><span><b>3. 풀이 코드</b></span></h2>
+<hr />
+<p> </p>
+<pre id="code_1734515423030" class="java"><code>import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.StringTokenizer;
+
+public class Main {
+
+	static int[] arr;
+	static int N;
+	static int de = 0;
+	
+	public static void main(String[] args) throws IOException {
+		
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		String str = br.readLine();
+		
+		N = Integer.parseInt(str);
+		
+		arr = new int[N];
+		
+		dfs(0);
+		System.out.println(de);
+}
+	public static void dfs(int depth) {
+		
+		if(depth == N) {
+			de++;
+			return;
+		}
+		
+		for(int i = 0 ; i &lt; N; i++) {
+			arr[depth] = i;
+			if(possible(depth)) { // 백트래킹
+				dfs(depth+1);
+			}
+		}	
+	}
+	
+	public static boolean possible(int row) {
+		 // 이전 행들을 확인
+		for(int i = 0 ; i &lt; row ; i++) {
+         // 같은 열에 있는 경우
+		if(arr[i]==arr[row]) {
+			return false;
+		}
+		//대각선에 일치하는게 있는지 판별
+         //두 점의 x의 차이와 y의 차이가 같다면 대각선에 일치하는 것이므로
+		else if(Math.abs(row-i) == Math.abs(arr[row]-arr[i])) {
+			return false;
+		}
+			
+		}
+		
+		return true;
+	}
+}</code></pre>
+<p> </p>
+<h2><span><b>4. 비슷한 문제</b></span></h2>
+<p><a href="https://jsw5913.tistory.com/270" target="_blank" rel="noopener noreferrer"><span><b>[백준 9663]  N-Queen , 자바 , dfs(백트래킹)</b></span></a></p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

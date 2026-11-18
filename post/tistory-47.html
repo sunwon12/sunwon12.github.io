@@ -1,0 +1,184 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 문제 파악 2번 학생은 1,3 번 학생의 교복을 빌릴 수 있지만 1번"><title>항해99 TIL 4일차 (체육복 / 프로그래머스) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="항해99 TIL 4일차 (체육복 / 프로그래머스) — 아무튼, 쓰기"><meta property="og:description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 문제 파악 2번 학생은 1,3 번 학생의 교복을 빌릴 수 있지만 1번"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-47"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-47"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-03-29T07:03:50.000Z"><meta property="article:modified_time" content="2024-03-29T07:03:50.000Z"><meta property="article:section" content="알고리즘"><meta property="og:image" content="https://sunwon12.github.io/media/038b4aeff6a7e01a2321863f.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"항해99 TIL 4일차 (체육복 / 프로그래머스)","description":"문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 문제 파악 2번 학생은 1,3 번 학생의 교복을 빌릴 수 있지만 1번","datePublished":"2024-03-29T07:03:50.000Z","dateModified":"2024-03-29T07:03:50.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-47","inLanguage":"ko","image":["https://sunwon12.github.io/media/038b4aeff6a7e01a2321863f.png"],"articleSection":"알고리즘"}</script></head><body><div id="root"><article><p>알고리즘</p><h1>항해99 TIL 4일차 (체육복 / 프로그래머스)</h1><p>정순원 · <time datetime="2024-03-29T07:03:50.000Z">2024-03-29</time></p>            
+
+
+
+            <div class="contents_style"><p> </p>
+<h3><span><b>문제                   </b></span></h3>
+<figure id="og_1711690492527"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/42862" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">프로그래머스</p>
+<p class="og-desc">코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요.</p>
+<p class="og-host">programmers.co.kr</p>
+</div>
+</a></figure>
+<p> </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/038b4aeff6a7e01a2321863f.png" loading="lazy" width="755" height="625" /></span></figure>
+<figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/571d789a7d6681f23be9fe12.png" loading="lazy" width="729" height="192" /></span></figure>
+<p></p>
+<p> </p>
+<p> </p>
+<h3><span><b>1 번째 시도                      </b></span></h3>
+<p> </p>
+<h4><b>문제 파악</b></h4>
+<p> </p>
+<ul>
+<li>2번 학생은 1,3 번 학생의 교복을 빌릴 수 있지만 1번 교복을 빌리는 게 최상의 선택입니다.</li>
+<li>왜냐하면 3번 교복을 빌릴시, 교복을 잃어버린 4번 학생이 교복을 못 빌릴 수 있기 때문입니다.</li>
+<li>고로, 로직은 자신의 앞 번호에 해당하는 교복이 있으면 빌리고 없으면 뒤에 있는 교복을 빌리는 로직으로 짜겠습니다.</li>
+<li>만약 3번 학생이 1번 학생의 교복을 빌리지 못한다면 4 번학생은 1 번학생의 교복을 빌릴 수 있는지 탐색을 안해도 됩니다.</li>
+</ul>
+<p> </p>
+<p><b>+)</b> 까먹고 제한사항을 확인을 안했습니다. 다시 제안사항을 살펴보니 학생의 수가 <b>최대 30명</b>이니 <b>속도제한</b>은 안 걸릴 것 같습니다. 제안사항을 확인하는 습관을 들입시다!</p>
+<p> </p>
+<p>교복을 잃어버린 학생이 교복을 빌려줄 학생을 탐색하게 할 것입니다. </p>
+<p>for{<br />        for{}<br />}<br />위 구조가 되겠네요</p>
+<pre id="code_1711692814912" class="java"><code>import java.util.*;
+
+class Solution {
+    public int solution(int n, int[] lost, int[] reserve) {
+       
+    
+        int y =0;
+        ArrayList&lt;Integer&gt; borrower = new ArrayList&lt;&gt;();
+        
+        for(int i=0; i&lt; lost.length; i++) {
+            for(int j = y; j&lt; reserve.length; j++) {
+                
+                if(lost[i] + 1 &lt; reserve[j]) // lost 2 reserve 5 인 경우는 탐색 안 해도 되니까
+                    break;
+                
+                if((lost[i] -1 == reserve[j] || lost[i] +1 == reserve[j]) &amp;&amp; !borrower.contains(lost[i])) {
+                    borrower.add(lost[i]);
+ 					y++; // +1 된 i가 탐색 했던 것을 재탐색하는 것을 방지, j와 동기화
+                    break;
+                }
+                 y++; 
+            }
+        }
+        return n - lost.length + borrower.size();
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/b07ac9bc0150d17534546970.png" loading="lazy" width="343" height="705" /></span></figure>
+<p></p>
+<p> </p>
+<p>문제를 다시 보니 lost와 reserve가 정렬되어있다는 이야기가 안 나와있었습니다. 예제를 보고 혼자 넘겨짚었습니다.<br />배열을 List로 바꾸고 정렬해주도록 하겠습니다. </p>
+<p> </p>
+<h3><span><b>2 번째 시도                </b></span></h3>
+<p>+) 배열을 ArrayList로 변환하는 법은 지난 게시물을 참조해주세요<br /><a href="https://jsw5913.tistory.com/48" rel="noopener noreferrer">2024.03.29 - [자료구조] - List &lt;-&gt; 배열 변환하는 법</a></p>
+<pre id="code_1711694661727" class="java"><code>
+
+//  i =0  y= 0 j =0   lost =3  reserve = 1 첫 번째 if문 통과 두 번째 if문도 통과
+//  i = 0 y = 1 j= 0
+// i =0 y =1  j =1  두 번째 for문 아웃
+
+
+import java.util.*;
+
+class Solution {
+    public int solution(int n, int[] lost, int[] reserve) {
+       
+        ArrayList&lt;Integer&gt; loster = new ArrayList&lt;&gt;();
+        ArrayList&lt;Integer&gt; reserver = new ArrayList&lt;&gt;();
+        ArrayList&lt;Integer&gt; borrower = new ArrayList&lt;&gt;();
+        
+        for(int l: lost)
+            loster.add(l);
+        for(int r: reserve)
+            reserver.add(r);
+
+        Collections.sort(loster);
+        Collections.sort(reserver);
+        
+        int y =0;
+        
+        for(int i=0; i&lt; loster.size(); i++) {
+            for(int j = y; j&lt; reserver.size(); j++,y++) {
+                
+                if(loster.get(i) + 1 &lt; reserver.get(j)) { // lost 2 reserve 4 와 같은 경우는 탐색 안 해도 되니까
+                   y++;
+                    break;
+                }
+                if((loster.get(i) -1 == reserver.get(j) || loster.get(i) +1 == reserver.get(j)) &amp;&amp; !borrower.contains(loster.get(i))) {
+                    borrower.add(loster.get(i));
+                    y++;
+                    break;
+                }
+                  // +1 된 i가 탐색 했던 것을 재탐색하는 것을 방지, j와 동기화
+            }
+        }
+        return n - loster.size() + borrower.size();
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/aa724ec8db0bec1107014f4e.png" loading="lazy" width="363" height="704" /></span></figure>
+<p></p>
+<p>아까보다 16점은 늘었지만 정답은 아닙니다. 속도 문제도 아니니 <b>예외상황을 빼트린</b> 것 같습니다.</p>
+<ul>
+<li>문제를 다시 읽어보니 교복을 잃어버린 학생이 여벌을 가져온 학생일 수도 있다는 겁니다.</li>
+<li>j와 y의 관계가 복잡해 List에서 해당되는 원소는 삭제하기로 하였습니다</li>
+</ul>
+<p> </p>
+<h3><span><b>3 번째 시도                    </b></span></h3>
+<pre id="code_1711695700851" class="java"><code>import java.util.*;
+
+class Solution {
+    public int solution(int n, int[] lost, int[] reserve) {
+       
+        ArrayList&lt;Integer&gt; loster = new ArrayList&lt;&gt;();
+        ArrayList&lt;Integer&gt; reserver = new ArrayList&lt;&gt;();
+        ArrayList&lt;Integer&gt; borrower = new ArrayList&lt;&gt;();
+        
+        for(int l: lost)
+            loster.add(l);
+        for(int r: reserve)
+            reserver.add(r);
+
+        Collections.sort(loster);
+        Collections.sort(reserver);
+        
+        int y =0;
+        
+       for (int i = 0; i &lt; loster.size(); ) {
+            if (reserver.contains(loster.get(i))) {
+                reserver.remove(loster.get(i));
+                loster.remove(i);
+            } else {
+                i++;
+            }
+        }
+        
+         for (int i = 0; i &lt; loster.size(); i++) {
+            for (int j = 0; j &lt; reserver.size(); j++) {
+                if (loster.get(i) - 1 == reserver.get(j) || loster.get(i) + 1 == reserver.get(j)) {
+                    borrower.add(loster.get(i));
+                    reserver.remove(j); 
+                    break;
+                }
+            }
+        }
+        return n - loster.size() + borrower.size();
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/079c557f7229157ac3833258.png" loading="lazy" width="355" height="607" /></span></figure>
+<p></p>
+<p> </p>
+<p> </p>
+<h4><b>깨달은 점</b></h4>
+<ul>
+<li>확실치 않으면 문제를 다시 확인하자</li>
+<li>예외상황은 꼼꼼히!</li>
+</ul></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

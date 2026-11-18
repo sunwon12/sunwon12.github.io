@@ -1,0 +1,240 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 레벨: G5알고리즘: 브루트 포스(그래프순회) 풀이시간: 1시간 힌트 참조 유무: 유 https://www.acmicpc.net/problem/15686 1 번째 시도: 실패 여느 BFS 문제랑 같다 생각하고 작성하였다 import java.io.BufferedReader; imp"><title>[백준 15686] 치킨배달/ 자바 / 브루트 포스(그래프순회) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 15686] 치킨배달/ 자바 / 브루트 포스(그래프순회) — 아무튼, 쓰기"><meta property="og:description" content="문제 레벨: G5알고리즘: 브루트 포스(그래프순회) 풀이시간: 1시간 힌트 참조 유무: 유 https://www.acmicpc.net/problem/15686 1 번째 시도: 실패 여느 BFS 문제랑 같다 생각하고 작성하였다 import java.io.BufferedReader; imp"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-113"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-113"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-05-21T01:39:20.000Z"><meta property="article:modified_time" content="2024-05-21T01:39:20.000Z"><meta property="article:section" content="알고리즘/브루트포스"><meta property="og:image" content="https://sunwon12.github.io/media/390c2155cd6f42858ede63cf.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 15686] 치킨배달/ 자바 / 브루트 포스(그래프순회)","description":"문제 레벨: G5알고리즘: 브루트 포스(그래프순회) 풀이시간: 1시간 힌트 참조 유무: 유 https://www.acmicpc.net/problem/15686 1 번째 시도: 실패 여느 BFS 문제랑 같다 생각하고 작성하였다 import java.io.BufferedReader; imp","datePublished":"2024-05-21T01:39:20.000Z","dateModified":"2024-05-21T01:39:20.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-113","inLanguage":"ko","image":["https://sunwon12.github.io/media/390c2155cd6f42858ede63cf.png"],"articleSection":"알고리즘/브루트포스"}</script></head><body><div id="root"><article><p>알고리즘/브루트포스</p><h1>[백준 15686] 치킨배달/ 자바 / 브루트 포스(그래프순회)</h1><p>정순원 · <time datetime="2024-05-21T01:39:20.000Z">2024-05-21</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<p><b>레벨: G5<br />알고리즘: 브루트 포스(그래프순회) <br /></b><b>풀이시간: 1시간 <br />힌트 참조 유무: 유</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/15686" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/15686</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/390c2155cd6f42858ede63cf.png" loading="lazy" width="906" height="1712" /></span></figure>
+<p></p>
+<p> </p>
+<h3><span><b>1 번째 시도: 실패   </b></span></h3>
+<ul>
+<li>여느 BFS 문제랑 같다 생각하고 작성하였다</li>
+</ul>
+<pre id="code_1714368963364" class="java"><code>import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Set;
+//String[] s = br.readLine().split(" ");
+//Integer.parseInt(br.readLine());
+//int N = Integer.parseInt(s[0]);
+
+
+public class Main {
+
+//    static Set&lt;int[]&gt; chicken = new HashSet&lt;&gt;();
+    static int N;
+    static int[][] arr;
+    static int[] xx = {1, 0, 0, -1};
+    static int[] yy = {0, 1, -1, 0};
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+
+        String[] s = br.readLine().split(" ");
+        N = Integer.parseInt(s[0]);
+        int K = Integer.parseInt(s[1]);
+
+        arr = new int[N][N];
+        for (int i = 0; i &lt; N; i++) {
+            String[] s1 = br.readLine().split(" ");
+            for (int j = 0; j &lt; N; j++) {
+                arr[i][j] = Integer.parseInt(s1[j]);
+            }
+        }
+
+        int answer = 0;
+        for (int i = 0; i &lt; N; i++) {
+            for (int j = 0; j &lt; N; j++) {
+                if (arr[i][j] == 1)
+                    answer += bfs(i, j);
+            }
+        }
+
+        System.out.println(answer);
+
+    }
+
+    private static int bfs(int y, int x) {
+        boolean[][] visited = new boolean[N][N];
+        Queue&lt;int[]&gt; q = new LinkedList&lt;&gt;();
+        visited[y][x] = true;
+        q.add(new int[]{x, y, 0});
+
+        while (!q.isEmpty()) {
+            int[] poll = q.poll();
+            int px = poll[0];
+            int py = poll[1];
+            int cnt = poll[2];
+
+            if (arr[py][px] == 2) {
+//                System.out.println(x+" "+y+" "+px+" "+py);
+                return cnt;
+            }
+            for (int i = 0; i &lt; 4; i++) {
+                int ny = py + yy[i];
+                int nx = px + xx[i];
+                if (ny &lt; 0 || ny &gt;= N || nx &lt; 0 || nx &gt;= N)
+                    continue;
+                if (visited[ny][nx])
+                    continue;
+                visited[ny][nx] = true;
+                q.add(new int[]{nx, ny, cnt + 1});
+            }
+        }
+
+        return 0;
+    }
+}</code></pre>
+<ul>
+<li>결과는 <b>실패</b></li>
+<li>조건 하나를 빼먹었다. 
+<ul>
+<li><b>선택된 치킨집의 개수는 M</b></li>
+</ul>
+</li>
+<li>이 조건을 어떻게 충족시켜야 할까
+<ul>
+<li>나의 생각
+<ul>
+<li>가까운 치킨집이 있음에도 불과하고 조건에 충족시키기 위해 먼 치킨집을 선택할 집을 골라야한다.</li>
+<li>or</li>
+<li>집이 아니라 치킨집을 선정해야 한다.</li>
+<li>모르겠다. </li>
+<li><b>피드백 Time</b></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3><span><b>2 번째 시도: 성공  </b></span></h3>
+<ul>
+<li>정답은 내 접근법과 달랐다. 
+<ul>
+<li>최단거리라고 해서 BFS로 접근 X</li>
+<li>입력받을 때 집 위치와 치킨집 위치 기억한다</li>
+<li> DFS/백트래킹으로 오픈한 M개의 치킨집 경우의 수를 구한다.</li>
+<li>각 경우의 수로 구한 모든 치킨집을 순회하며 사람마다 어떤 치킨 집이 제일 거리가 가까운지 구한다.</li>
+<li>위 단계에서 구한 각 집마다 최단거리를 더한 후 이전 답보다 작을 시 답에 저장한다.</li>
+<li>다른 경우의 수도 4~5단계를 반복한다.</li>
+</ul>
+</li>
+<li>위 방법은 시간복잡도가 큰 편이다. 가능한 이유는 N과 M이 작아서이다.
+<ul>
+<li>주어진 입력범위가 작다면 전체탐색을 고려해보자. </li>
+<li><b>통상적으로 1~2초 시간제한 안에 통과하려면 1~2억개의 작업이 안에 들어야 한다.</b></li>
+</ul>
+</li>
+</ul>
+<pre id="code_1714368976671" class="java"><code>import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.StringTokenizer;
+
+class Point {
+    int x;
+    int y;
+
+    Point(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+}
+
+public class Main {
+    static int N, M;
+    static int[][] map;
+    static ArrayList&lt;Point&gt; person;
+    static ArrayList&lt;Point&gt; chicken;
+    static int ans;
+    static boolean[] open;
+
+    public static void main(String[] args) throws Exception {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+
+        N = Integer.parseInt(st.nextToken());
+        M = Integer.parseInt(st.nextToken());
+
+        map = new int[N][N];
+        person = new ArrayList&lt;&gt;();
+        chicken = new ArrayList&lt;&gt;();
+
+        // 미리 집과 치킨집에 해당하는 좌표를 ArrayList에 넣어 둠.
+        for (int i = 0; i &lt; N; i++) {
+            st = new StringTokenizer(br.readLine());
+            for (int j = 0; j &lt; N; j++) {
+                map[i][j] = Integer.parseInt(st.nextToken());
+
+                if (map[i][j] == 1) {
+                    person.add(new Point(i, j));
+                } else if (map[i][j] == 2) {
+                    chicken.add(new Point(i, j));
+                }
+            }
+        }
+
+        ans = Integer.MAX_VALUE;
+        open = new boolean[chicken.size()];
+
+        DFS(0, 0);
+        bw.write(ans + "\n");
+        bw.flush();
+        bw.close();
+        br.close();
+    }
+
+    public static void DFS(int start, int cnt) {
+        if (cnt == M) {
+            int res = 0;
+
+            for (int i = 0; i &lt; person.size(); i++) {
+                int temp = Integer.MAX_VALUE;
+
+                // 어떤 집과 치킨집 중 open한 치킨집의 모든 거리를 비교한다.
+                // 그 중, 최소 거리를 구한다.
+                for (int j = 0; j &lt; chicken.size(); j++) {
+                    if (open[j]) {
+                        int distance = Math.abs(person.get(i).x - chicken.get(j).x)
+                                + Math.abs(person.get(i).y - chicken.get(j).y);
+
+                        temp = Math.min(temp, distance);
+                    }
+                }
+                res += temp;
+            }
+            ans = Math.min(ans, res);
+            return;
+        }
+
+        // 백트래킹
+        for (int i = start; i &lt; chicken.size(); i++) {
+            open[i] = true;
+            DFS(i + 1, cnt + 1);
+            open[i] = false;
+        }
+    }
+
+}</code></pre>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

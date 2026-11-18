@@ -1,0 +1,77 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="외부 서비스 장애로 인해 응답이 오래 걸린다고 했을 때 외부 API 응답으로 대기하는 자원들이 운영 서버 내부에 쌓이면서 성능에 악영향을 줄 수 있습니다. 이를 해결하기 위한 가장 기본적인 방법은 타임아웃을 설정하는 것입니다. 크게 타임아웃에는 커넥션 타임아웃과 리드 타임아웃, HTTP"><title>동기 방식으로 외부 서비스를 호출할 때 외부 서비스 장애 조치 방법 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="동기 방식으로 외부 서비스를 호출할 때 외부 서비스 장애 조치 방법 — 아무튼, 쓰기"><meta property="og:description" content="외부 서비스 장애로 인해 응답이 오래 걸린다고 했을 때 외부 API 응답으로 대기하는 자원들이 운영 서버 내부에 쌓이면서 성능에 악영향을 줄 수 있습니다. 이를 해결하기 위한 가장 기본적인 방법은 타임아웃을 설정하는 것입니다. 크게 타임아웃에는 커넥션 타임아웃과 리드 타임아웃, HTTP"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-263"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-263"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-12-11T07:21:27.000Z"><meta property="article:modified_time" content="2024-12-11T07:21:27.000Z"><meta property="article:section" content="CS/개발지식"><meta property="og:image" content="https://github.com/user-attachments/assets/d9c1d2eb-2e3f-44a3-87ea-a39ba630b148"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"동기 방식으로 외부 서비스를 호출할 때 외부 서비스 장애 조치 방법","description":"외부 서비스 장애로 인해 응답이 오래 걸린다고 했을 때 외부 API 응답으로 대기하는 자원들이 운영 서버 내부에 쌓이면서 성능에 악영향을 줄 수 있습니다. 이를 해결하기 위한 가장 기본적인 방법은 타임아웃을 설정하는 것입니다. 크게 타임아웃에는 커넥션 타임아웃과 리드 타임아웃, HTTP","datePublished":"2024-12-11T07:21:27.000Z","dateModified":"2024-12-11T07:21:27.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-263","inLanguage":"ko","image":["https://github.com/user-attachments/assets/d9c1d2eb-2e3f-44a3-87ea-a39ba630b148"],"articleSection":"CS/개발지식"}</script></head><body><div id="root"><article><p>CS/개발지식</p><h1>동기 방식으로 외부 서비스를 호출할 때 외부 서비스 장애 조치 방법</h1><p>정순원 · <time datetime="2024-12-11T07:21:27.000Z">2024-12-11</time></p>            
+
+
+
+            <div class="contents_style"><p>외부 서비스 장애로 인해 응답이 오래 걸린다고 했을 때 외부 <code>API 응답</code>으로 <code>대기</code>하는 <code>자원</code>들이 운영 서버 내부에 <code>쌓이면</code>서 성능에 <code>악영향</code>을 줄 수 있습니다. 이를 <code>해결</code>하기 위한 가장 기본적인 방법은 <b><code>타임아웃</code></b>을 설정하는 것입니다. 크게 타임아웃에는 커넥션 타임아웃과 리드 타임아웃, HTTP 커넥션 풀 타임아웃을 설정해 볼 수 있습니다.</p>
+<h2><b>다음과 같이 특정 서비스의 장애가 전체 서비스에 영향을 주는 경우는 어떻게 해결할 수 있을까요? 🤔</b></h2>
+<hr />
+<p><img src="https://github.com/user-attachments/assets/d9c1d2eb-2e3f-44a3-87ea-a39ba630b148" alt="image" loading="lazy" /></p>
+<p>이 경우는 벌크헤드 패턴을 적용해 볼 수 있습니다. <b><code>벌크헤드 패턴</code></b>은 기능의 종류마다 <b><code>자원 사용</code></b>을 <b><code>분리</code></b>하는 것을 의미하는데요. 자원을 격리하여 서비스 일부에 장애가 발생해도 전체로 전파되지 않도록 보장해 주는 패턴입니다. 위 예시에서는 외부 서비스마다 다른 HTTP 커넥션 풀을 사용하도록 벌크헤드 패턴을 적용할 수 있습니다. 서로 다른 커넥션 풀을 사용하기 때문에 A 서비스에 문제가 발생해도 B,C의 영향을 최소화할 수 있습니다.</p>
+<h2><b>외부 서비스 장애가 계속 발생하면 어떻게 되나요?</b></h2>
+<hr />
+<p>지속되는 외부 서비스 장애로 타임아웃에 의한 서비스 에러가 발생할 수 있습니다. 외부 서비스가 장애가 발생했는데도 불구하고 운영 서버는 계속 요청을 보내게 되니, 불필요하게 응답 시간이 저해되고, 처리량도 감소하게 됩니다. 이 문제를 해결하기 위해서는 서킷 브레이커를 적용할 수 있는데요. <code>서킷 브레이커</code>는 <b><i>오류가 지속되는 경우 일정 시간 동안 기능 실행을 차단</i></b>할 수 있습니다. 두꺼비집 같은 차단기를 생각하시면 됩니다. 서킷 브레이커가 <b><code>빠른 실패</code></b>를 도와주기 때문에 외부 서비스 장애에 의한 <b><code>응답 시간 증가</code></b>를 <b><code>예방</code></b>할 수 있습니다.</p>
+<h2><b>+) 코드로 살짝 보는 장애 조치 적용</b></h2>
+<hr />
+<ol>
+<li><b>Bulkhead 패턴으로 서비스별 커넥션 풀 분리</b></li>
+</ol>
+<pre class="kotlin"><code>@Configuration
+public class HttpClientConfig {
+    @Bean("serviceAHttpClient")
+    public HttpClient serviceAHttpClient() {
+        return HttpClient.create()
+            .pool(ConnectionProvider.fixed("serviceAPool", 50));  // A 서비스 전용 풀
+    }
+
+    @Bean("serviceBHttpClient")
+    public HttpClient serviceBHttpClient() {
+        return HttpClient.create()
+            .pool(ConnectionProvider.fixed("serviceBPool", 30));  // B 서비스 전용 풀
+    }
+}</code></pre>
+<ol>
+<li><b>타임아웃 설정</b></li>
+</ol>
+<pre class="dart"><code>@Configuration
+public class RestTemplateConfig {
+    @Bean
+    public RestTemplate restTemplate() {
+        HttpComponentsClientHttpRequestFactory factory = new HttpComponentsClientHttpRequestFactory();
+        factory.setConnectTimeout(3000);  // 커넥션 타임아웃
+        factory.setReadTimeout(5000);     // 리드 타임아웃
+        return new RestTemplate(factory);
+    }
+}
+</code></pre>
+<ol>
+<li><b>Circuit Breaker로 장애 전파 방지</b></li>
+</ol>
+<pre class="aspectj"><code>@CircuitBreaker(name = "myService",
+    failureRateThreshold = 50,  // 실패율 임계값
+    slidingWindowSize = 10)     // 집계 단위
+public String callService() {
+    return externalService.call();
+}</code></pre>
+<p>이렇게 여러 레벨의 대응 방안을 조합하는 것이 더 완성도 있는 해결책이 될 것 같습니다.</p>
+<h2>참고</h2>
+<hr />
+<ul>
+<li><a href="https://youtu.be/nuRO0ZBFdKk?si=9zZdnr_To1Cz4Ofu" rel="noopener noreferrer">외부 API 장애에 영향 덜 받는 3가지 방법</a></li>
+<li><a href="https://hudi.blog/bulkhead-pattern/" rel="noopener noreferrer">Bulkhead 패턴을 사용한 장애 격리</a></li>
+<li><a href="https://alden-kang.tistory.com/20" rel="noopener noreferrer">Connection Timeout과 Read Timeout 살펴보기</a></li>
+<li><a href="https://techblog.woowahan.com/15694/" rel="noopener noreferrer">배민, 서킷 브레이커 적용</a></li>
+</ul></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

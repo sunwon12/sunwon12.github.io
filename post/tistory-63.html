@@ -1,0 +1,126 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 알고리즘 설명 칠해야 하는 벽에 위치를 unpainting[] 배열에"><title>항해 99 13일차 TIL( 덧칠하기 / 프로그래머스) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="항해 99 13일차 TIL( 덧칠하기 / 프로그래머스) — 아무튼, 쓰기"><meta property="og:description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 알고리즘 설명 칠해야 하는 벽에 위치를 unpainting[] 배열에"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-63"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-63"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-04-09T11:34:04.000Z"><meta property="article:modified_time" content="2024-04-09T11:34:04.000Z"><meta property="article:section" content="알고리즘"><meta property="og:image" content="https://sunwon12.github.io/media/7fdfea340884562c329b59c4.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"항해 99 13일차 TIL( 덧칠하기 / 프로그래머스)","description":"문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 알고리즘 설명 칠해야 하는 벽에 위치를 unpainting[] 배열에","datePublished":"2024-04-09T11:34:04.000Z","dateModified":"2024-04-09T11:34:04.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-63","inLanguage":"ko","image":["https://sunwon12.github.io/media/7fdfea340884562c329b59c4.png"],"articleSection":"알고리즘"}</script></head><body><div id="root"><article><p>알고리즘</p><h1>항해 99 13일차 TIL( 덧칠하기 / 프로그래머스)</h1><p>정순원 · <time datetime="2024-04-09T11:34:04.000Z">2024-04-09</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<figure id="og_1712656410640"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/161989" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">프로그래머스</p>
+<p class="og-desc">코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요.</p>
+<p class="og-host">programmers.co.kr</p>
+</div>
+</a></figure>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/7fdfea340884562c329b59c4.png" loading="lazy" width="751" height="1919" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span><span><b></b></span></h3>
+<p><b>알고리즘 설명</b></p>
+<ul>
+<li>칠해야 하는 벽에 위치를 unpainting[] 배열에 저장.</li>
+<li>1m씩 전진하며 페인팅 해야하는지 확인 </li>
+<li>true라면 페인팅 하고 롤러크기 만큼 다음 인덱스들 false 해주기</li>
+</ul>
+<pre id="code_1712660709954" class="java"><code>import java.util.*;
+
+class Solution {
+    public int solution(int n, int m, int[] section) {
+        
+        int result =0;
+        boolean[] unpainting = new boolean[n];
+        
+        for(int s : section) {
+            unpainting[s] = true;
+        }
+        
+        for(int i =0 ; i &lt; n; i++) {
+            if(unpainting[i] == true) {
+                for(int j =0; j &lt; m ; j++) {
+                    if(i+j&lt; n) {
+                        unpainting[i+j] = false;
+                    }
+                }
+                result++;
+            }
+        }
+        return result;
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/41d8105e8e23af2b061b9f6b.png" loading="lazy" width="849" height="208" /></span></figure>
+<p></p>
+<p>3개 중 2개는 성공했지만 ArrayIndexOutOfboundsException이 떴다</p>
+<p>배열을 사용하는 곳을 잘 살펴봐야겠다.</p>
+<pre id="code_1712661351232" class="java"><code>        
+        for(int s : section) {
+            unpainting[s] = true;
+        }</code></pre>
+<p>이부분이 문제이다. section안에 있는 숫자는 index가 아니라 벽의 번호이다. </p>
+<p>요즘 인덱스랑 탐색해야 하는 물건 번호랑 많이 헷갈리는 것 같다..</p>
+<p>조심해야겠다.</p>
+<h3><span><b>2 번째 시도  </b></span></h3>
+<pre id="code_1712661433147" class="java"><code>import java.util.*;
+
+class Solution {
+    public int solution(int n, int m, int[] section) {
+        
+        int result =0;
+        boolean[] unpainting = new boolean[n];
+        
+        for(int s : section) {
+            unpainting[s-1] = true;
+        }
+        
+        for(int i =0 ; i &lt; n; i++) {
+            if(unpainting[i] == true) {
+                for(int j =0; j &lt; m ; j++) {
+                    if(i+j &lt; n) {
+                        unpainting[i+j] = false;
+                    }
+                }
+                result++;
+            }
+        }
+        return result;
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/ea57c413726e660609f66b2b.png" loading="lazy" width="336" height="650" /></span></figure>
+<p></p>
+<h3><span><b>남의 코드</b></span></h3>
+<pre id="code_1712661735565" class="java"><code>class Solution {
+    public int solution(int n, int m, int[] section) {
+        int answer = 0;
+
+        int start = section[0];
+        answer++;
+
+        for (int item : section) {
+            if (start + m &gt; item) {
+                continue;
+            }
+
+            start = item;
+            answer++;
+        }
+
+        return answer;
+    }
+}</code></pre>
+<p>내 로직보다 훌씬 간단하다.</p>
+<p>나의 코드는 기계가 벽을 1m씩 탐색하여 칠해야 하면 칠한 거고</p>
+<p>이분은 사람이 눈으로 보고 칠해야 하는 부분을 바로 가서 칠한 거다.</p>
+<p>당연히 속도는 이분이 빠를 수밖에 없다.</p>
+<p> </p>
+<p>나처럼 자료구조 식으로 생각하는 것도 좋은데 인간이 판단을 내리는 근거를 코드로 짤 수 있다면 후자가 낫다. </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

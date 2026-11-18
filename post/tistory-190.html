@@ -1,0 +1,82 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G4알고리즘: dfs풀이시간: 30분힌트 참조 유무: https://www.acmicpc.net/problem/1405 #문제 풀이 되게 간단한 문제이다. 문제에서는 배열에서 움직인다고 말을 안해서 눈치를 못챌 수도 있는데, 자기가 직접 30x30(넉넉한 배열)배열 중앙을"><title>[백준 1405] 미친 로봇 / 자바 / dfs — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 1405] 미친 로봇 / 자바 / dfs — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G4알고리즘: dfs풀이시간: 30분힌트 참조 유무: https://www.acmicpc.net/problem/1405 #문제 풀이 되게 간단한 문제이다. 문제에서는 배열에서 움직인다고 말을 안해서 눈치를 못챌 수도 있는데, 자기가 직접 30x30(넉넉한 배열)배열 중앙을"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-190"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-190"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-07-30T13:04:37.000Z"><meta property="article:modified_time" content="2024-07-30T13:04:37.000Z"><meta property="article:section" content="알고리즘/DFS"><meta property="og:image" content="https://sunwon12.github.io/media/b82b2f4edf185f212a3c912b.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 1405] 미친 로봇 / 자바 / dfs","description":"#문제 레벨: G4알고리즘: dfs풀이시간: 30분힌트 참조 유무: https://www.acmicpc.net/problem/1405 #문제 풀이 되게 간단한 문제이다. 문제에서는 배열에서 움직인다고 말을 안해서 눈치를 못챌 수도 있는데, 자기가 직접 30x30(넉넉한 배열)배열 중앙을","datePublished":"2024-07-30T13:04:37.000Z","dateModified":"2024-07-30T13:04:37.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-190","inLanguage":"ko","image":["https://sunwon12.github.io/media/b82b2f4edf185f212a3c912b.png"],"articleSection":"알고리즘/DFS"}</script></head><body><div id="root"><article><p>알고리즘/DFS</p><h1>[백준 1405] 미친 로봇 / 자바 / dfs</h1><p>정순원 · <time datetime="2024-07-30T13:04:37.000Z">2024-07-30</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G4<br />알고리즘: dfs</b><br /><b>풀이시간: 30분<br />힌트 참조 유무:</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/1405" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/1405</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/b82b2f4edf185f212a3c912b.png" loading="lazy" width="1050" height="1372" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p> </p>
+<p>되게 간단한 문제이다. 문제에서는 배열에서 움직인다고 말을 안해서 눈치를 못챌 수도 있는데, 자기가 직접 30x30(넉넉한 배열)배열 중앙을 시작점으로 로봇을 움직이면 되는 문제이다. 갔던 길은 visited = true로 표시한채 말이다.</p>
+<p><b>주의해야 할점은 정답은 10의 마이너스9승까지 나타낸다 했으니 float이 아닌 double로 출력해야 한다.</b></p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1722344488775" class="java"><code>import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.util.StringTokenizer;
+
+public class Main {
+
+    static int N;
+    static double[] dir;  //동,서,남,북 순서대로
+    static double ans;
+    static boolean visited[][];
+    static int[] dx = {0, 0, 1, -1}; //동서남북 순서대로
+    static int[] dy = {1, -1, 0, 0};
+
+    public static void main(String[] args) throws Exception {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        N = Integer.parseInt(st.nextToken());
+        ans = 0;
+        dir = new double[4];
+        dir[0] = Double.parseDouble(st.nextToken()) / 100;
+        dir[1] = Double.parseDouble(st.nextToken()) / 100;
+        dir[2] = Double.parseDouble(st.nextToken()) / 100;
+        dir[3] = Double.parseDouble(st.nextToken()) / 100;
+
+            visited = new boolean[31][31];
+            visited[15][15] = true;
+            dfs(0, 1,15,15);
+
+
+        System.out.println(ans);
+    }
+
+
+    private static void dfs(int depth, double percent, int x, int y) { 
+        if (depth == N) {
+            ans += percent;
+            return;
+        }
+
+        for (int i = 0; i &lt; 4; i++) {
+            int nx = x + dx[i];
+            int ny = y + dy[i];
+
+            if (visited[nx][ny])
+                continue;
+
+            visited[nx][ny] = true;
+            dfs(depth + 1,percent * dir[i], nx, ny);
+            visited[nx][ny] = false;
+        }
+    }
+}</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

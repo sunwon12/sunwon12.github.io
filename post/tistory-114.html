@@ -1,0 +1,41 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="Polling 일정 주기를 가지고 서버의 API를 호출하는 방법이다. 예를 들어, 클라이언트에서 5초마다 한 번씩 알림 목록을 호출한다면, 업데이트 내역이 5초마다 갱신되며 변경사항을 적용할 수 있다. 이 방식은 기본적인 HTTP통신을 기반으로 하기 때문에 호환성이 좋다는 장점이 있다."><title>웹 브라우저 통신 방법(Polling, Long Polling, SSE, Socket) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="웹 브라우저 통신 방법(Polling, Long Polling, SSE, Socket) — 아무튼, 쓰기"><meta property="og:description" content="Polling 일정 주기를 가지고 서버의 API를 호출하는 방법이다. 예를 들어, 클라이언트에서 5초마다 한 번씩 알림 목록을 호출한다면, 업데이트 내역이 5초마다 갱신되며 변경사항을 적용할 수 있다. 이 방식은 기본적인 HTTP통신을 기반으로 하기 때문에 호환성이 좋다는 장점이 있다."><link rel="canonical" href="https://sunwon12.github.io/post/tistory-114"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-114"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-05-21T09:19:41.000Z"><meta property="article:modified_time" content="2024-05-21T09:19:41.000Z"><meta property="article:section" content="CS"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"웹 브라우저 통신 방법(Polling, Long Polling, SSE, Socket)","description":"Polling 일정 주기를 가지고 서버의 API를 호출하는 방법이다. 예를 들어, 클라이언트에서 5초마다 한 번씩 알림 목록을 호출한다면, 업데이트 내역이 5초마다 갱신되며 변경사항을 적용할 수 있다. 이 방식은 기본적인 HTTP통신을 기반으로 하기 때문에 호환성이 좋다는 장점이 있다.","datePublished":"2024-05-21T09:19:41.000Z","dateModified":"2024-05-21T09:19:41.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-114","inLanguage":"ko","articleSection":"CS"}</script></head><body><div id="root"><article><p>CS</p><h1>웹 브라우저 통신 방법(Polling, Long Polling, SSE, Socket)</h1><p>정순원 · <time datetime="2024-05-21T09:19:41.000Z">2024-05-21</time></p>            
+
+
+
+            <div class="contents_style"><h2><b>Polling</b></h2>
+<p><b>일정 주기를 가지고 서버의 API를 호출하는 방법이다.</b> <br />예를 들어, 클라이언트에서 5초마다 한 번씩 알림 목록을 호출한다면, 업데이트 내역이 5초마다 갱신되며 변경사항을 적용할 수 있다. 이 방식은 기본적인 HTTP통신을 기반으로 하기 때문에 호환성이 좋다는 장점이 있다<b>.</b></p>
+<p>당연하지만 업데이트 주기가 길다면 <b>실시간으로 데이터가 갱신되지 않는다</b>.<br />업데이트 주기가 짧다면 갱신 사항이 없음에도 서버에 요청이 들어와 <b>불 필요한 서버 부하</b>가 생긴다.</p>
+<p> </p>
+<h2><b>Long-Polling</b></h2>
+<p>롱 폴링은 일반 폴링보다 더 나은 방식이다.<br />Polling과 비슷하나, Client의 요청에 대해서 서버가 일정시간 동안 기다렸다가 서버 이벤트가 생기면 서버가 응답하고 Client가 곧바로 request를 보내는 방식이다.</p>
+<p>서버가 요청을 받으면 바로 응답을 보내는 것이 아니라 이벤트가 발생하면 응답을 보낸다.<br />전체적인 요청/응답량이 줄어들지만 수 많은 클라이언트와 연결되어 있고, 이벤트 발생(데이터 변경)이 빈번하다면 오히려 서버 쪽에서 부담이 될 수 있다.</p>
+<p> </p>
+<h2><b>SSE(Server Sent Event)</b></h2>
+<ul>
+<li><b>단방향</b> 비동기 데이터 전송(서버 -&gt; 클라이언트)</li>
+<li>지속적인 HTTP 연결</li>
+<li>WebSocket에 비해 가벼움</li>
+</ul>
+<h2><b>WebSocket</b></h2>
+<ul>
+<li>기존 단반향 HTTP와 다르게 <b>양방향 통신</b>을 제공하기 위해 개발된 프로트콜</li>
+<li>한 번 연결이 수립되면 클라이언트와 서버 모두 자유롭게 데이터를 보낼 수 있다.</li>
+<li>HTTP를 이용해서 연결을 수립하면 연결이 된 이후에도 연결을 할 때 사용했던 포트인 80과 443포트 사용.</li>
+<li>HTTP 규격인 CORS 적용이나 인증등의 과정을 동일하게 적용할 수 있다.</li>
+<li>TCP에 의존</li>
+</ul>
+<p> </p>
+<p><span>Application Layer: STOMP<br /></span><span>----------------------------</span> <br /><span>Transport Layer: WebSocket <br />----------------------------</span> <br />Transport Layer: TCP<br /><br /><br /><b>응용계층 프로트콜</b><br /><br />HTTP, STOMP, STMP, <br /><br /><b>전송계층 프로트콜</b><br />TCP, WebSocker</p></div>
+            
+
+
+
+                    
+
+                    
+
+
+</article></div></body></html>

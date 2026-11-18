@@ -1,0 +1,163 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G4알고리즘: 자료구조(최소 스패닝 트리)풀이시간: 힌트 참조 유무: https://www.acmicpc.net/problem/1197 #문제 풀이 MST란 n개의 정점을 최소한의 간선(n-1)으로 이은 트리(싸이클x)이다. MST는 크루스칼 알고리즘과, 프릴 알고리즘을 "><title>[백준 1197] 최소 스패닝 트리 / 자바 / 자료구조(크루스칼 알고리즘/유니온 파인드) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 1197] 최소 스패닝 트리 / 자바 / 자료구조(크루스칼 알고리즘/유니온 파인드) — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G4알고리즘: 자료구조(최소 스패닝 트리)풀이시간: 힌트 참조 유무: https://www.acmicpc.net/problem/1197 #문제 풀이 MST란 n개의 정점을 최소한의 간선(n-1)으로 이은 트리(싸이클x)이다. MST는 크루스칼 알고리즘과, 프릴 알고리즘을 "><link rel="canonical" href="https://sunwon12.github.io/post/tistory-225"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-225"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-08-30T06:33:19.000Z"><meta property="article:modified_time" content="2024-08-30T06:33:19.000Z"><meta property="article:section" content="알고리즘/자료구조"><meta property="og:image" content="https://sunwon12.github.io/media/2d5bc3545a5e77cffe04b82d.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 1197] 최소 스패닝 트리 / 자바 / 자료구조(크루스칼 알고리즘/유니온 파인드)","description":"#문제 레벨: G4알고리즘: 자료구조(최소 스패닝 트리)풀이시간: 힌트 참조 유무: https://www.acmicpc.net/problem/1197 #문제 풀이 MST란 n개의 정점을 최소한의 간선(n-1)으로 이은 트리(싸이클x)이다. MST는 크루스칼 알고리즘과, 프릴 알고리즘을 ","datePublished":"2024-08-30T06:33:19.000Z","dateModified":"2024-08-30T06:33:19.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-225","inLanguage":"ko","image":["https://sunwon12.github.io/media/2d5bc3545a5e77cffe04b82d.png"],"articleSection":"알고리즘/자료구조"}</script></head><body><div id="root"><article><p>알고리즘/자료구조</p><h1>[백준 1197] 최소 스패닝 트리 / 자바 / 자료구조(크루스칼 알고리즘/유니온 파인드)</h1><p>정순원 · <time datetime="2024-08-30T06:33:19.000Z">2024-08-30</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G4<br />알고리즘: 자료구조(최소 스패닝 트리)</b><br /><b>풀이시간: <br />힌트 참조 유무:</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/1197" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/1197</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/2d5bc3545a5e77cffe04b82d.png" loading="lazy" width="1034" height="862" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p><b>MST란</b> n개의 정점을 최소한의 간선(n-1)으로 이은 트리(싸이클x)이다. MST는<b> 크루스칼 알고리즘과, 프릴 알고리즘을 사용해 풀 수 있다. </b></p>
+<p>크루스칼 알고리즘은 유니온 파인드 자료구조를 사용한다.  프림 알고리즘은 다익스트라 비슷하게 풀이한다. </p>
+<p id="크루스칼_vs_프림">크루스칼 vs 프림</p>
+<table>
+<tbody>
+<tr>
+<td> </td>
+<td>크루스칼 알고리즘</td>
+<td>프림 알고리즘</td>
+</tr>
+<tr>
+<td>탐색 방법</td>
+<td>간선 위주</td>
+<td>정점 위주</td>
+</tr>
+<tr>
+<td>탐색 과정</td>
+<td>시작점 따로 지정없이 최소 비용의 간선을 차례대로 대입하면서 사이클이 이루어지기 전까지 탐색</td>
+<td>시작점을 지정한 후 가까운 정점을 선택하면서 모든 정점을 탐색</td>
+</tr>
+<tr>
+<td>사용</td>
+<td>간선의 개수가 적은 경우 크루스칼 알고리즘이 용이</td>
+<td>간선의 개수가 많은 경우에는 정점 위주 탐색인 프림이 용이</td>
+</tr>
+<tr>
+<td>시간복잡도</td>
+<td>O(ElogV)</td>
+<td>O(ElogV)</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p><b>크루스칼 알고리즘 </b></p>
+<ol>
+<li>간선 데이터를 오름차순 정렬</li>
+<li>간선을 확인하며 현 간선이 사이클을 발생시키는지 확인
+<ul>
+<li>발생시키지 않으면 MST에 포함</li>
+</ul>
+</li>
+<li>모든 간선에 대해 반복한다</li>
+</ol>
+<p> </p>
+<p><b>프림 알고리즘</b></p>
+<p>  1. 무작위 간선을 선택한다.</p>
+<p>  2. To노드에서 최소한의 비용으로 갈 수 있는 노드를 선택한다.</p>
+<p>          - 방문하지 않았으면 MST에 포함</p>
+<p>  3. 모든 노드를 방문할 때까지 2를 반복한다.</p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1724998929170" class="java"><code>import java.util.*;
+import java.io.*;
+
+class Edge implements Comparable&lt;Edge&gt; {
+    int src, dest, weight;
+
+    public Edge(int src, int dest, int weight) {
+        this.src = src;
+        this.dest = dest;
+        this.weight = weight;
+    }
+
+    @Override
+    public int compareTo(Edge other) {
+        return this.weight - other.weight;
+    }
+}
+
+class DisjointSet {
+    int[] parent, rank;
+
+    public DisjointSet(int n) {
+        parent = new int[n];
+        rank = new int[n];
+        for (int i = 0; i &lt; n; i++) {
+            parent[i] = i;
+        }
+    }
+
+    int find(int x) {
+        if (parent[x] != x) {
+            parent[x] = find(parent[x]);
+        }
+        return parent[x];
+    }
+
+    void union(int x, int y) {
+        int xRoot = find(x);
+        int yRoot = find(y);
+
+        if (rank[xRoot] &lt; rank[yRoot]) {
+            parent[xRoot] = yRoot;
+        } else if (rank[xRoot] &gt; rank[yRoot]) {
+            parent[yRoot] = xRoot;
+        } else {
+            parent[yRoot] = xRoot;
+            rank[xRoot]++;
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+
+        int V = Integer.parseInt(st.nextToken());
+        int E = Integer.parseInt(st.nextToken());
+
+        List&lt;Edge&gt; edges = new ArrayList&lt;&gt;();
+
+        for (int i = 0; i &lt; E; i++) {
+            st = new StringTokenizer(br.readLine());
+            int A = Integer.parseInt(st.nextToken()) - 1;
+            int B = Integer.parseInt(st.nextToken()) - 1;
+            int C = Integer.parseInt(st.nextToken());
+            edges.add(new Edge(A, B, C));
+        }
+
+        Collections.sort(edges);
+
+        DisjointSet ds = new DisjointSet(V);
+        long totalWeight = 0;
+        int edgesAdded = 0;
+
+        for (Edge edge : edges) {
+            if (ds.find(edge.src) != ds.find(edge.dest)) {
+                ds.union(edge.src, edge.dest);
+                totalWeight += edge.weight;
+                edgesAdded++;
+                if (edgesAdded == V - 1) break;
+            }
+        }
+
+        System.out.println(totalWeight);
+    }
+}</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

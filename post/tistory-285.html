@@ -1,0 +1,101 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G4알고리즘: dp풀이시간: 30분힌트 참조 유무: 무 https://www.acmicpc.net/problem/1949 #문제 풀이 3개의 노드를 부모노드 - 자식노드 관점에서 보면 케이스는 위와 같이 4가지로 나누어집니다. 우린 dp를 자신의 노드가 우수마을인지 아닌지"><title>[백준 1949] 우수 마을 / 자바 / dp — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 1949] 우수 마을 / 자바 / dp — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G4알고리즘: dp풀이시간: 30분힌트 참조 유무: 무 https://www.acmicpc.net/problem/1949 #문제 풀이 3개의 노드를 부모노드 - 자식노드 관점에서 보면 케이스는 위와 같이 4가지로 나누어집니다. 우린 dp를 자신의 노드가 우수마을인지 아닌지"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-285"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-285"><meta property="og:type" content="article"><meta property="article:published_time" content="2025-02-11T03:19:56.000Z"><meta property="article:modified_time" content="2025-02-11T03:19:56.000Z"><meta property="article:section" content="알고리즘/DP"><meta property="og:image" content="https://github.com/user-attachments/assets/e274f461-be98-439a-ab1f-55af34226463"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 1949] 우수 마을 / 자바 / dp","description":"#문제 레벨: G4알고리즘: dp풀이시간: 30분힌트 참조 유무: 무 https://www.acmicpc.net/problem/1949 #문제 풀이 3개의 노드를 부모노드 - 자식노드 관점에서 보면 케이스는 위와 같이 4가지로 나누어집니다. 우린 dp를 자신의 노드가 우수마을인지 아닌지","datePublished":"2025-02-11T03:19:56.000Z","dateModified":"2025-02-11T03:19:56.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-285","inLanguage":"ko","image":["https://github.com/user-attachments/assets/e274f461-be98-439a-ab1f-55af34226463"],"articleSection":"알고리즘/DP"}</script></head><body><div id="root"><article><p>알고리즘/DP</p><h1>[백준 1949] 우수 마을 / 자바 / dp</h1><p>정순원 · <time datetime="2025-02-11T03:19:56.000Z">2025-02-11</time></p>            
+
+
+
+            <div class="contents_style"><h2><b>#문제</b></h2>
+<p><b>레벨: G4<br />알고리즘: dp</b><br /><b>풀이시간: 30분<br />힌트 참조 유무: 무</b></p>
+<p><a href="https://www.acmicpc.net/problem/1949" rel="noopener noreferrer">https://www.acmicpc.net/problem/1949</a></p>
+<p><img src="https://github.com/user-attachments/assets/e274f461-be98-439a-ab1f-55af34226463" alt="image" loading="lazy" /></p>
+<hr />
+<h2><b>#문제 풀이</b></h2>
+<p><img src="https://github.com/user-attachments/assets/fe064ded-56d1-4880-8262-4fb5302bb3d2" alt="image" width="972" loading="lazy" /></p>
+<p>3개의 노드를 부모노드 - 자식노드 관점에서 보면 케이스는 위와 같이 4가지로 나누어집니다. 우린 dp를 자신의 노드가 우수마을인지 아닌지 나눠서 생각해봐야 합니다.<br />dp[N][2] = 자식 노드 포함해서 현재 노드의 최고의 인원 수</p>
+<p>dp[i][0] = 자신이 우수노드가 아닐 때<br />dp[i][1] = 자신이 우수노드일 때</p>
+<p>케이스2를 보면 자식 노드 2와 3은 서로가 우수마을이든지 아니든지 상관이 없습니다.<br />즉, 옆 자식노드는 상관하지 않아도 된다는 것입니다.</p>
+<p>dp[i][1]은 자신이 우수노드인 경우이므로 케이스 1과 같이 자식들이 모두 우수노드가 아닌 경우의 수를 더해줘야합니다.<br />dp[i][0]은 자신이 우수노드가 아닌 경우으이므로 케이스 2와 같이 자식들이 우수노드이거나, 아닌 경우 모두를 고려해서 더해줘야합니다.</p>
+<hr />
+<h2><b>#풀이 코드</b></h2>
+<pre class="arduino"><code>import java.io.*;
+import java.util.*;
+
+public class Main {
+    static int N;
+    static int[] people;
+    static List&lt;Integer&gt;[] graph;
+    static int[][] dp;
+    static boolean[] visited;
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+
+        // 마을 수 입력
+        N = Integer.parseInt(br.readLine());
+
+        // 마을 주민 수 입력
+        people = new int[N+1];
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        for (int i = 1; i &lt;= N; i++) {
+            people[i] = Integer.parseInt(st.nextToken());
+        }
+
+        // 그래프 초기화
+        graph = new ArrayList[N+1];
+        for (int i = 1; i &lt;= N; i++) {
+            graph[i] = new ArrayList&lt;&gt;();
+        }
+
+        // 트리 연결 정보 입력
+        for (int i = 1; i &lt; N; i++) {
+            st = new StringTokenizer(br.readLine());
+            int a = Integer.parseInt(st.nextToken());
+            int b = Integer.parseInt(st.nextToken());
+            graph[a].add(b);
+            graph[b].add(a);
+        }
+
+        // DP 배열 초기화 
+        // [i][0]: i번 마을이 우수마을 아닌 경우
+        // [i][1]: i번 마을이 우수마을인 경우
+        dp = new int[N+1][2];
+        visited = new boolean[N+1];
+
+        // 1번 노드부터 DFS 시작
+        dfs(1);
+
+        // 최대 주민 수 출력
+        System.out.println(Math.max(dp[1][0], dp[1][1]));
+    }
+
+    static void dfs(int node) {
+        visited[node] = true;
+
+        // 현재 노드를 우수마을로 선택
+        dp[node][1] = people[node];
+
+        for (int child : graph[node]) {
+            if (visited[child]) continue;
+
+            dfs(child);
+
+            // 현재 노드가 우수마을이면, 자식은 우수마을 아니어야 함
+            dp[node][1] += dp[child][0];
+
+            // 현재 노드가 우수마을 아니면, 자식은 우수마을이거나 아니거나 선택 가능
+            dp[node][0] += Math.max(dp[child][0], dp[child][1]);
+        }
+    }
+}</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

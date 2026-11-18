@@ -1,0 +1,136 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G4알고리즘: dfs풀이시간: 1시간힌트 참조 유무: https://www.acmicpc.net/problem/2573 #문제 풀이 이 문제는 두가지를 구현하면 되는 문제이다. 1. 빙산의 개수 카운팅 함수2. 빙산을 녹이는 함수 하지만 난 보다시피 dfs가 간접적으로 빙"><title>[백준 2573] 빙산 / 자바 / dfs — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 2573] 빙산 / 자바 / dfs — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G4알고리즘: dfs풀이시간: 1시간힌트 참조 유무: https://www.acmicpc.net/problem/2573 #문제 풀이 이 문제는 두가지를 구현하면 되는 문제이다. 1. 빙산의 개수 카운팅 함수2. 빙산을 녹이는 함수 하지만 난 보다시피 dfs가 간접적으로 빙"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-173"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-173"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-07-17T07:22:44.000Z"><meta property="article:modified_time" content="2024-07-17T07:22:44.000Z"><meta property="article:section" content="알고리즘/DFS"><meta property="og:image" content="https://sunwon12.github.io/media/e1abac46f96555ad6786f461.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 2573] 빙산 / 자바 / dfs","description":"#문제 레벨: G4알고리즘: dfs풀이시간: 1시간힌트 참조 유무: https://www.acmicpc.net/problem/2573 #문제 풀이 이 문제는 두가지를 구현하면 되는 문제이다. 1. 빙산의 개수 카운팅 함수2. 빙산을 녹이는 함수 하지만 난 보다시피 dfs가 간접적으로 빙","datePublished":"2024-07-17T07:22:44.000Z","dateModified":"2024-07-17T07:22:44.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-173","inLanguage":"ko","image":["https://sunwon12.github.io/media/e1abac46f96555ad6786f461.png"],"articleSection":"알고리즘/DFS"}</script></head><body><div id="root"><article><p>알고리즘/DFS</p><h1>[백준 2573] 빙산 / 자바 / dfs</h1><p>정순원 · <time datetime="2024-07-17T07:22:44.000Z">2024-07-17</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨:  G4<br />알고리즘:  dfs</b><br /><b>풀이시간: 1시간<br />힌트 참조 유무:</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/2573" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/2573</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/e1abac46f96555ad6786f461.png" loading="lazy" width="1045" height="1792" /></span></figure>
+<p></p>
+<p> </p>
+<hr />
+<p> </p>
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p>이 문제는 두가지를 구현하면 되는 문제이다.</p>
+<p>1. 빙산의 개수 카운팅 함수<br />2. 빙산을 녹이는 함수<br /><br /></p>
+<p>하지만 난 보다시피 dfs가 간접적으로 빙하를 카운팅 하는데 도움을 주면서 빙하를 녹였다. 원래 내생각에는 한번 배열을 순회하는 김에 다 처리하자. 그게 성능상 이점을 가져갈 것 같다였다. 그러나 두가지 일을 동시에 하는 코드를 짜니 코드를 짜기 복잡했다.</p>
+<p>그래서 위에 쓴 과정처럼 논리의 흐름대로 코드를 짰다.</p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   <br /></b></span></h2>
+<pre id="code_1721200294718" class="java"><code>import java.io.*;
+import java.util.*;
+
+public class Main {
+    static int[] dx = {1, 0, 0, -1};
+    static int[] dy = {0, 1, -1, 0};
+    static int row, col;
+    static boolean[][] visited;
+    static int[][] arr, meltArr;
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        
+        col = Integer.parseInt(st.nextToken());
+        row = Integer.parseInt(st.nextToken());
+        arr = new int[col][row];
+        
+        for (int i = 0; i &lt; col; i++) {
+            st = new StringTokenizer(br.readLine());
+            for (int j = 0; j &lt; row; j++) {
+                arr[i][j] = Integer.parseInt(st.nextToken());
+            }
+        }
+
+        int ans = 0;
+        while (true) {
+            int icebergCount = countIcebergs();
+            if (icebergCount &gt;= 2) {
+                System.out.println(ans);
+                return;
+            }
+            if (icebergCount == 0) {
+                System.out.println(0);
+                return;
+            }
+            meltIceberg();
+            ans++;
+        }
+    }
+
+    static int countIcebergs() {
+        visited = new boolean[col][row];
+        int count = 0;
+        for (int i = 0; i &lt; col; i++) {
+            for (int j = 0; j &lt; row; j++) {
+                if (!visited[i][j] &amp;&amp; arr[i][j] &gt; 0) {
+                    dfs(i, j);
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+    static void dfs(int y, int x) {
+        visited[y][x] = true;
+        for (int i = 0; i &lt; 4; i++) {
+            int ny = y + dy[i];
+            int nx = x + dx[i];
+            if (nx &gt;= 0 &amp;&amp; nx &lt; row &amp;&amp; ny &gt;= 0 &amp;&amp; ny &lt; col &amp;&amp; !visited[ny][nx] &amp;&amp; arr[ny][nx] &gt; 0) {
+                dfs(ny, nx);
+            }
+        }
+    }
+
+    static void meltIceberg() {
+        meltArr = new int[col][row];
+        for (int i = 0; i &lt; col; i++) {
+            for (int j = 0; j &lt; row; j++) {
+                if (arr[i][j] &gt; 0) {
+                    int zeroCount = countAdjacentZeros(i, j);
+                    meltArr[i][j] = Math.max(0, arr[i][j] - zeroCount);
+                }
+            }
+        }
+        arr = meltArr;
+    }
+
+    static int countAdjacentZeros(int y, int x) {
+        int count = 0;
+        for (int i = 0; i &lt; 4; i++) {
+            int ny = y + dy[i];
+            int nx = x + dx[i];
+            if (nx &gt;= 0 &amp;&amp; nx &lt; row &amp;&amp; ny &gt;= 0 &amp;&amp; ny &lt; col &amp;&amp; arr[ny][nx] == 0) {
+                count++;
+            }
+        }
+        return count;
+    }
+}</code></pre>
+<hr />
+<h2><span><b>#비슷한 유형  </b></span><span><b>   </b></span></h2>
+<p><a href="https://jsw5913.tistory.com/180" target="_blank" rel="noopener noreferrer">https://jsw5913.tistory.com/180</a><span></span></p>
+<figure id="og_1721709306332"><a href="https://jsw5913.tistory.com/180" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">[백준 2638] 자바 / 치즈 / bfs</p>
+<p class="og-desc">#문제         레벨: G3알고리즘: dfs 풀이시간: 1시간힌트 참조 유무: 유https://www.acmicpc.net/problem/2638#문제 풀이         1. 2변이상 접촉 시 1시간만에 다 녹음 2. 치즈 내부에 있는 경우에는 안</p>
+<p class="og-host">jsw5913.tistory.com</p>
+</div>
+</a></figure>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

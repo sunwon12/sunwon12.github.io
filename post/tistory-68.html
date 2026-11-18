@@ -1,0 +1,54 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 String 함수, 이 두개를 알아야 풀 수 있는 문제입니다. toU"><title>항해 99 17일차 TIL ( JadenCase 문자열 만들기 / 프로그래머스) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="항해 99 17일차 TIL ( JadenCase 문자열 만들기 / 프로그래머스) — 아무튼, 쓰기"><meta property="og:description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 String 함수, 이 두개를 알아야 풀 수 있는 문제입니다. toU"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-68"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-68"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-04-14T09:34:16.000Z"><meta property="article:modified_time" content="2024-04-14T09:34:16.000Z"><meta property="article:section" content="알고리즘"><meta property="og:image" content="https://sunwon12.github.io/media/e32f8e8bd1c77c977d998300.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"항해 99 17일차 TIL ( JadenCase 문자열 만들기 / 프로그래머스)","description":"문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 String 함수, 이 두개를 알아야 풀 수 있는 문제입니다. toU","datePublished":"2024-04-14T09:34:16.000Z","dateModified":"2024-04-14T09:34:16.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-68","inLanguage":"ko","image":["https://sunwon12.github.io/media/e32f8e8bd1c77c977d998300.png"],"articleSection":"알고리즘"}</script></head><body><div id="root"><article><p>알고리즘</p><h1>항해 99 17일차 TIL ( JadenCase 문자열 만들기 / 프로그래머스)</h1><p>정순원 · <time datetime="2024-04-14T09:34:16.000Z">2024-04-14</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<figure id="og_1713071245651"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/12951" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">프로그래머스</p>
+<p class="og-desc">코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요.</p>
+<p class="og-host">programmers.co.kr</p>
+</div>
+</a></figure>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/e32f8e8bd1c77c977d998300.png" loading="lazy" width="740" height="653" /></span></figure>
+<p></p>
+<h3> </h3>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<p> </p>
+<p><b>String 함수, 이 두개를 알아야 풀 수 있는 문제입니다.</b></p>
+<pre class="stylus"><code>toUpperCase()</code></pre>
+<pre class="reasonml"><code>toLowerCase();</code></pre>
+<pre id="code_1713086991344" class="java"><code>class Solution {
+    public String solution(String s) {
+String answer = "";
+		String[] words = s.toLowerCase().split("");
+		
+		boolean flag = true;
+		
+		for (String word : words) {
+			answer += flag ? word.toUpperCase() : word;
+			flag = word.equals(" ") ? true : false;
+		}
+
+		return answer;
+	}
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/c70cbc00db96ae938ebbdbef.png" loading="lazy" width="372" height="550" /></span></figure>
+<p></p>
+<p> </p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

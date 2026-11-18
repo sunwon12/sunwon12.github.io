@@ -1,0 +1,116 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 자료구조는 HashMap을 사용한다. HashMap에 알파벳마다 눌러"><title>항해 99 18일차 TIL( 대충 만든 자판 / 프로그래머스 ) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="항해 99 18일차 TIL( 대충 만든 자판 / 프로그래머스 ) — 아무튼, 쓰기"><meta property="og:description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 자료구조는 HashMap을 사용한다. HashMap에 알파벳마다 눌러"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-70"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-70"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-04-15T08:40:01.000Z"><meta property="article:modified_time" content="2024-04-15T08:40:01.000Z"><meta property="article:section" content="알고리즘"><meta property="og:image" content="https://sunwon12.github.io/media/40028def6fef8ca1f7ff689e.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"항해 99 18일차 TIL( 대충 만든 자판 / 프로그래머스 )","description":"문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 자료구조는 HashMap을 사용한다. HashMap에 알파벳마다 눌러","datePublished":"2024-04-15T08:40:01.000Z","dateModified":"2024-04-15T08:40:01.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-70","inLanguage":"ko","image":["https://sunwon12.github.io/media/40028def6fef8ca1f7ff689e.png"],"articleSection":"알고리즘"}</script></head><body><div id="root"><article><p>알고리즘</p><h1>항해 99 18일차 TIL( 대충 만든 자판 / 프로그래머스 )</h1><p>정순원 · <time datetime="2024-04-15T08:40:01.000Z">2024-04-15</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<figure id="og_1713163442478"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/160586" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">프로그래머스</p>
+<p class="og-desc">코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요.</p>
+<p class="og-host">programmers.co.kr</p>
+</div>
+</a></figure>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/40028def6fef8ca1f7ff689e.png" loading="lazy" width="835" height="1962" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<ul>
+<li>자료구조는 HashMap을 사용한다.</li>
+<li>HashMap에 알파벳마다 눌러야 하는 최소 횟수를 저장한다.</li>
+<li>Keymap의 알파벳을 탐색하며 알파벳마다 눌러야 하는 최소 횟수를 업데이트 해간다.</li>
+</ul>
+<pre id="code_1713166362906" class="java"><code>import java.util.*;
+
+class Solution {
+    public int[] solution(String[] keymap, String[] targets) {
+        int n = keymap.length;
+        HashMap&lt;Character, Integer&gt; map = new HashMap&lt;&gt;();
+
+        for (int i = 0; i &lt; n; i++) {
+            for (int j = 0; j &lt; keymap[i].length(); j++) {
+                char key = keymap[i].charAt(j);
+                if (!map.containsKey(key)) {
+                    map.put(key, j + 1);
+                } else {
+                    int previousPosition = map.get(key);
+                    map.put(key, Math.min(previousPosition, j + 1));
+                }
+            }
+        }
+
+        int[] result = new int[targets.length];
+
+        for (int i = 0; i &lt; targets.length; i++) {
+            for (int j = 0; j &lt; targets[i].length(); j++) {
+                char targetChar = targets[i].charAt(j);
+                if (map.containsKey(targetChar)) {
+                    result[i] += map.get(targetChar);
+                } else {
+                    result[i] = -1;
+                    break; 
+                }
+            }
+        }
+
+        return result;
+    }
+}</code></pre>
+<p> </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/67de1cf70e372cf87c322e10.png" loading="lazy" width="375" height="608" /></span></figure>
+<p></p>
+<p><b>알지 못했던 함수</b></p>
+<ul>
+<li>HashMap 해당 Key가 포함되어 있는지  확인하는 함수
+<ul>
+<li> </li>
+<li id="code_1713164031449" class="isbl"><code>boolean containsKey(Object Key)</code></li>
+</ul>
+</li>
+<li>HashMap 해당 Value가 포함되어 있는지 확인하는 함수
+<ul>
+<li>
+<pre id="code_1713164081227" class="isbl"><code>boolean containsValue(Object Value)</code></pre>
+</li>
+</ul>
+</li>
+<li>char → String 
+<ul>
+<li>
+<pre id="code_1713170345432" class="reasonml"><code>change = String.valueOf(cr);
+change = Character.toString(cr);</code></pre>
+</li>
+</ul>
+</li>
+<li>String → char
+<ul>
+<li>
+<pre id="code_1713166529595" class="reasonml"><code>char[] chr = str.toCharArray();</code></pre>
+</li>
+</ul>
+</li>
+<li>배열 특정 값으로 꽉채우기
+<ul>
+<li>
+<pre id="code_1713166427508" class="reasonml"><code>Arrays.fill()</code></pre>
+</li>
+</ul>
+</li>
+</ul>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

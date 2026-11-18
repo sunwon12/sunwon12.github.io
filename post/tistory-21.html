@@ -1,0 +1,30 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="MySQL 8.0.31 버전부터 groupId와 artifactId가 변경되었다고 합니다. MySQL 8.0.31 이전 버전 &amp;lt;groupId&amp;gt;mysql&amp;lt;/groupId&amp;gt; &amp;lt;artifactId&amp;gt;mysql-connector-java&amp;lt;/artifactId"><title>mysql, gradle 종속성 관리 변경된 점 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="mysql, gradle 종속성 관리 변경된 점 — 아무튼, 쓰기"><meta property="og:description" content="MySQL 8.0.31 버전부터 groupId와 artifactId가 변경되었다고 합니다. MySQL 8.0.31 이전 버전 &amp;lt;groupId&amp;gt;mysql&amp;lt;/groupId&amp;gt; &amp;lt;artifactId&amp;gt;mysql-connector-java&amp;lt;/artifactId"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-21"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-21"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-01-31T05:50:07.000Z"><meta property="article:modified_time" content="2024-01-31T05:50:07.000Z"><meta property="article:section" content="스프링"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"mysql, gradle 종속성 관리 변경된 점","description":"MySQL 8.0.31 버전부터 groupId와 artifactId가 변경되었다고 합니다. MySQL 8.0.31 이전 버전 &lt;groupId&gt;mysql&lt;/groupId&gt; &lt;artifactId&gt;mysql-connector-java&lt;/artifactId","datePublished":"2024-01-31T05:50:07.000Z","dateModified":"2024-01-31T05:50:07.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-21","inLanguage":"ko","articleSection":"스프링"}</script></head><body><div id="root"><article><p>스프링</p><h1>mysql, gradle 종속성 관리 변경된 점</h1><p>정순원 · <time datetime="2024-01-31T05:50:07.000Z">2024-01-31</time></p>            
+
+
+
+            <div class="contents_style"><p><span> </span><b>MySQL 8.0.31</b><span> </span>버전부터<span> </span><b>groupId</b>와<span> </span><b>artifactId</b>가 변경되었다고 합니다.</p>
+<p><b>MySQL 8.0.31 이전 버전</b></p>
+<pre class="xml"><code>&lt;groupId&gt;mysql&lt;/groupId&gt;
+&lt;artifactId&gt;mysql-connector-java&lt;/artifactId&gt;</code></pre>
+<p><b>MySQL 8.0.31 이후 버전</b></p>
+<pre class="xml"><code>&lt;groupId&gt;com.mysql&lt;/groupId&gt;
+&lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;</code></pre>
+<pre class="nginx"><code>dependencies {
+	runtimeOnly 'com.mysql:mysql-connector-j'
+}</code></pre>
+<p> </p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

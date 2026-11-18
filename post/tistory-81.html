@@ -1,0 +1,107 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 1. 한 번에 정답 결론내리기 힘드니 정답 루트 다 도출 후 탐색하기"><title>[프로그래머스] 미로 탈출 명령어 / 자바 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[프로그래머스] 미로 탈출 명령어 / 자바 — 아무튼, 쓰기"><meta property="og:description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 1. 한 번에 정답 결론내리기 힘드니 정답 루트 다 도출 후 탐색하기"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-81"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-81"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-04-24T12:36:21.000Z"><meta property="article:modified_time" content="2024-04-24T12:36:21.000Z"><meta property="article:section" content="알고리즘/DFS"><meta property="og:image" content="https://sunwon12.github.io/media/0a8269872dd416bb89a50e9a.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[프로그래머스] 미로 탈출 명령어 / 자바","description":"문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 1. 한 번에 정답 결론내리기 힘드니 정답 루트 다 도출 후 탐색하기","datePublished":"2024-04-24T12:36:21.000Z","dateModified":"2024-04-24T12:36:21.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-81","inLanguage":"ko","image":["https://sunwon12.github.io/media/0a8269872dd416bb89a50e9a.png"],"articleSection":"알고리즘/DFS"}</script></head><body><div id="root"><article><p>알고리즘/DFS</p><h1>[프로그래머스] 미로 탈출 명령어 / 자바</h1><p>정순원 · <time datetime="2024-04-24T12:36:21.000Z">2024-04-24</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<figure id="og_1713433211378"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/150365" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">프로그래머스</p>
+<p class="og-desc">코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요.</p>
+<p class="og-host">programmers.co.kr</p>
+</div>
+</a></figure>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/0a8269872dd416bb89a50e9a.png" loading="lazy" width="701" height="2121" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<ul>
+<li> 1. 한 번에 정답 결론내리기 힘드니 <br /> 정답 루트 다 도출 후 탐색하기</li>
+<li>2. or 사전순으로 먼저 탐색하기</li>
+<li>2번이 구현이 쉬으므로 2번 선택 </li>
+</ul>
+<pre id="code_1713455304062" class="java"><code>// [아이디어] 
+// d(아래)&gt;l(왼쪽)&gt;r(오른쪽)&gt;u(위쪽)
+// 위치 비교 후 아래쪽으로 가야 하면 상하 움직임보다 먼저 나오기, 위쪽으로 가야 하면 상하 움직임이 위쪽보다 먼저 나오기
+// 최소 이동거리와 k는 2의 배수 만큼 차이 나야 한다 아니다면 impossible!
+
+
+// [구현목록]
+// 1. dfs
+// 2. k와 최소 거리가 둘 다 홀수 혹은 짝수인지 구별
+
+import java.util.*;
+import java.lang.*;
+class Solution {
+    int[][] array;
+    String answer = null;
+    StringBuilder route;
+    char[] dir = {'d', 'l', 'r', 'u'};
+    int[] rdir = {1, 0, 0, -1};
+    int[] cdir = {0, -1, 1, 0};
+    int endRow, endCol;
+    int arrRow, arrCol; //미로 길이
+    public String solution(int n, int m, int x, int y, int r, int c, int k) {
+        route = new StringBuilder();
+        array = new int[n][m];
+        endRow = r; endCol = c;
+        arrRow = n; arrCol = m;
+        //최단거리 계산 - 거리 k로 갈 수 있는지 여부
+        int length = distance(x, y, r, c);
+        if((k - length) % 2 == 1 || k &lt; length) return "impossible";
+        dfs(x, y, 0, k);
+        
+        return answer == null ? "impossible" : answer;
+    }
+
+    private int distance(int x, int y, int r, int c){
+        return (int)Math.abs(x-r) + (int)Math.abs(y-c);
+    }
+
+    private void dfs(int r, int c, int depth, int k){
+        
+        if(answer != null) return;
+        if(depth + distance(r, c, endRow, endCol) &gt; k) return; //현재 깊이 + 남은 거리 &gt; k
+        if(k == depth) {
+            answer = route.toString();
+            return;
+        }
+        for(int i=0; i&lt;4; i++){
+            
+            int nextRow = r + rdir[i];
+            int nextCol = c + cdir[i];
+            if(nextRow &lt;= arrRow &amp;&amp; nextCol &lt;= arrCol &amp;&amp; nextRow &gt; 0 &amp;&amp; nextCol &gt;0){
+                route.append(dir[i]);
+                dfs(nextRow, nextCol, depth+1, k);
+                route.delete(depth, depth+1);
+            }
+            
+        }
+
+    }
+
+
+
+
+}</code></pre>
+<h3> </h3>
+<h3><b>배움</b></h3>
+<ul>
+<li>방향을 이차원 배열이 아닌 일차원 배열 두개로 표현하기!</li>
+<li>dfs 탐색 순서 먼저 정할 수 있다!</li>
+</ul>
+<p> </p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

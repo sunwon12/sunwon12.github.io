@@ -1,0 +1,129 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G2알고리즘: dfs 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/2250 #문제 풀이 처음에는 이런 생각을 했다. 가장 오른쪽에 있는 노드를 찾은 후 같은 레벨에 있고 가장 왼쪽에 있는 노드를 찾은 것을 이용하여 구한 값"><title>[백준 2250] 트리와 높이와 너비 / 자바 / dfs *** — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 2250] 트리와 높이와 너비 / 자바 / dfs *** — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G2알고리즘: dfs 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/2250 #문제 풀이 처음에는 이런 생각을 했다. 가장 오른쪽에 있는 노드를 찾은 후 같은 레벨에 있고 가장 왼쪽에 있는 노드를 찾은 것을 이용하여 구한 값"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-188"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-188"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-07-27T06:15:32.000Z"><meta property="article:modified_time" content="2024-07-27T06:15:32.000Z"><meta property="article:section" content="알고리즘/DFS"><meta property="og:image" content="https://sunwon12.github.io/media/5ee80f3994836cf1b362def8.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 2250] 트리와 높이와 너비 / 자바 / dfs ***","description":"#문제 레벨: G2알고리즘: dfs 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/2250 #문제 풀이 처음에는 이런 생각을 했다. 가장 오른쪽에 있는 노드를 찾은 후 같은 레벨에 있고 가장 왼쪽에 있는 노드를 찾은 것을 이용하여 구한 값","datePublished":"2024-07-27T06:15:32.000Z","dateModified":"2024-07-27T06:15:32.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-188","inLanguage":"ko","image":["https://sunwon12.github.io/media/5ee80f3994836cf1b362def8.png"],"articleSection":"알고리즘/DFS"}</script></head><body><div id="root"><article><p>알고리즘/DFS</p><h1>[백준 2250] 트리와 높이와 너비 / 자바 / dfs ***</h1><p>정순원 · <time datetime="2024-07-27T06:15:32.000Z">2024-07-27</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G2<br />알고리즘: dfs </b><br /><b>풀이시간: 1시간<br />힌트 참조 유무: 유</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/2250" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/2250</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/5ee80f3994836cf1b362def8.png" loading="lazy" width="1046" height="1678" /></span></figure>
+<p></p>
+<p> </p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p> </p>
+<p>처음에는 이런 생각을 했다. <br />가장 오른쪽에 있는 노드를 찾은 후 같은 레벨에 있고 가장 왼쪽에 있는 노드를 찾은 것을 이용하여 구한 값과, 가장 왼쪽에 있는 노드를 찾은 후 같은 레벨에 있고 가장 오른쪽에 있는 노드를 찾은 것을 이용하여 구한 값 중 최솟값을 구한다. 그러나 나 너무 지엽적인 방법이기도 하고 깊이와 x값을 성정하는 dfs 하나 가장 오른쪽 노드 찾는 dfs 하난 가장 왼쪽 노드 찾는 dfs 하나 dfs를 총 세 번 돌아야 한다. <br /><br /><b>위 방법보다 더 좋은 방법을 소개하겠다</b>.<br /><b>바로 dfs함수 하나에서 레벨과 x좌표와  그 레벨에서 가장 왼쪽에 있는 노드와 가장 오른쪽에 있는 노드를 구하는 것이다.</b><br /><b>dfs가 거치는 순서는 x 좌표를 설정하는 것 때문에 맨 아래 왼쪽에서부터 탐색을 한다. 즉, inorder 순서대로 탐색을 한다. </b></p>
+<p>아래 그림으로 예시를 들어보겠다. 괄호 안에 들어가있는 것들은 x좌표를 나타내기도 하지만 탐색 순서(inorder)를 나타내기도 한다.</p>
+<pre id="code_1722060729576" class="java"><code>      1(4)
+     /     \
+   2(2)    3(6)
+   / \     / \
+4(1) 5(3) 6(5) 7(7)
+괄호 안의 숫자가 각 노드의 x 좌표이다.
+레벨 3(가장 아래 레벨)일 때로 예를 들면:
+
+노드 4를 만났을 때: levelMin[3] = levelMax[3] = 1
+노드 5를 만났을 때: levelMin[3] = 1, levelMax[3] = 3
+노드 6을 만났을 때: levelMin[3] = 1, levelMax[3] = 5
+노드 7을 만났을 때: levelMin[3] = 1, levelMax[3] = 7</code></pre>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1722059840422" class="java"><code>import java.util.*;
+import java.io.*;
+
+public class Main {
+    static class Node {
+        int data;
+        Node left, right;
+
+        Node(int data) {
+            this.data = data;
+        }
+    }
+
+    static Node[] nodes;
+    static int[] levelMin, levelMax;
+    static int x = 1;
+    static boolean[] isChild;
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        int N = Integer.parseInt(br.readLine());
+
+        nodes = new Node[N + 1];
+        levelMin = new int[10001];
+        levelMax = new int[10001];
+        isChild = new boolean[N + 1];
+
+        for (int i = 1; i &lt;= N; i++) {
+            nodes[i] = new Node(i);
+            levelMin[i] = Integer.MAX_VALUE;
+        }
+
+        for (int i = 0; i &lt; N; i++) {
+            StringTokenizer st = new StringTokenizer(br.readLine());
+            int data = Integer.parseInt(st.nextToken());
+            int left = Integer.parseInt(st.nextToken());
+            int right = Integer.parseInt(st.nextToken());
+
+            if (left != -1) {
+                nodes[data].left = nodes[left];
+                isChild[left] = true;
+            }
+            if (right != -1) {
+                nodes[data].right = nodes[right];
+                isChild[right] = true;
+            }
+        }
+
+        int root = findRoot(N);
+        inOrder(nodes[root], 1);
+
+        int maxWidth = 0;
+        int maxLevel = 0;
+
+        for (int i = 1; i &lt;= 10000; i++) {
+            if (levelMin[i] == Integer.MAX_VALUE) break;
+            int width = levelMax[i] - levelMin[i] + 1;
+            if (width &gt; maxWidth) {
+                maxWidth = width;
+                maxLevel = i;
+            }
+        }
+
+        System.out.println(maxLevel + " " + maxWidth);
+    }
+
+    static int findRoot(int N) {
+        for (int i = 1; i &lt;= N; i++) {
+            if (!isChild[i]) return i;
+        }
+        return 1;  // 이 경우는 발생하지 않아야 합니다.
+    }
+
+    static void inOrder(Node node, int level) {
+        if (node == null) return;
+
+        inOrder(node.left, level + 1);
+        
+         x++;
+        levelMin[level] = Math.min(levelMin[level], x);
+        levelMax[level] = Math.max(levelMax[level], x);
+
+        inOrder(node.right, level + 1);
+    }
+}</code></pre>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

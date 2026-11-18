@@ -1,0 +1,71 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="대표적인 동시성 제어 방식으로 MVCC(Multi-Version Concurrency Control) 와 Lock-Based Concurrency Control이 있습니다. 1. MVCC(Multi-Version Concurrency Control/ 잠금 없는 읽기) MVCC는 데이터의"><title>데이터베이스 시스템에서 동시성을 제어하는 방법? — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="데이터베이스 시스템에서 동시성을 제어하는 방법? — 아무튼, 쓰기"><meta property="og:description" content="대표적인 동시성 제어 방식으로 MVCC(Multi-Version Concurrency Control) 와 Lock-Based Concurrency Control이 있습니다. 1. MVCC(Multi-Version Concurrency Control/ 잠금 없는 읽기) MVCC는 데이터의"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-269"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-269"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-12-18T09:10:12.000Z"><meta property="article:modified_time" content="2024-12-18T09:10:12.000Z"><meta property="article:section" content="CS/개발지식"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"데이터베이스 시스템에서 동시성을 제어하는 방법?","description":"대표적인 동시성 제어 방식으로 MVCC(Multi-Version Concurrency Control) 와 Lock-Based Concurrency Control이 있습니다. 1. MVCC(Multi-Version Concurrency Control/ 잠금 없는 읽기) MVCC는 데이터의","datePublished":"2024-12-18T09:10:12.000Z","dateModified":"2024-12-18T09:10:12.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-269","inLanguage":"ko","articleSection":"CS/개발지식"}</script></head><body><div id="root"><article><p>CS/개발지식</p><h1>데이터베이스 시스템에서 동시성을 제어하는 방법?</h1><p>정순원 · <time datetime="2024-12-18T09:10:12.000Z">2024-12-18</time></p>            
+
+
+
+            <div class="contents_style"><p>대표적인 동시성 제어 방식으로 <b>MVCC(Multi-Version Concurrency Control)</b> 와 <b>Lock-Based Concurrency Control</b>이 있습니다.</p>
+<h2><b>1. MVCC(Multi-Version Concurrency Control/ 잠금 없는 읽기)</b></h2>
+<hr />
+<p>MVCC는 데이터의 여러 버전을 유지하여 트랜잭션이 동시에 데이터를 읽고 쓸 수 있도록 하는 방식입니다. 각 트랜잭션은 자신만의 <b>일관된 스냅샷(MySQL::언두 로그)</b>을 기반으로 데이터를 읽어, 다른 트랜잭션의 변경 사항에 영향을 받지 않습니다.</p>
+<p>데이터의 각 버전을 유지하여 읽기 작업이 쓰기 작업과 독립적으로 이루어질 수 있습니다. 트랜잭션은 시작 시점의 스냅샷을 기반으로 데이터를 읽어, 다른 트랜잭션의 변경 사항을 보지 못합니다.</p>
+<p>또한 <b>읽기 작업 시 잠금을 사용하지 않아 높은 동시성</b>을 제공합니다. 읽기 작업이 잠금에 의해 지연되지 않아, 읽기 중심의 애플리케이션에서 우수한 성능을 보입니다. 읽기 작업 시 잠금을 사용하지 않으므로, 쓰기 작업과의 충돌이 줄어듭니다. 하지만 여러 버전의 데이터를 유지해야 하므로 저장 공간이 더 많이 필요할 수 있습니다.</p>
+<p>트랜잭션이 시작된 시점의 데이터 상태를 기반으로 읽기 작업을 수행하여 일관성을 유지합니다. 또 갭락과 넥스트키 락을 통해 팬텀 리드를 방지합니다.</p>
+<h2><b>2. Lock-Based Concurrency Control</b></h2>
+<hr />
+<p>Lock-Based 방식은 데이터에 접근할 때 <b>잠금(Lock)</b> 을 사용하여 동시성을 제어합니다. 트랜잭션이 데이터를 읽거나 수정할 때 해당 데이터에 잠금을 걸어 다른 트랜잭션의 접근을 제한합니다. 즉, 잠금을 통해 데이터의 일관성과 무결성을 직접적으로 제어합니다.</p>
+<p>데이터에 접근할 때 잠금을 걸어 다른 트랜잭션의 접근을 제한합니다. <b>읽기 작업은 공유 잠금</b>을, <b>쓰기 작업은 배타 잠금</b>을 사용하여 동시성을 제어합니다. 많은 다수의 트랜잭션이 동일한 데이터에 접근할 경우 성능 저하가 발생할 수 있습니다. 또 잘못된 잠금 순서나 설계로 인해 교착 상태(Deadlock)가 발생할 위험이 있습니다.</p>
+<h2>3. MVCC vs Lock-Based: 실제 시스템에서의 선택</h2>
+<hr />
+<p>실제 데이터베이스 시스템, 특히 MySQL의 InnoDB는 MVCC와 Lock-Based 방식의 장점을 결합하여 동시성 제어를 최적화합니다.</p>
+<p><b>읽기 트랜잭션은 MVCC를 사용</b>하여 일관된 스냅샷을 기반으로 데이터를 읽으므로, <b>잠금을 최소화</b>하고 <b>높은 동시성</b>을 유지할 수 있습니다.</p>
+<p><b>쓰기 트랜잭션은 잠금을 사용</b>하여 <b>데이터의 일관성과 무결성을 유지</b>하면서, 동시에 <b>데이터 충돌을 방지</b>합니다.</p>
+<h2><b>4. MVCC와 트랜잭션 격리수준의 관계는?</b></h2>
+<hr />
+<p>MVCC는 <b>동시성을 관리하기 위한 구현 기술</b>이고, 트랜잭션 격리 수준은 <b>동시성과 무결성에 대한 정책</b>입니다. 이 둘은 종종 관련이 있지만, 혼동해서는 안 됩니다.</p>
+<ul>
+<li>MVCC는 주로 <b>Read Committed</b>와 <b>Repeatable Read</b> 격리 수준을 구현하는 데 사용됩니다.</li>
+<li>Serializable과 같은 높은 격리 수준에서는 <b>잠금 기반 방식</b>이 주로 사용됩니다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>격리수준</th>
+<th>MVCC의 기여</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>READ UNCOMMITTED</td>
+<td>MVCC 미사용. 데이터 버전 관리 없이 실시간 데이터를 읽음.</td>
+</tr>
+<tr>
+<td>READ COMMITTED</td>
+<td>MVCC를 사용하여 가장 최근의 커밋된 버전을 읽음</td>
+</tr>
+<tr>
+<td><b>REPEATABLE READ</b></td>
+<td>MVCC를 사용하여 트랜잭션 시작 시점의 <b>스냅샷 데이터</b>를 기준으로 읽기 작업을 수행함.</td>
+</tr>
+<tr>
+<td><b>SERIALIZABLE</b></td>
+<td>읽기 작업에서는 MVCC을 사용.</td>
+</tr>
+<tr>
+<td>SELECT ... FOR UPDATE 또는 INSERT/UPDATE/DELETE 작업에서 레코드 잠금이나 범위 잠금을 통해 팬텀 리드 방지</td>
+<td> </td>
+</tr>
+</tbody>
+</table></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

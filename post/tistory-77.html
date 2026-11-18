@@ -1,0 +1,41 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="Iterator 자바의 컬렉션에 존재하는 값들을 읽어오기 위한 방법으로 &#39;iterator&#39;라는 클래스가 존재한다. 이 iterator는 해당 컬렉션의 주소값을 기반으로 하나씩 값을 조회하는 클래스이다. 따라서, 대표적으로 다음과 같은 두 개의 함수가 존재한다. hasNext() : 다음"><title>Iterator에 대하여 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="Iterator에 대하여 — 아무튼, 쓰기"><meta property="og:description" content="Iterator 자바의 컬렉션에 존재하는 값들을 읽어오기 위한 방법으로 &#39;iterator&#39;라는 클래스가 존재한다. 이 iterator는 해당 컬렉션의 주소값을 기반으로 하나씩 값을 조회하는 클래스이다. 따라서, 대표적으로 다음과 같은 두 개의 함수가 존재한다. hasNext() : 다음"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-77"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-77"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-04-16T08:42:17.000Z"><meta property="article:modified_time" content="2024-04-16T08:42:17.000Z"><meta property="article:section" content="CS/자료구조"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Iterator에 대하여","description":"Iterator 자바의 컬렉션에 존재하는 값들을 읽어오기 위한 방법으로 'iterator'라는 클래스가 존재한다. 이 iterator는 해당 컬렉션의 주소값을 기반으로 하나씩 값을 조회하는 클래스이다. 따라서, 대표적으로 다음과 같은 두 개의 함수가 존재한다. hasNext() : 다음","datePublished":"2024-04-16T08:42:17.000Z","dateModified":"2024-04-16T08:42:17.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-77","inLanguage":"ko","articleSection":"CS/자료구조"}</script></head><body><div id="root"><article><p>CS/자료구조</p><h1>Iterator에 대하여</h1><p>정순원 · <time datetime="2024-04-16T08:42:17.000Z">2024-04-16</time></p>            
+
+
+
+            <div class="contents_style"><h2 id="section-3"><b>Iterator</b></h2>
+<p>자바의 컬렉션에 존재하는 값들을 읽어오기 위한 방법으로 'iterator'라는 클래스가 존재한다.</p>
+<p>이 iterator는 해당 컬렉션의 주소값을 기반으로 하나씩 값을 조회하는 클래스이다.</p>
+<p>따라서, 대표적으로 다음과 같은 두 개의 함수가 존재한다.</p>
+<p>hasNext() : 다음 값을 갖고 있는지 true/false 반환</p>
+<p>next() : 다음 값으로 이동 및 반환</p>
+<p> </p>
+<p>자바에서는 각각의 컬렉션별로 Iterator를 반환하는 함수를 갖고 있고, 이 함수는 컬렉션의 첫 번째 주소 값을 반환하는 형식으로 되어있습니다.</p>
+<p>Iterator를 이용해 컬렉션을 추출하는 방법은</p>
+<p>'첫 번째 주소를 담은 Iterator 생성 -&gt; 반복문을 통해 하나씩 이동하며 저장된 값 반환' 입니다.</p>
+<p>이를 코드로 나타내면 다음과 같습니다,</p>
+<pre id="code_1713256922720" class="dart"><code>Iterator&lt;String&gt; setIter = hSet.iterator(); // 만든 hSet의 iterator 정보를 담은 setIter 변수 생성(hSet 자료형과 동일하게 생성)
+while(setIter.hasNext()) { // 값이 존재할때까지 반복
+	String str1 = setIter.next(); // hSet의 다음 값 가져오기
+	System.out.print(str1 + " "); // 출력
+}</code></pre>
+<p>or</p>
+<pre id="code_1713256922723" class="lisp"><code>  for (Iterator&lt;?&gt; i = iterator(); i.hasNext(); ) {
+          if (c.contains(i.next())) {
+                    i.remove();
+                    modified = true;
+          }
+}</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

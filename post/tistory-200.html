@@ -1,0 +1,98 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="1. 테스트 관련 어노테이션 # @ParameterizedTest @ParameterizedTest @ValueSource( strings = { &quot;glutenFreeTag&quot;, &quot;highProteinTag&quot;, &quot;sugarFreeTag&quot;, &quot;veganTag&quot;, &quot;ketogenicTag&quot; "><title>몰랐던 어노테이션 정리 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="몰랐던 어노테이션 정리 — 아무튼, 쓰기"><meta property="og:description" content="1. 테스트 관련 어노테이션 # @ParameterizedTest @ParameterizedTest @ValueSource( strings = { &quot;glutenFreeTag&quot;, &quot;highProteinTag&quot;, &quot;sugarFreeTag&quot;, &quot;veganTag&quot;, &quot;ketogenicTag&quot; "><link rel="canonical" href="https://sunwon12.github.io/post/tistory-200"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-200"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-08-07T03:49:03.000Z"><meta property="article:modified_time" content="2024-08-07T03:49:03.000Z"><meta property="article:section" content="스프링"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"몰랐던 어노테이션 정리","description":"1. 테스트 관련 어노테이션 # @ParameterizedTest @ParameterizedTest @ValueSource( strings = { \"glutenFreeTag\", \"highProteinTag\", \"sugarFreeTag\", \"veganTag\", \"ketogenicTag\" ","datePublished":"2024-08-07T03:49:03.000Z","dateModified":"2024-08-07T03:49:03.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-200","inLanguage":"ko","articleSection":"스프링"}</script></head><body><div id="root"><article><p>스프링</p><h1>몰랐던 어노테이션 정리</h1><p>정순원 · <time datetime="2024-08-07T03:49:03.000Z">2024-08-07</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>1. 테스트 관련 어노테이션</b></span></h2>
+<h3><b># @ParameterizedTest</b> </h3>
+<pre id="code_1722998648824" class="java"><code>@ParameterizedTest
+@ValueSource(
+            strings = {
+                "glutenFreeTag", "highProteinTag", "sugarFreeTag", "veganTag", "ketogenicTag"
+            }
+        )
+        
+ //또는       
+        
+@ParameterizedTest
+@EnumSource(value = Category.class)
+@DisplayName("순서가 없고 카테고리 필터링 조건이 있어도 정상적으로 조회한다.")
+void getBoardListSuccessWithCategoryCondition(Category category) throws Exception {
+   //given, when, then
+   mockMvc.perform(get("/api/v1/boards")
+      .param("category", category.name()))
+       .andExpect(status().isOk())
+       .andDo(print());
+  }
+
+
+@ParameterizedTest
+@MethodSource("provideStringsForIsBlank")
+void isBlank_ShouldReturnTrueForNullOrBlankStrings(String input, boolean expected) {
+     assertEquals(expected, Strings.isBlank(input));
+}
+
+private static Stream&lt;Arguments&gt; provideStringsForIsBlank() {
+    return Stream.of(
+       Arguments.of(null, true)
+       Arguments.of("", true),
+       Arguments.of("  ", true),
+       Arguments.of("not blank", false)
+    );
+}</code></pre>
+<p>테스트 메소드에 파라미터를 달게해줌 Enum인 경우 @EnumSource, 하나의 변수를 넘겨주는 경우 @ValueSource, 여러 개의 오브젝트를 넘겨주는 경우 @MethodSource </p>
+<hr />
+<h2><span><b>2. 스웨거 관련 어노테이션</b></span></h2>
+<h3><b># @Schema</b></h3>
+<pre id="code_1722999388880" class="java"><code>@Getter
+@Setter
+@Schema(description = "rest api 배열 응답 바디")
+public class ListResult&lt;T&gt; extends CommonResult {
+    @Schema(description = "응답값 배열")
+    private List&lt;T&gt; list;
+}</code></pre>
+<p><span>@</span>Schema 어노테이션<span>은 API 모델의 속성을 정의하고 문서화하는 데 사용된다. 다시 말해서 요청과 응답에 사용되는 DTO 클래스나 필드에 사용할 수 있다</span></p>
+<p> </p>
+<hr />
+<h2><span><b>3. DTO 관련 어노테이션</b></span></h2>
+<h3><b># @JsonInclude</b></h3>
+<pre id="code_1723000764294" class="java"><code> @JsonInclude(JsonInclude.Include.NON_NULL)
+ 
+1. JsonInclude.Include.ALWAYS
+모든 데이터를 JSON으로 변환한다.
+
+2. JsonInclude.Include.NON_NULL
+null인 데이터는 제외한다.
+
+3. JsonInclude.Include.NON_ABSENT
+
+4. JsonInclude.Include.NON_EMPTY
+null인 데이터와
+absent 데이터와
+Collections, Map의 isEmpty()가 true인 데이터와
+Array의 length가 0인 데이터와
+String의 length가 0인 데이터는 제외한다.
+
+5. JsonInclude.Include.NON_DEFAULT</code></pre>
+<p>Json을 반환해줄 때 조절하여 줄 수 있는 어노테이션</p>
+<p> </p>
+<h3><b># @ModelAttribute</b></h3>
+<pre id="code_1723001459160" class="java"><code>@Valid @ModelAttribute
+ReviewRequest reviewRequest,</code></pre>
+<p>@RequestBody 대신 왜 이걸 쓰나 궁긍한 분들도 있을 것 같다. 뾰족한 차이점은 <span><span> </span>multipart/form-data를 처리할 수 있느냐 없느냐 이다. </span>@RequestBody는 주로 JSON이나 XML 같은 요청 본문만을 처리하며, multipart/form-data는 처리할 수 없다.</p>
+<p> </p>
+<p> </p>
+<p>계속 추가될 예정입니다</p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

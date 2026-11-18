@@ -1,0 +1,227 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 레벨: G2알고리즘: DFS 풀이시간: 30분힌트 참조 유무: 무 https://www.acmicpc.net/problem/10026 1 번째 시도 할 일 배열 초기화 적록색맹x 일때 dfs 적록색맹o 일때 dfs 인접해있는 요소를 비교하는 문제일 때는 방향 설정 배열을 쓰는 것이"><title>[백준 10026] 적록색약 / 자바 / 그래프 순회(dfs) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 10026] 적록색약 / 자바 / 그래프 순회(dfs) — 아무튼, 쓰기"><meta property="og:description" content="문제 레벨: G2알고리즘: DFS 풀이시간: 30분힌트 참조 유무: 무 https://www.acmicpc.net/problem/10026 1 번째 시도 할 일 배열 초기화 적록색맹x 일때 dfs 적록색맹o 일때 dfs 인접해있는 요소를 비교하는 문제일 때는 방향 설정 배열을 쓰는 것이"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-100"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-100"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-05-05T10:29:27.000Z"><meta property="article:modified_time" content="2024-05-05T10:29:27.000Z"><meta property="article:section" content="알고리즘/DFS"><meta property="og:image" content="https://sunwon12.github.io/media/b6fe7d963da7f89d6fc2620b.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 10026] 적록색약 / 자바 / 그래프 순회(dfs)","description":"문제 레벨: G2알고리즘: DFS 풀이시간: 30분힌트 참조 유무: 무 https://www.acmicpc.net/problem/10026 1 번째 시도 할 일 배열 초기화 적록색맹x 일때 dfs 적록색맹o 일때 dfs 인접해있는 요소를 비교하는 문제일 때는 방향 설정 배열을 쓰는 것이","datePublished":"2024-05-05T10:29:27.000Z","dateModified":"2024-05-05T10:29:27.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-100","inLanguage":"ko","image":["https://sunwon12.github.io/media/b6fe7d963da7f89d6fc2620b.png"],"articleSection":"알고리즘/DFS"}</script></head><body><div id="root"><article><p>알고리즘/DFS</p><h1>[백준 10026] 적록색약 / 자바 / 그래프 순회(dfs)</h1><p>정순원 · <time datetime="2024-05-05T10:29:27.000Z">2024-05-05</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<p><b>레벨: G2<br />알고리즘: DFS </b><br /><b>풀이시간:  30분<br />힌트 참조 유무: 무</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/10026" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/10026</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/b6fe7d963da7f89d6fc2620b.png" loading="lazy" width="1044" height="1103" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<ul>
+<li>할 일 
+<ul>
+<li>배열 초기화</li>
+<li>적록색맹x 일때 dfs</li>
+<li>적록색맹o 일때 dfs</li>
+</ul>
+</li>
+<li>인접해있는 요소를 비교하는 문제일 때는 <b>방향 설정 배열</b>을 쓰는 것이 <b>Point!</b>
+<ul>
+<li>
+<pre id="code_1724743703500"><code> static int[] x = {1,0,0,-1};
+ static int[] y = {0,1,-1,0};</code></pre>
+<b><br /></b></li>
+</ul>
+</li>
+<li>dfs함수의 for문과 main함수에서 for문을 짤 때 헷갈릴 수도 있다.
+<ul>
+<li>dfs함수는 <b>동,서,남,북 방향</b>으로 주어진 글자랑 같은 게 무엇인지 찾는 것이고 </li>
+<li>main함수의 for문은 전체배열을 <b>순서대로</b> 순회하는 것이다 </li>
+</ul>
+</li>
+<li>문제가 카드의 경우의 수를 구하는 경우라면 main함수의 for문은 없을 것이다. dfs 함수내에만 존재할 것이다.
+<ul>
+<li>dfs함수에서 전체 배열을 순서대로 순회하기 때문에 main함수에서 전체배열을 순서대로 순회할 필요가 없기 때문에.</li>
+</ul>
+</li>
+</ul>
+<p> </p>
+<p><b>전체코드</b></p>
+<pre id="code_1714368963364" class="java"><code>import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+
+public class Main {
+
+    static int[] x = {1, 0, 0, -1};
+    static int[] y = {0, 1, -1, 0};
+
+    static String[][] arr;
+    static int yesRGB;
+    static int noRGB;
+    static boolean[][] visited;
+    static boolean[][] visited2;
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        int N = Integer.parseInt(br.readLine());
+
+        //visted1,2 초기화
+        visited = new boolean[N][N];
+        visited2 = new boolean[N][N];
+
+        //배열 초기화
+        arr = new String[N][N];
+        for (int i = 0; i &lt; N; i++) {
+            String[] s = br.readLine().split("");
+            for (int j = 0; j &lt; N; j++) {
+                arr[i][j] = s[j];
+            }
+        }
+
+        //적록색맹 아닐 때 dfs
+        for (int i = 0; i &lt; N; i++) {
+            for (int j = 0; j &lt; N; j++) {
+                if (!visited[i][j]) {
+                    dfsA(i, j, arr[i][j]);
+                    yesRGB++;
+                }
+            }
+        }
+
+        //적록색맹일 때 dfs
+        for (int i = 0; i &lt; N; i++) {
+            for (int j = 0; j &lt; N; j++) {
+                if (!visited2[i][j]) {
+                    dfsB(i, j, arr[i][j]);
+                    noRGB++;
+                }
+            }
+        }
+
+        System.out.println(yesRGB+ " " + noRGB);
+    }
+
+    private static void dfsA(int i, int j, String s) {
+        visited[i][j] = true;
+
+        for (int k = 0; k &lt; 4; k++) {
+            int nextx = j + x[k];
+            int nexty = i + y[k];
+            if (nexty &gt;= 0 &amp;&amp; nexty &lt; arr.length &amp;&amp; nextx &gt;= 0 &amp;&amp; nextx &lt; arr.length) {
+                if (!visited[nexty][nextx] &amp;&amp; s.equals(arr[nexty][nextx])) {
+                    dfsA(nexty, nextx, arr[nexty][nextx]);
+                }
+            }
+        }
+    }
+
+    private static void dfsB(int i, int j, String s) {
+        visited2[i][j] = true;
+
+        for (int k = 0; k &lt; 4; k++) {
+            int nextx = j + x[k];
+            int nexty = i + y[k];
+            if (nexty &gt;= 0 &amp;&amp; nexty &lt; arr.length &amp;&amp; nextx &gt;= 0 &amp;&amp; nextx &lt; arr.length) {
+                if (!visited2[nexty][nextx]) {
+                    if(s.equals("R") || s.equals("G")) {
+                        if(arr[nexty][nextx].equals("R") || arr[nexty][nextx].equals("G")) {
+                            dfsB(nexty, nextx, arr[nexty][nextx]);
+                        }
+                    }
+                    else {
+                        if(s.equals(arr[nexty][nextx])) {
+                            dfsB(nexty, nextx, arr[nexty][nextx]);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/226c31ec28b964d844ab3360.png" loading="lazy" width="887" height="80" /></span></figure>
+<p></p>
+<h3> </h3>
+<h3><span><b>다른 사람 코드  </b></span></h3>
+<p> </p>
+<p>다른 사람은 나와 같이 두 개의 dfs를 만들지 않고  R을 G로 바꾼 배열 하나, 정상적인 배열 하나를 만들어 dfs 하나로 사용했다.</p>
+<pre id="code_1714903973662" class="java"><code>import java.io.BufferedReader;
+import java.io.FileInputStream;
+import java.io.InputStreamReader;
+
+public class Main {
+
+    static int N;
+    static char[][] normalMap;
+    static char[][] abnormalMap;
+    static int normal;
+    static int abnormal;
+
+    static int[][] delta = { { -1, 0 }, { 0, 1 }, { 1, 0 }, { 0, -1 } };
+
+    public static void main(String[] args) throws Exception {
+        //System.setIn(new FileInputStream("적록색약_10026.txt"));
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+
+        N = Integer.parseInt(br.readLine());
+        normalMap = new char[N][N];
+        abnormalMap = new char[N][N];
+        String line;
+        for (int i = 0; i &lt; N; ++i) {
+            line = br.readLine();
+            for (int j = 0; j &lt; N; ++j) {
+                normalMap[i][j] = line.charAt(j);
+            }
+        }
+
+        for (int i = 0; i &lt; N; ++i) {
+            for (int j = 0; j &lt; N; ++j) {
+                if (normalMap[i][j] == 'R') {
+                    abnormalMap[i][j] = 'G';
+                } else
+                    abnormalMap[i][j] = normalMap[i][j];
+            }
+        }
+
+        for (int i = 0; i &lt; N; ++i) {
+            for (int j = 0; j &lt; N; ++j) {
+                if (normalMap[i][j] != 'X') {
+                    dfs(i, j, normalMap);
+                    ++normal;
+                }
+            }
+        }
+
+        for (int i = 0; i &lt; N; ++i) {
+            for (int j = 0; j &lt; N; ++j) {
+                if (abnormalMap[i][j] != 'X') {
+                    dfs(i, j, abnormalMap);
+                    ++abnormal;
+                }
+            }
+        }
+
+        System.out.print(normal + " " + abnormal);
+    }
+
+    private static void dfs(int r, int c, char[][] map) {
+        char now = map[r][c];
+        map[r][c] = 'X';
+
+        for (int i = 0; i &lt; 4; ++i) {
+            int nr = r + delta[i][0];
+            int nc = c + delta[i][1];
+            if (nr &lt; 0 || nr &gt; N - 1 || nc &lt; 0 || nc &gt; N - 1 || map[nr][nc] == 'X' || now != map[nr][nc]) {
+                continue;
+            }
+            dfs(nr, nc, map);
+        }
+    }
+
+}</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

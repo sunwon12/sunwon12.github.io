@@ -1,0 +1,83 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 레벨: G4알고리즘: 백트래킹풀이시간: 30분힌트 참조 유무: 무 https://www.acmicpc.net/problem/1987 1 번째 시도 백트래킹 기본적인 문제굳이 설명을 적지 않겠다. import java.io.BufferedReader; import java.io.IO"><title>[백준 1987] 알파벳 / 자바 / 백트래킹 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 1987] 알파벳 / 자바 / 백트래킹 — 아무튼, 쓰기"><meta property="og:description" content="문제 레벨: G4알고리즘: 백트래킹풀이시간: 30분힌트 참조 유무: 무 https://www.acmicpc.net/problem/1987 1 번째 시도 백트래킹 기본적인 문제굳이 설명을 적지 않겠다. import java.io.BufferedReader; import java.io.IO"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-145"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-145"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-06-19T13:39:39.000Z"><meta property="article:modified_time" content="2024-06-19T13:39:39.000Z"><meta property="article:section" content="알고리즘/DFS"><meta property="og:image" content="https://sunwon12.github.io/media/5ffdced7ff601fe577a55668.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 1987] 알파벳 / 자바 / 백트래킹","description":"문제 레벨: G4알고리즘: 백트래킹풀이시간: 30분힌트 참조 유무: 무 https://www.acmicpc.net/problem/1987 1 번째 시도 백트래킹 기본적인 문제굳이 설명을 적지 않겠다. import java.io.BufferedReader; import java.io.IO","datePublished":"2024-06-19T13:39:39.000Z","dateModified":"2024-06-19T13:39:39.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-145","inLanguage":"ko","image":["https://sunwon12.github.io/media/5ffdced7ff601fe577a55668.png"],"articleSection":"알고리즘/DFS"}</script></head><body><div id="root"><article><p>알고리즘/DFS</p><h1>[백준 1987] 알파벳 / 자바 / 백트래킹</h1><p>정순원 · <time datetime="2024-06-19T13:39:39.000Z">2024-06-19</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<p><b>레벨: G4<br />알고리즘: 백트래킹</b><br /><b>풀이시간: 30분<br />힌트 참조 유무: 무</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/1987" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/1987</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/5ffdced7ff601fe577a55668.png" loading="lazy" width="869" height="850" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<p><b>백트래킹 기본적인 문제<br />굳이 설명을 적지 않겠다.</b><b></b></p>
+<pre id="code_1714368963364" class="java"><code>import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.Arrays;
+
+public class Main {
+
+    static int ans = Integer.MIN_VALUE;
+    static boolean[][] visited;
+    static int[] dx = {1,0,0,-1};
+    static int[] dy = {0,1,-1,0};
+    static int R,C;
+    static String[][] arr;
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+
+        String[] s = br.readLine().split(" ");
+         R = Integer.parseInt(s[0]);
+         C = Integer.parseInt(s[1]);
+
+        visited = new boolean[R][C];
+
+         arr = new String[R][C];
+
+        for(int i =0; i &lt;R; i++) {
+            String[] s1 = br.readLine().split("");
+            for(int j = 0; j &lt; C; j++) {
+                arr[i][j] = s1[j];
+            }
+        }
+        visited[0][0] = true;
+        dfs(0,0,arr[0][0], 1);
+
+        System.out.println(ans);
+    }
+
+    public static void dfs(int x, int y, String history, int cnt) {
+        ans = Math.max(Main.ans, cnt);
+
+        for(int i = 0; i &lt; 4; i++) {
+            int nx = x+ dx[i];
+            int ny = y+ dy[i];
+
+            if(nx &lt;0 || nx &gt;= C || ny &lt;0 || ny &gt;=R )
+                continue;
+            if(visited[ny][nx] || history.contains(arr[ny][nx]))
+                continue;
+
+            visited[ny][nx] = true;
+            dfs(nx,ny,history+arr[ny][nx], cnt+1);
+            visited[ny][nx] = false;
+        }
+    }
+
+}</code></pre>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

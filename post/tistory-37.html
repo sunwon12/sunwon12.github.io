@@ -1,0 +1,105 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="1. 클래스 200줄 넘기지 않기 2. 외부 클래스 바로 의존하지 않고 경계 클래스 두기 나쁜 예) Map&amp;lt;String, Sensor&amp;gt; sensors = SensorsFactory().get(); // 외부 라이브러리 Sensor s = sensors.get(sensorId)"><title>[클린코드] 5 ~ 10장 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[클린코드] 5 ~ 10장 — 아무튼, 쓰기"><meta property="og:description" content="1. 클래스 200줄 넘기지 않기 2. 외부 클래스 바로 의존하지 않고 경계 클래스 두기 나쁜 예) Map&amp;lt;String, Sensor&amp;gt; sensors = SensorsFactory().get(); // 외부 라이브러리 Sensor s = sensors.get(sensorId)"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-37"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-37"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-03-04T12:11:12.000Z"><meta property="article:modified_time" content="2024-03-04T12:11:12.000Z"><meta property="article:section" content="객체지향"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[클린코드] 5 ~ 10장","description":"1. 클래스 200줄 넘기지 않기 2. 외부 클래스 바로 의존하지 않고 경계 클래스 두기 나쁜 예) Map&lt;String, Sensor&gt; sensors = SensorsFactory().get(); // 외부 라이브러리 Sensor s = sensors.get(sensorId)","datePublished":"2024-03-04T12:11:12.000Z","dateModified":"2024-03-04T12:11:12.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-37","inLanguage":"ko","articleSection":"객체지향"}</script></head><body><div id="root"><article><p>객체지향</p><h1>[클린코드] 5 ~ 10장</h1><p>정순원 · <time datetime="2024-03-04T12:11:12.000Z">2024-03-04</time></p>            
+
+
+
+            <div class="contents_style"><h3><b>1. 클래스 200줄 넘기지 않기</b></h3>
+<p> </p>
+<h3><b>2.  외부 클래스 바로 의존하지 않고 경계 클래스 두기</b></h3>
+<p> </p>
+<p><b>나쁜 예)</b></p>
+<pre id="code_1709550951872" class="java"><code>Map&lt;String, Sensor&gt; sensors = SensorsFactory().get(); // 외부 라이브러리
+
+Sensor s = sensors.get(sensorId);</code></pre>
+<p><b>좋은 예)</b></p>
+<pre id="code_1709550931151" class="java"><code>public class Sensors {
+    private Map&lt;String, Sensor&gt; sensors = SensorsFactory().get();
+    
+    public Sensor getById(String id) {
+        return sensors.get(id);
+    }
+    
+    // 이하 생략
+}</code></pre>
+<p> </p>
+<p> </p>
+<h3><b>3. 코드에<span> </span>유연성, 유지보수성, 재사용성을 제공하는 버팀목이 바로 단위 테스트이다.</b></h3>
+<ul>
+<li>테스트 케이스가 있다면 공포는 사실상 사라진다. 테스트 커버리지가 높을수록 공포는 줄어든다.</li>
+</ul>
+<p> </p>
+<h3><b>4. 테스트 당 assert 하나</b></h3>
+<ul>
+<li>결론이 하나라 이해하기 쉽다</li>
+</ul>
+<p> </p>
+<h3><b>5. 테스트 F.I.R.S.T</b></h3>
+<ul>
+<li>빠르게 Fast</li>
+<li>독립적으로 Independent</li>
+<li>반복가능하게 Repeatable
+<ul>
+<li>어떠한 환경에서도 반복 가능해야 한다. </li>
+<li>네트워크에 연결되지 않은 노트북 환경에서도 실행할 수 있어야 한다.</li>
+<li>9월 17일과 맞는지 확인하고 아니면 오류를 던지는 함수가 있다. 만약 이 함수가 9월 17일이 아니라 다른 날 실행한다면 테스트는 실패할 것이다. 그러기 때문에 위 함수는 특정 날짜가 아닌 입력된 두 날짜가 맞는지 확인하는 함수로 만들어져야 한다. </li>
+</ul>
+</li>
+<li>자가검증하는 Self - Validating<br />
+<ul>
+<li>통과 여부를 알려고 로그 파일을 읽게 만들어서는 안된다.</li>
+<li>테스트가 스스로 성공과 실패를 판단하게 해야 한다.</li>
+</ul>
+</li>
+<li>적시에 Timely
+<ul>
+<li>테스트 코드는 적시에 작성해야 한다.실제 코드를 구현한 다음에 테스트 코드를 만들면 실제 코드를 구현하기 어렵다는 사실을 뒤늦게 발견할지도 모른다. </li>
+</ul>
+</li>
+</ul>
+<p> </p>
+<h3><b>4. SOLID</b></h3>
+<p><b>1. SRP(Single Responsibliity Principle)</b></p>
+<ul>
+<li>클래스는 하나의 역할만 맡아야 한다.</li>
+<li>클래스를 변경할 이유도 하나여야 한다.</li>
+<li>변경할 이유를 파악하려 애쓰다 보면 코드를 추상화하기도 쉬워진다.</li>
+</ul>
+<p><b>2. OCP(Open Close Principle)</b></p>
+<ul>
+<li>확장에 열려있고, 변경엔 닫혀있어야 한다.
+<ul>
+<li>즉, 새로운 기능 추가는 쉽지만, 변경의 영향은 작아야 한다.</li>
+</ul>
+</li>
+</ul>
+<p><b>3.  LSP(Liskov Substitution Principle)</b></p>
+<ul>
+<li>부모 객체를 호출하는 동작에서 자식 객체가 부모 객체를 완전히 대체할 수 있어야 한다.</li>
+</ul>
+<p><b>4. ISP(Interface Segregation Principle)</b></p>
+<ul>
+<li>필요한 인터페이스는 각각 따로 정의해서 사용해라.</li>
+<li>한 인터페이스에 너무 많은 기능을 제공하지 마라.</li>
+</ul>
+<p><b>5. DIP(Dependency Inversion Principle)</b></p>
+<ul>
+<li>추상화에 의존해야지 구체적인 것에 의존하지 마라</li>
+<li>추상클래스를 사용해라</li>
+<li>다른 클래스나 자료구조에 의존적인 코드를 짜지마라.</li>
+</ul>
+<ol>
+<li> </li>
+</ol></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

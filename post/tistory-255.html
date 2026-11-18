@@ -1,0 +1,156 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="🚫 else를 사용할 때의 단점 1. 두 가지 이상의 책임 // ❌ else를 사용하면 하나의 메서드가 성공/실패 두 가지 책임을 가짐 public void processPayment(Payment payment) { if (payment.isValid()) { // 결제 성공 처리 "><title>🚫 else 금지 이유와 개선 법 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="🚫 else 금지 이유와 개선 법 — 아무튼, 쓰기"><meta property="og:description" content="🚫 else를 사용할 때의 단점 1. 두 가지 이상의 책임 // ❌ else를 사용하면 하나의 메서드가 성공/실패 두 가지 책임을 가짐 public void processPayment(Payment payment) { if (payment.isValid()) { // 결제 성공 처리 "><link rel="canonical" href="https://sunwon12.github.io/post/tistory-255"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-255"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-11-12T11:33:21.000Z"><meta property="article:modified_time" content="2024-11-12T11:33:21.000Z"><meta property="article:section" content="객체지향"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"🚫 else 금지 이유와 개선 법","description":"🚫 else를 사용할 때의 단점 1. 두 가지 이상의 책임 // ❌ else를 사용하면 하나의 메서드가 성공/실패 두 가지 책임을 가짐 public void processPayment(Payment payment) { if (payment.isValid()) { // 결제 성공 처리 ","datePublished":"2024-11-12T11:33:21.000Z","dateModified":"2024-11-12T11:33:21.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-255","inLanguage":"ko","articleSection":"객체지향"}</script></head><body><div id="root"><article><p>객체지향</p><h1>🚫 else 금지 이유와 개선 법</h1><p>정순원 · <time datetime="2024-11-12T11:33:21.000Z">2024-11-12</time></p>            
+
+
+
+            <div class="contents_style"><h1>🚫 else를 사용할 때의 단점</h1>
+<h2>1. 두 가지 이상의 책임</h2>
+<pre class="reasonml"><code>// ❌ else를 사용하면 하나의 메서드가 성공/실패 두 가지 책임을 가짐
+public void processPayment(Payment payment) {
+    if (payment.isValid()) {
+        // 결제 성공 처리
+        payment.approve();
+        notifySuccess();
+        savePaymentHistory();
+    } else {
+        // 결제 실패 처리
+        payment.reject();
+        notifyFailure();
+        saveFailureHistory();
+    }
+}
+
+// ✅ 실패는 빠르게 리턴하고 성공 로직만 남김
+public void processPayment(Payment payment) {
+    if (!payment.isValid()) {
+        handleFailure(payment);
+        return;
+    }
+
+    // 결제 성공 처리만 담당
+    payment.approve();
+    notifySuccess();
+    savePaymentHistory();
+}
+
+</code></pre>
+<h2>2. 조건의 불명확성</h2>
+<pre class="arduino"><code>// ❌ else는 '그 외 모든 경우'를 의미해서 모호함
+public String getGradeMessage(int score) {
+    if (score &gt;= 90) {
+        return "A등급입니다";
+    } else {
+        return "A등급이 아닙니다";  // 어떤 점수가 여기로 오는지 불명확
+    }
+}
+
+// ✅ 모든 조건을 명시적으로 표현
+public String getGradeMessage(int score) {
+    if (score &gt;= 90) {
+        return "A등급입니다";
+    }
+    if (score &gt;= 80) {
+        return "B등급입니다";
+    }
+    return "C등급입니다";
+}
+
+</code></pre>
+<h2>3. 코드 추가의 위험성</h2>
+<pre class="arduino"><code>// ❌ else 블록에 코드를 추가하면 실수하기 쉬움
+public void moveCar(Car car) {
+    if (car.isMovable()) {
+        car.move();
+    } else {
+        // 나중에 여기에 코드를 추가하면서
+        // 예외처리를 깜빡하거나
+        // 잘못된 로직을 넣기 쉬움
+        car.stop();
+    }
+}
+
+// ✅ 명확한 조건으로 분리
+public void moveCar(Car car) {
+    if (!car.isMovable()) {
+        throw new IllegalStateException("자동차가 이동할 수 없는 상태입니다.");
+    }
+    car.move();
+}
+
+</code></pre>
+<hr />
+<h2>💡 개선 방법</h2>
+<h3>1. Early Return</h3>
+<pre class="arduino"><code>public void processPayment(Payment payment) {
+    if (!payment.isValid()) {
+        throw new IllegalArgumentException("유효하지 않은 결제입니다.");
+    }
+    if (!payment.hasEnoughBalance()) {
+        throw new IllegalStateException("잔액이 부족합니다.");
+    }
+    // 결제 처리 로직
+}
+
+</code></pre>
+<h3>2. 객체 분리</h3>
+<pre class="java"><code>public interface PaymentProcessor {
+    void process();
+}
+
+public class CreditCardProcessor implements PaymentProcessor {
+    @Override
+    public void process() {
+        // 신용카드 결제 처리
+    }
+}
+
+public class CashProcessor implements PaymentProcessor {
+    @Override
+    public void process() {
+        // 현금 결제 처리
+    }
+}
+
+</code></pre>
+<h3>3. Enum 활용</h3>
+<pre class="aspectj"><code>public enum OrderStatus {
+    READY {
+        @Override
+        public int calculatePrice() {
+            return 1000;
+        }
+    },
+    PROCESSING {
+        @Override
+        public int calculatePrice() {
+            return 2000;
+        }
+    };
+
+    public abstract int calculatePrice();
+}
+
+</code></pre>
+<h2>🌟 장점</h2>
+<ol>
+<li>조건문이 줄어들어 핵심 로직이 더 잘 보임</li>
+<li>새로운 상태나 조건 추가가 용이</li>
+<li>각 객체별로 독립적인 테스트 가능</li>
+<li>각 객체가 명확한 하나의 책임만 가짐</li>
+<li>새로운 요구사항 추가가 쉬움</li>
+</ol>
+<h2>🎓 결론</h2>
+<p>else와 삼항연산자를 무조건 피하라는 게 아니라, 더 나은 <b>객체지향적 해결방법</b>이 있다면 그것을 선택하라는 의미입니다. 단순한 상황에서는 사용해도 괜찮습니다! 👍</p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

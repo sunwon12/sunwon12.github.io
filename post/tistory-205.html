@@ -1,0 +1,88 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G1알고리즘: 그리드 풀이시간: 30분힌트 참조 유무: https://www.acmicpc.net/problem/1700 #문제 풀이 이 문제는 순서대로 조건에 맞게 하나 씩 콘센트를 빼고 꽂는다 하여 그리드 문제이다. 그리드는 지금까지 탐색한 것들을 토대로 풀어나간다 라"><title>[백준 1700] 멀티탭 스케줄링 / 자바 / 그리드 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 1700] 멀티탭 스케줄링 / 자바 / 그리드 — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G1알고리즘: 그리드 풀이시간: 30분힌트 참조 유무: https://www.acmicpc.net/problem/1700 #문제 풀이 이 문제는 순서대로 조건에 맞게 하나 씩 콘센트를 빼고 꽂는다 하여 그리드 문제이다. 그리드는 지금까지 탐색한 것들을 토대로 풀어나간다 라"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-205"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-205"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-08-10T04:52:28.000Z"><meta property="article:modified_time" content="2024-08-10T04:52:28.000Z"><meta property="article:section" content="알고리즘/그리디"><meta property="og:image" content="https://sunwon12.github.io/media/aa39d9bb4fded21a02aa0262.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 1700] 멀티탭 스케줄링 / 자바 / 그리드","description":"#문제 레벨: G1알고리즘: 그리드 풀이시간: 30분힌트 참조 유무: https://www.acmicpc.net/problem/1700 #문제 풀이 이 문제는 순서대로 조건에 맞게 하나 씩 콘센트를 빼고 꽂는다 하여 그리드 문제이다. 그리드는 지금까지 탐색한 것들을 토대로 풀어나간다 라","datePublished":"2024-08-10T04:52:28.000Z","dateModified":"2024-08-10T04:52:28.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-205","inLanguage":"ko","image":["https://sunwon12.github.io/media/aa39d9bb4fded21a02aa0262.png"],"articleSection":"알고리즘/그리디"}</script></head><body><div id="root"><article><p>알고리즘/그리디</p><h1>[백준 1700] 멀티탭 스케줄링 / 자바 / 그리드</h1><p>정순원 · <time datetime="2024-08-10T04:52:28.000Z">2024-08-10</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G1<br />알고리즘: 그리드 </b><br /><b>풀이시간: 30분<br />힌트 참조 유무:</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/1700" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/1700</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/aa39d9bb4fded21a02aa0262.png" loading="lazy" width="1041" height="1039" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>    </b></span></h2>
+<p>이 문제는 순서대로 조건에 맞게 하나 씩 콘센트를 빼고 꽂는다 하여 그리드 문제이다. <b>그리드는 지금까지 탐색한 것들을 토대로 풀어나간다 라는 생각이 있어서 이 방식도 그리드인줄 몰랐다</b>. 그래서 이 방식이 뭐냐? 꽂을려는 콘센트가 이미 꽂혀있는 경우는 skip하고 구멍이 넉넉한 경우에도 꽂아주고 skip한다. 신경써줘야 할 부분은 구멍이 다 꽂혀있을 경우인데 콘센트를 뽑을지는 가장 뒤늦게 다시 나오는 콘센트를 뽑는 거다. 그러기 위해서는 앞이 아닌 뒤를 탐색해야 한다. </p>
+<p>이번 문제를 통해서 <b>그리드 개념</b>을 다시 세웠다. 현재까지 탐색한 것을 토대로 답을 도출해내는 것이 아니라, <b>현재에서 번복하지 않을 최적의 답을 구하는 것이 그리드이다.</b></p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<p> </p>
+<pre id="code_1723265060718" class="java"><code>import java.io.*;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        
+        int N = Integer.parseInt(st.nextToken()); // 멀티탭 구멍의 개수
+        int K = Integer.parseInt(st.nextToken()); // 전기용품의 총 사용횟수
+        
+        int[] order = new int[K];
+        st = new StringTokenizer(br.readLine());
+        for (int i = 0; i &lt; K; i++) {
+            order[i] = Integer.parseInt(st.nextToken());
+        }
+        
+        Set&lt;Integer&gt; plugged = new HashSet&lt;&gt;();
+        int result = 0;
+        
+        for (int i = 0; i &lt; K; i++) {
+            int current = order[i];
+            
+            if (plugged.contains(current)) {  //이미 꽂혀있을 때 skip
+                continue;
+            }
+            
+            if (plugged.size() &lt; N) {  //구멍이 넉넉할 때  꽂아주고 skip
+                plugged.add(current);
+            } else {
+                int toRemove = -1;
+                int farthest = -1;
+                
+                for (int plug : plugged) {  //꽂혀있는 것중에 가장 뒤늦게 나오는 걸 뽑음
+                    int next = K;  // 기본값을 K로 설정 (더 이상 사용되지 않음을 의미)
+                    for (int j = i + 1; j &lt; K; j++) {
+                        if (order[j] == plug) {
+                            next = j;
+                            break;
+                        }
+                    }
+                    
+                    if (next &gt; farthest) {
+                        farthest = next;
+                        toRemove = plug;
+                    }
+                }
+                
+                plugged.remove(toRemove);
+                plugged.add(current);
+                result++;
+            }
+        }
+        
+        System.out.println(result);
+        br.close();
+    }
+}</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

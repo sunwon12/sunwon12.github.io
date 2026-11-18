@@ -1,0 +1,127 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="BFS, DFS는 반드시 알아놔야 한다. 하드코딩으로 문제를 해결할 수 있다 하더라도 시간복잡도에서 걸러지기 마련이다. DFS (Depth-First Search) 한 가지 경우를 검증하고 아니면 돌아가는 방식이다. 스택, 재귀함수 이용 / 그래프 구조, 미로 찾기 유용 visited "><title>알고리즘 관련 단어 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="알고리즘 관련 단어 — 아무튼, 쓰기"><meta property="og:description" content="BFS, DFS는 반드시 알아놔야 한다. 하드코딩으로 문제를 해결할 수 있다 하더라도 시간복잡도에서 걸러지기 마련이다. DFS (Depth-First Search) 한 가지 경우를 검증하고 아니면 돌아가는 방식이다. 스택, 재귀함수 이용 / 그래프 구조, 미로 찾기 유용 visited "><link rel="canonical" href="https://sunwon12.github.io/post/tistory-28"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-28"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-02-20T07:25:33.000Z"><meta property="article:modified_time" content="2024-02-20T07:25:33.000Z"><meta property="article:section" content="알고리즘"><meta property="og:image" content="https://t1.daumcdn.net/cfile/tistory/21029250584C0F2413"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"알고리즘 관련 단어","description":"BFS, DFS는 반드시 알아놔야 한다. 하드코딩으로 문제를 해결할 수 있다 하더라도 시간복잡도에서 걸러지기 마련이다. DFS (Depth-First Search) 한 가지 경우를 검증하고 아니면 돌아가는 방식이다. 스택, 재귀함수 이용 / 그래프 구조, 미로 찾기 유용 visited ","datePublished":"2024-02-20T07:25:33.000Z","dateModified":"2024-02-20T07:25:33.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-28","inLanguage":"ko","image":["https://t1.daumcdn.net/cfile/tistory/21029250584C0F2413"],"articleSection":"알고리즘"}</script></head><body><div id="root"><article><p>알고리즘</p><h1>알고리즘 관련 단어</h1><p>정순원 · <time datetime="2024-02-20T07:25:33.000Z">2024-02-20</time></p>            
+
+
+
+            <div class="contents_style"><p>BFS, DFS는 반드시 알아놔야 한다.</p>
+<p>하드코딩으로 문제를 해결할 수 있다 하더라도 <b>시간복잡도</b>에서 걸러지기 마련이다.</p>
+<p> </p>
+<h2 id="dfs-depth-first-search">DFS (Depth-First Search)</h2>
+<ul>
+<li>한 가지 경우를 검증하고 아니면 돌아가는 방식이다.</li>
+<li>스택, 재귀함수 이용 / 그래프 구조, 미로 찾기 유용</li>
+<li><span>visited 리스트를 만들어서 방문한 노드를 저장한다</span></li>
+<li><span>DFS를 최단거리에서 사용하지 않는 이유</span>
+<ul>
+<li><span><span>목적지와 반대방향이더라도 끝까지 탐색하기 때문에</span></span></li>
+</ul>
+</li>
+</ul>
+<p> </p>
+<p> </p>
+<p> </p>
+<h2 id="bfs-breadth-first-search">BFS (Breadth-First Search)</h2>
+<ul>
+<li><span>visited 리스트를 만들어서 방문한 노드를 저장한다</span></li>
+<li>큐 이용 / 최단 경로 찾기 유용</li>
+<li>가중치가 없는 간선, 최단거리 문제에 이용</li>
+<li>가중치가 있는 간선에서 BFS를 쓰지 않는 이유
+<ul>
+<li><span>BFS가 Greedy한 알고리즘이 아니기 때문이다</span></li>
+</ul>
+</li>
+</ul>
+<p> </p>
+<h2>다익스트라(Dijkstra) 알고리즘</h2>
+<ul>
+<li> </li>
+</ul>
+<p> </p>
+<h2 id="bfs-breadth-first-search"><span><b>인접행렬       </b></span></h2>
+<div class="txc-textbox"> </div>
+<p> </p>
+<p><span>인행렬은 그래프의 연결 관계를 <b><span>이차원 배열</span></b>로 나타내는 방식이다. 인접 행렬을 adj[][]</span><span>라고 한다면 adj[i][j]에 대해서 다음과 같이 정의할 수 있다.</span></p>
+<p><span> </span></p>
+<div class="txc-textbox">
+<p><span><b><span>adj[i][j]</span></b><span> : 노드 i에서 노드 j로 가는 간선이 있으면 1, 아니면 0</span></span></p>
+</div>
+<p><span> </span></p>
+<p><span>cf) 만약 간선에 가중치가 있는 그래프라면 1 대신에 가중치의 값을 직접 넣어주는 방식으로 구현할 수 있다.</span></p>
+<div><span> </span></div>
+<div><span><b><span>2) 예시</span></b></span></div>
+<p><span>간단한 예시를 통해 이해해보도록 하겠습니다. 다음과 같은 그래프가 있는 경우, 이 그래프의 연결 관계를 인접 행렬로 나타낸다면 인접 행렬은 다음과 같다.</span></p>
+<p><span> </span></p>
+<p> </p>
+<p> </p>
+<p><img src="https://t1.daumcdn.net/cfile/tistory/21029250584C0F2413" width="759" height="315" loading="lazy" /></p>
+<p><span>모든 노드들 사이의 관계를 1(이어져있다), 0(안 이어져있다)로 표시한다. 그러기 때문에 정점의 개수가<span> </span></span>n<span>이라면<span> </span></span>n*n의 크기이다.</p>
+<p><b>장점</b> </p>
+<ul>
+<li>두 정점을 연결하는 간선을 조회할 때 O(1) 시간복잡도로 가능하다.</li>
+</ul>
+<p><b><span>단점: </span></b></p>
+<ul>
+<li>메모리 공간이 낭비된다. n²</li>
+<li>그래프의<span> </span><b>모든 간선의 수</b>를 알아내려면 인접행렬 전체를 확인해야 하므로<span> </span>O(n²)의 시간이 소요된다.</li>
+</ul>
+<h2> </h2>
+<h2 id="bfs-breadth-first-search"><span><b>인접리스트      </b></span></h2>
+<p><span><span>인접 리스트는 그래프의 연결 관계를 <b>연결리스트(Linked List)</b> , </span><b><span>vector의 배열</span></b><span>(vector&lt;int&gt; adj[])로 나타내는 방식입니다. 이 때, vector&lt;int&gt;에는 노드의 번호가 직접 저장됩니다. 인접 리스트는 </span></span><span>adj[i](vector의 배열이기 때문에, adj[i]는 vector가 되겠죠?)를 다음과 같이 정의할 수 있습니다.</span></p>
+<p><b><span>예시</span></b></p>
+<p> </p>
+<p><img src="https://t1.daumcdn.net/cfile/tistory/2269874B584C17F301" width="820" height="282" loading="lazy" /></p>
+<p>장점: <span>존재하는 간선만 관리하면 되므로<span> </span></span><b>메모리 사용 측면에서 보다 효율적</b><span>이다</span></p>
+<p>단점: <b>두 정점을 연결하는 간선을 조회</b>하거나<span> </span><b>정점의 차수</b>를 알기 위해서는 정점의 인접 리스트를 탐색해야 하므로 정점의 차수만큼의 시간이 필요하다.</p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/111614e09699d37cc8805568.png" loading="lazy" width="756" height="235" /></span></figure>
+<p></p>
+<p>사진 출처: <a href="https://suyeon96.tistory.com/32" target="_blank" rel="noopener noreferrer">https://suyeon96.tistory.com/32</a></p>
+<h3> </h3>
+<h3>가중치 그래프 (weighted Graph)</h3>
+<p>연결의 강도(추가적인 정보)가 얼마나 되는지 적혀져 있는 그래프를 뜻합니다. 간선 자체가 정보가 생겼다는 의미입니다.</p>
+<p><span>ex. 서울-부산으로 가는 거리<span> </span></span></p>
+<h3> </h3>
+<h3>비가중치 그래프 (unweighted Graph):</h3>
+<p>연결의 강도가 적혀져 있지 않는 그래프를 뜻합니다.</p>
+<p>ex) 사람관계도</p>
+<p> </p>
+<h3>이분탐색</h3>
+<p>정렬되어 있는 배열에서 원하는 조건(해당 값보다 작은 수의 개수)을 찾는 것은 이분탐색 이용하기 </p>
+<p> </p>
+<p><b>이분탐색 코드</b></p>
+<pre id="code_1708335301261" class="java"><code>            int total = 0;
+
+    		int a = 36;
+             int left = 0;
+             int right = ints.size();
+				
+                while (left + 1 &lt; right) {
+                    int mid = (left + right) / 2;
+
+                    if (a &gt; ints.get(mid)) {
+                        left = mid;
+                    } else {
+                        right = mid;
+                    }
+                
+				}
+                total += left;</code></pre>
+<p><a href="https://school.programmers.co.kr/questions/66170?referer=collection-of-questions" target="_blank" rel="noopener noreferrer">https://school.programmers.co.kr/questions/66170?referer=collection-of-questions</a></p>
+<p> </p>
+<h3>백트래킹</h3>
+<p>DFS의 한종류이다. 자식노드의 탐색이 끝나면 인접 자식노드들을 탐색하기 위해 부모노드로 돌아간다고 해서 백트래킹이라고 부른다.</p>
+<p> </p>
+<p> </p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

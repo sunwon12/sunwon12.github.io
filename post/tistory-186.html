@@ -1,0 +1,109 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G4알고리즘: dfs 풀이시간: 30분힌트 참조 유무: https://www.acmicpc.net/problem/10159 #문제 풀이 그래프로 나타내면 문제풀이 하기 더 수월하다. 위 그래프는 자기보다 가벼운 노드를 나타낸 거다. 아래 그래프는 자기보다 무거운 노드를 나"><title>[백준 10159] 저울 / 자바 / dfs — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 10159] 저울 / 자바 / dfs — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G4알고리즘: dfs 풀이시간: 30분힌트 참조 유무: https://www.acmicpc.net/problem/10159 #문제 풀이 그래프로 나타내면 문제풀이 하기 더 수월하다. 위 그래프는 자기보다 가벼운 노드를 나타낸 거다. 아래 그래프는 자기보다 무거운 노드를 나"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-186"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-186"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-07-25T07:01:13.000Z"><meta property="article:modified_time" content="2024-07-25T07:01:13.000Z"><meta property="article:section" content="알고리즘/DFS"><meta property="og:image" content="https://sunwon12.github.io/media/0a16ab0a10f374f64a35f0de.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 10159] 저울 / 자바 / dfs","description":"#문제 레벨: G4알고리즘: dfs 풀이시간: 30분힌트 참조 유무: https://www.acmicpc.net/problem/10159 #문제 풀이 그래프로 나타내면 문제풀이 하기 더 수월하다. 위 그래프는 자기보다 가벼운 노드를 나타낸 거다. 아래 그래프는 자기보다 무거운 노드를 나","datePublished":"2024-07-25T07:01:13.000Z","dateModified":"2024-07-25T07:01:13.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-186","inLanguage":"ko","image":["https://sunwon12.github.io/media/0a16ab0a10f374f64a35f0de.png"],"articleSection":"알고리즘/DFS"}</script></head><body><div id="root"><article><p>알고리즘/DFS</p><h1>[백준 10159] 저울 / 자바 / dfs</h1><p>정순원 · <time datetime="2024-07-25T07:01:13.000Z">2024-07-25</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G4<br />알고리즘: dfs </b><br /><b>풀이시간: 30분<br /></b><b>힌트 참조 유무:</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/10159" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/10159</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/0a16ab0a10f374f64a35f0de.png" loading="lazy" width="1044" height="1502" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p> </p>
+<p><b>그래프로 나타내면 문제풀이 하기 더 수월하다.</b></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/c5759f50ddc1b935946b0c98.png" loading="lazy" width="693" height="740" /></span></figure>
+<p></p>
+<p>위 그래프는 자기보다 가벼운 노드를 나타낸 거다.</p>
+<p>아래 그래프는 자기보다 무거운 노드를 나타낸 거다.</p>
+<p> </p>
+<p><b>두 번의 dfs를 통해 자신보다 무거운 노드들, 가벼운 노드들을 알아내면 정답을 알 수 있다</b>.</p>
+<p> </p>
+<p>1번 노드를 예를 들어보자</p>
+<p>dfs(1,lighter)를 하면  1 -&gt; 2  -&gt; 3 -&gt; 4     =  <span>3</span>(자기자신제외)</p>
+<p><span>dfs(1,heavier)를 하면 <span> </span></span>1  -&gt; x =  <span>0</span>(자기자신제외)</p>
+<p>6(N) -  1(자기 자신) - 3 - 0 =  <span><b>2</b></span></p>
+<p> </p>
+<p> </p>
+<p> </p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1721890277160" class="java"><code>import java.util.*;
+import java.io.*;
+
+public class Main {
+    static ArrayList&lt;Integer&gt;[] heavier;
+    static ArrayList&lt;Integer&gt;[] lighter;
+    static boolean[] visited;
+    static int N;
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        N = Integer.parseInt(br.readLine());
+        int M = Integer.parseInt(br.readLine());
+
+        heavier = new ArrayList[N + 1];
+        lighter = new ArrayList[N + 1];
+        for (int i = 1; i &lt;= N; i++) {
+            heavier[i] = new ArrayList&lt;&gt;();
+            lighter[i] = new ArrayList&lt;&gt;();
+        }
+
+        for (int i = 0; i &lt; M; i++) {
+            StringTokenizer st = new StringTokenizer(br.readLine());
+            int a = Integer.parseInt(st.nextToken());
+            int b = Integer.parseInt(st.nextToken());
+            heavier[a].add(b);  //자신보다 무거운 노드 담기
+            lighter[b].add(a);   // 자신보다 가벼운 노드 담기
+        }
+
+        for (int i = 1; i &lt;= N; i++) {
+            visited = new boolean[N + 1];
+            int heavierCount = dfs(i, heavier) - 1; // 자기 자신 제외
+            
+            visited = new boolean[N + 1];
+            int lighterCount = dfs(i, lighter) - 1; // 자기 자신 제외
+            
+            System.out.println(N - 1 - heavierCount - lighterCount);
+        }
+    }
+
+    static int dfs(int node, ArrayList&lt;Integer&gt;[] graph) {
+        visited[node] = true;
+        int count = 1;
+
+        for (int next : graph[node]) {
+            if (!visited[next]) {
+                count += dfs(next, graph);
+            }
+        }
+
+        return count;
+    }
+}</code></pre>
+<p> </p>
+<hr />
+<h2><span><b>#비슷한 유형</b></span><span><b><span> </span>    </b></span></h2>
+<p><a href="https://jsw5913.tistory.com/178" target="_blank" rel="noopener noreferrer">https://jsw5913.tistory.com/178</a></p>
+<figure id="og_1721890841895"><a href="https://jsw5913.tistory.com/178" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">[백준 2458] 키 순서 / 자바 / dfs</p>
+<p class="og-desc">#문제         레벨: G4알고리즘: dfs 풀이시간: 힌트 참조 유무:https://www.acmicpc.net/problem/2458#문제 풀이        자기가 간접적으로 지목(화살표)을 당해도, 간접적으로 지목(화살표)을해도 그</p>
+<p class="og-host">jsw5913.tistory.com</p>
+</div>
+</a></figure>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

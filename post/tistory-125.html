@@ -1,0 +1,116 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 레벨: G4알고리즘: 이분탐색 풀이시간: 1시간힌트 참조 유무: 무 https://www.acmicpc.net/problem/2110 1 번째 시도 만약, 이 문제를 풀이하기 전에 이분탐색에 대해 조금이나마 헷갈리는 부분이 있다면 필자가 풀이한 숫자카드 2 문제를 한 번 보고 오시"><title>[백준] 공유기 설치 / 자바 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준] 공유기 설치 / 자바 — 아무튼, 쓰기"><meta property="og:description" content="문제 레벨: G4알고리즘: 이분탐색 풀이시간: 1시간힌트 참조 유무: 무 https://www.acmicpc.net/problem/2110 1 번째 시도 만약, 이 문제를 풀이하기 전에 이분탐색에 대해 조금이나마 헷갈리는 부분이 있다면 필자가 풀이한 숫자카드 2 문제를 한 번 보고 오시"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-125"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-125"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-05-31T08:21:14.000Z"><meta property="article:modified_time" content="2024-05-31T08:21:14.000Z"><meta property="article:section" content="알고리즘/이분탐색"><meta property="og:image" content="https://sunwon12.github.io/media/7db5aa52b2127d63277be866.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준] 공유기 설치 / 자바","description":"문제 레벨: G4알고리즘: 이분탐색 풀이시간: 1시간힌트 참조 유무: 무 https://www.acmicpc.net/problem/2110 1 번째 시도 만약, 이 문제를 풀이하기 전에 이분탐색에 대해 조금이나마 헷갈리는 부분이 있다면 필자가 풀이한 숫자카드 2 문제를 한 번 보고 오시","datePublished":"2024-05-31T08:21:14.000Z","dateModified":"2024-05-31T08:21:14.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-125","inLanguage":"ko","image":["https://sunwon12.github.io/media/7db5aa52b2127d63277be866.png"],"articleSection":"알고리즘/이분탐색"}</script></head><body><div id="root"><article><p>알고리즘/이분탐색</p><h1>[백준] 공유기 설치 / 자바</h1><p>정순원 · <time datetime="2024-05-31T08:21:14.000Z">2024-05-31</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<p><b>레벨: G4<br />알고리즘: 이분탐색 </b><br /><b>풀이시간: 1시간<br />힌트 참조 유무: 무</b></p>
+<p><a href="https://www.acmicpc.net/problem/2110" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/2110</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/7db5aa52b2127d63277be866.png" loading="lazy" width="958" height="899" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<ul>
+<li>만약, 이 문제를 풀이하기 전에 이분탐색에 대해 조금이나마 헷갈리는 부분이 있다면 필자가 풀이한 <a href="https://st-lab.tistory.com/267" rel="noopener noreferrer">숫자카드 2</a><span> </span>문제를 한 번 보고 오시는 것을 추천드린다.</li>
+<li>자카드 2 문제에서 다루었던 Upper Bound, Lower Bound 형식을 그대로 적용시키면서 최대한 코드 재사용성을 높이고자 같은 구조를 띄도록 노력하고 있다.</li>
+<li> </li>
+</ul>
+<pre id="code_1714368963364" class="java"><code>import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.IOException;
+import java.util.StringTokenizer;
+ 
+import java.util.Arrays;
+ 
+public class Main {
+	
+	public static int[] house;
+	
+	public static void main(String[] args) throws IOException {
+		
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		
+		StringTokenizer st = new StringTokenizer(br.readLine()," ");
+		
+		int N = Integer.parseInt(st.nextToken());
+		int M = Integer.parseInt(st.nextToken());
+		
+		house = new int[N];
+		
+		for(int i = 0; i &lt; N; i++) {
+			house[i] = Integer.parseInt(br.readLine());
+		}
+		
+		Arrays.sort(house);	// 이분탐색을 하기 위해선 반드시 정렬 되어있어야 한다.
+		
+		
+		int lo = 1;		// 최소 거리가 가질 수 있는 최솟값
+		int hi = house[N - 1] - house[0] + 1;	// 최소 거리가 가질 수 있는 최댓값
+		
+		while(lo &lt; hi) {	// Upper Bound 형식
+			
+			int mid = (hi + lo) / 2;
+			
+			/*
+			 * mid 거리에 대해 설치 가능한 공유기 개수가 M 개수에 못미치면
+			 * 거리를 좁혀야 하기 때문에 hi 를 줄인다.
+			 */
+			if(canInstall(mid) &lt; M) {
+				hi = mid;
+			}
+			else {
+				/**
+				 * 설치 가능한 공유기 개수가 M 개수보다 크거나 같으면
+				 * 거리를 벌리면서 최소거리가 가질 수 있는 최대 거리를
+				 * 찾아낸다.
+				 */
+				lo = mid + 1;
+			}
+		}
+		
+		/*
+		 *  Upper Bound는 탐색 값을 초과하는 첫 번째 값을 가리키므로, 
+		 *  1을 빼준 값이 조건식을 만족하는 최댓값이 된다.
+		 */
+		System.out.println(lo - 1);
+	}
+	
+	// distance에 대해 설치 가능한 공유기 개수를 찾는 메소드
+	public static int canInstall(int distance) {
+		
+		// 첫 번째 집은 무조건 설치한다고 가정
+		int count = 1;
+		int lastLocate = house[0];
+		
+		for(int i = 1; i &lt; house.length; i++) {
+			int locate = house[i];
+			
+			/*
+			 *  현재 탐색하는 집의 위치와 직전에 설치했던 집의 위치간 거리가
+			 *  최소 거리(distance)보다 크거나 같을 때 공유기 설치 개수를 늘려주고
+			 *  마지막 설치 위치를 갱신해준다. 
+			 */
+			if(locate - lastLocate &gt;= distance) {
+				count++;
+				lastLocate = locate;
+			}
+		}
+		return count;
+		
+	}
+	
+	
+}</code></pre>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

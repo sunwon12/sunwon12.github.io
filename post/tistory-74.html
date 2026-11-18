@@ -1,0 +1,117 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 이 문제 자체는 쉬웠지만 자료구조에 대해 고민을 많이 했다. Key:"><title>항해 99 19일차( 신고 결과 받기 / 프로그래머스) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="항해 99 19일차( 신고 결과 받기 / 프로그래머스) — 아무튼, 쓰기"><meta property="og:description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 이 문제 자체는 쉬웠지만 자료구조에 대해 고민을 많이 했다. Key:"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-74"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-74"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-04-16T05:37:25.000Z"><meta property="article:modified_time" content="2024-04-16T05:37:25.000Z"><meta property="article:section" content="알고리즘"><meta property="og:image" content="https://sunwon12.github.io/media/94d4861bfb881eacfe04c6fa.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"항해 99 19일차( 신고 결과 받기 / 프로그래머스)","description":"문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 이 문제 자체는 쉬웠지만 자료구조에 대해 고민을 많이 했다. Key:","datePublished":"2024-04-16T05:37:25.000Z","dateModified":"2024-04-16T05:37:25.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-74","inLanguage":"ko","image":["https://sunwon12.github.io/media/94d4861bfb881eacfe04c6fa.png"],"articleSection":"알고리즘"}</script></head><body><div id="root"><article><p>알고리즘</p><h1>항해 99 19일차( 신고 결과 받기 / 프로그래머스)</h1><p>정순원 · <time datetime="2024-04-16T05:37:25.000Z">2024-04-16</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<figure id="og_1713230059249"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/92334" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">프로그래머스</p>
+<p class="og-desc">코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요.</p>
+<p class="og-host">programmers.co.kr</p>
+</div>
+</a></figure>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/94d4861bfb881eacfe04c6fa.png" loading="lazy" width="677" height="2204" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<p>이 문제 자체는 쉬웠지만 자료구조에 대해 고민을 많이 했다.</p>
+<ul>
+<li>Key: 신고당한 사람 Value: 신고한 사람      reportMatching(HashMap)</li>
+<li>Key: 메일 받은 사람 Value: 메일 받은 횟수  lMap(LinkedHashMap)</li>
+</ul>
+<pre id="code_1713231318610" class="java"><code>import java.util.*;
+
+class Solution {
+    public Collection&lt;Integer&gt; solution(String[] id_list, String[] report, int k) {
+
+        ArrayList&lt;ArrayList&lt;String&gt;&gt; reportMatching = new ArrayList&lt;ArrayList&lt;String&gt;&gt;();
+        HashMap&lt;String, ArrayList&lt;String&gt;&gt; map = new HashMap&lt;&gt;();
+        
+        for(int i =0; i &lt; id_list.length; i++) {
+            map.put(id_list[i], new ArrayList&lt;String&gt;());
+        }
+        
+        for(int i = 0; i &lt; report.length; i++) {
+            String[] reporting = report[i].split(" ");
+            if(!map.get(reporting[1]).contains(reporting[0]))
+                map.get(reporting[1]).add(reporting[0]);
+        }
+        
+        LinkedHashMap&lt;String, Integer&gt; lMap = new LinkedHashMap&lt;String, Integer&gt;();
+        for(int i =0 ; i &lt; id_list.length; i++) {
+            lMap.put(id_list[i], 0);
+        }
+        
+       for(ArrayList&lt;String&gt; m : map.values()) {
+           if(m.size() &gt;= k) {
+               for(String ma : m) {
+                   int currentCount = lMap.get(ma); 
+                     lMap.put(ma, currentCount + 1);
+               }
+           }
+       }
+        
+        return lMap.values();
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/4ca55aaf1818dbfbcfaf94b7.png" loading="lazy" width="358" height="532" /></span></figure>
+<p></p>
+<p> </p>
+<h4><b>몰랐던 거</b></h4>
+<ul>
+<li>HashMap을 순차적으로 탐색하여 value인 ArrayList를 순회할 수 있는지?
+<ul>
+<li>forEach를 사용하여 순회</li>
+<li>map.values()</li>
+<li>map.keySet()</li>
+</ul>
+</li>
+<li>HashMap Value에 ArrayList를 초기화와 동시에 값을 어떻게 넣는지?
+<ul>
+<li>
+<pre class="java"><code> reporterInfoMap.put(reporter, new ArrayList&lt;String&gt;(){{
+                  add(reported);
+              }});
+          }</code></pre>
+</li>
+<li>이중 중괄호로 초기화와 동시에 값을 넣을 수 있다.</li>
+<li>메모리 누수가 발생할 수도 있어 안티패턴으로 취급</li>
+<li>대신, new ArrayList&lt;&gt;(Arrays.asList(1,2,3))를 사용 
+<ul>
+<li>추가로 말하자면 int[]은 바로 List로 바꿀 수 없습니다. 더 자세할 설명은 이전글을 봐주세요.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>순서가 있는 HashMap
+<ul>
+<li>LinkedHashMap</li>
+</ul>
+</li>
+<li>Set이 무엇인가?
+<ul>
+<li>Set: 중복처리 자료구조</li>
+</ul>
+</li>
+<li>Iteraor이 무엇인가?
+<ul>
+<li>Iterator는 컬렉션 프레임워크에 대한 인터페이스</li>
+</ul>
+</li>
+</ul>
+<p> </p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

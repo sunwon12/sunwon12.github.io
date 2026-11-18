@@ -1,0 +1,92 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 레벨: Lv3알고리즘: 다익스트라 알고리즘 풀이시간: 1시간힌트 참조 유무: 유 1 번째 시도 [알고리즘 설명] 다익스트라 알고리즘으로 S를 기준으로, A를 기준으로, B를 기준으로 각각의 노드의 최소거리르 구해야 한다. 그리하여 출발점 -&amp;gt; A,B가 찢어지는 노드 -&amp;gt;"><title>[프로그래머스 LV3] 스킬 체크 / 자바 / 다익스트라 알고리즘 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[프로그래머스 LV3] 스킬 체크 / 자바 / 다익스트라 알고리즘 — 아무튼, 쓰기"><meta property="og:description" content="문제 레벨: Lv3알고리즘: 다익스트라 알고리즘 풀이시간: 1시간힌트 참조 유무: 유 1 번째 시도 [알고리즘 설명] 다익스트라 알고리즘으로 S를 기준으로, A를 기준으로, B를 기준으로 각각의 노드의 최소거리르 구해야 한다. 그리하여 출발점 -&amp;gt; A,B가 찢어지는 노드 -&amp;gt;"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-154"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-154"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-07-02T08:47:35.000Z"><meta property="article:modified_time" content="2024-07-02T08:47:35.000Z"><meta property="article:section" content="알고리즘/다익스트라"><meta property="og:image" content="https://sunwon12.github.io/media/7c1d3bdd8bb71007a3ae2c93.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[프로그래머스 LV3] 스킬 체크 / 자바 / 다익스트라 알고리즘","description":"문제 레벨: Lv3알고리즘: 다익스트라 알고리즘 풀이시간: 1시간힌트 참조 유무: 유 1 번째 시도 [알고리즘 설명] 다익스트라 알고리즘으로 S를 기준으로, A를 기준으로, B를 기준으로 각각의 노드의 최소거리르 구해야 한다. 그리하여 출발점 -&gt; A,B가 찢어지는 노드 -&gt;","datePublished":"2024-07-02T08:47:35.000Z","dateModified":"2024-07-02T08:47:35.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-154","inLanguage":"ko","image":["https://sunwon12.github.io/media/7c1d3bdd8bb71007a3ae2c93.png"],"articleSection":"알고리즘/다익스트라"}</script></head><body><div id="root"><article><p>알고리즘/다익스트라</p><h1>[프로그래머스 LV3] 스킬 체크 / 자바 / 다익스트라 알고리즘</h1><p>정순원 · <time datetime="2024-07-02T08:47:35.000Z">2024-07-02</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<p><b>레벨: Lv3<br />알고리즘: 다익스트라 알고리즘 </b><br /><b>풀이시간: 1시간<br />힌트 참조 유무: 유</b><b></b></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/7c1d3bdd8bb71007a3ae2c93.png" loading="lazy" width="770" height="4408" /></span></figure>
+<p></p>
+<p><br /><br /></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<p><b>[알고리즘 설명]</b></p>
+<p>다익스트라 알고리즘으로 S를 기준으로, A를 기준으로, B를 기준으로 각각의 노드의 최소거리르 구해야 한다.</p>
+<p>그리하여</p>
+<p>출발점 -&gt; A,B가 찢어지는 노드 -&gt; 찢어지고 A가 가는 거리, 찢어지고 B가 가는 거리</p>
+<p>출발점 -&gt; A가 가는 거리 + 출발점 -&gt; B가 가는 거리 </p>
+<p>두 가지 경우를 다 고려할 수 있다. </p>
+<p> </p>
+<pre id="code_1719909162901" class="java"><code>import java.util.*;
+
+class Solution {
+    public int solution(int n, int s, int a, int b, int[][] fares) {
+        List&lt;List&lt;int[]&gt;&gt; graph = new ArrayList&lt;&gt;();
+        for (int i = 0; i &lt;= n; i++) {
+            graph.add(new ArrayList&lt;&gt;());
+        }
+        
+        for (int[] fare : fares) {
+            int u = fare[0];
+            int v = fare[1];
+            int w = fare[2];
+            graph.get(u).add(new int[]{v, w});
+            graph.get(v).add(new int[]{u, w});
+        }
+        
+        int[] distFromS = dijkstra(s, n, graph);
+        int[] distFromA = dijkstra(a, n, graph);
+        int[] distFromB = dijkstra(b, n, graph);
+        
+        int minFare = Integer.MAX_VALUE;
+        for (int k = 1; k &lt;= n; k++) {
+            if (distFromS[k] != Integer.MAX_VALUE &amp;&amp; distFromA[k] != Integer.MAX_VALUE &amp;&amp; distFromB[k] != Integer.MAX_VALUE) {
+                int fare = distFromS[k] + distFromA[k] + distFromB[k];
+                minFare = Math.min(minFare, fare);
+            }
+        }
+        
+        return minFare;
+    }
+    
+    private int[] dijkstra(int start, int n, List&lt;List&lt;int[]&gt;&gt; graph) {
+        int[] dist = new int[n + 1];
+        Arrays.fill(dist, Integer.MAX_VALUE);
+        dist[start] = 0;
+        PriorityQueue&lt;int[]&gt; pq = new PriorityQueue&lt;&gt;(Comparator.comparingInt(a -&gt; a[1]));
+        pq.add(new int[]{start, 0});
+        
+        while (!pq.isEmpty()) {
+            int[] current = pq.poll();
+            int u = current[0];
+            int currentDist = current[1];
+            
+            if (currentDist &gt; dist[u]) continue;
+            
+            for (int[] neighbor : graph.get(u)) {
+                int v = neighbor[0];
+                int weight = neighbor[1];
+                if (dist[u] + weight &lt; dist[v]) {
+                    dist[v] = dist[u] + weight;
+                    pq.add(new int[]{v, dist[v]});
+                }
+            }
+        }
+        
+        return dist;
+    }
+   
+}</code></pre>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

@@ -1,0 +1,94 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 레벨: G4알고리즘: 그리디 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/1744 1 번째 시도 [아이디어] 정렬된 마이너스 배열 정렬된 플러스 배열 마이너스 x 마이너스 후 정답에 더하기 플러스 x 플러스 후 정답에 더하기 + 예"><title>[백준 1744] 수 묶기 / 자바 / 그리디 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 1744] 수 묶기 / 자바 / 그리디 — 아무튼, 쓰기"><meta property="og:description" content="문제 레벨: G4알고리즘: 그리디 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/1744 1 번째 시도 [아이디어] 정렬된 마이너스 배열 정렬된 플러스 배열 마이너스 x 마이너스 후 정답에 더하기 플러스 x 플러스 후 정답에 더하기 + 예"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-149"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-149"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-06-22T14:37:18.000Z"><meta property="article:modified_time" content="2024-06-22T14:37:18.000Z"><meta property="article:section" content="알고리즘/그리디"><meta property="og:image" content="https://sunwon12.github.io/media/2b7d69f189d3e7c6f7086036.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 1744] 수 묶기 / 자바 / 그리디","description":"문제 레벨: G4알고리즘: 그리디 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/1744 1 번째 시도 [아이디어] 정렬된 마이너스 배열 정렬된 플러스 배열 마이너스 x 마이너스 후 정답에 더하기 플러스 x 플러스 후 정답에 더하기 + 예","datePublished":"2024-06-22T14:37:18.000Z","dateModified":"2024-06-22T14:37:18.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-149","inLanguage":"ko","image":["https://sunwon12.github.io/media/2b7d69f189d3e7c6f7086036.png"],"articleSection":"알고리즘/그리디"}</script></head><body><div id="root"><article><p>알고리즘/그리디</p><h1>[백준 1744] 수 묶기 / 자바 / 그리디</h1><p>정순원 · <time datetime="2024-06-22T14:37:18.000Z">2024-06-22</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<p><b>레벨: G4<br />알고리즘: 그리디 </b><br /><b>풀이시간: 1시간<br />힌트 참조 유무: 유</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/1744" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/1744</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/2b7d69f189d3e7c6f7086036.png" loading="lazy" width="862" height="823" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<h4><b>[아이디어]</b></h4>
+<p>정렬된 마이너스 배열</p>
+<p>정렬된 플러스 배열</p>
+<p>마이너스 x 마이너스 후 정답에 더하기</p>
+<p>플러스 x 플러스 후 정답에 더하기</p>
+<p>+ 예외생각) 1x1보다는 +1+1이 더 높으니 현재 숫자가 1일때는 다음 숫자가 1인지 검사하기</p>
+<pre id="code_1714368963364" class="java"><code>import java.io.*;
+import java.util.*;
+
+
+public class Main {
+    static int N;
+    //양수 관련 값 저장, 내림차순 정렬
+    static PriorityQueue&lt;Integer&gt; plus = new PriorityQueue&lt;&gt;(Comparator.reverseOrder());
+    //음수 관련 값 저장, 오름차순 정렬
+    static PriorityQueue&lt;Integer&gt; minus = new PriorityQueue&lt;&gt;();
+    public static void main(String[] args) throws IOException{
+        //입력값 처리하는 BufferedReader
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        //결과값 출력하는 BufferedWriter
+        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
+        N = Integer.parseInt(br.readLine());
+        //N개의 입력값 양수와 음수로 나뉘어 저장
+        for(int i=0;i&lt;N;i++){
+            int num = Integer.parseInt(br.readLine());
+            if(num &lt;= 0)
+                minus.add(num);
+            else
+                plus.add(num);
+        }
+        int answer = 0;
+        //음수일 때 최대값 구하기
+        while(!minus.isEmpty()){
+            int cur = minus.poll();
+            if(minus.isEmpty()){	//마지막 하나 남은 값일 때 더하기
+                answer += cur;
+                break;
+            }
+            //다음 남은 값이 0일 때
+            if(minus.peek() == 0)
+                minus.poll();
+            //작은 값 × 작은 값
+            else
+                answer += cur * minus.poll();
+        }
+        //양수일 때 최대값 구하기
+        while(!plus.isEmpty()){
+            int cur = plus.poll();
+            //마지막 하나 남은 값일 때 더하기
+            if(plus.isEmpty()){
+                answer += cur;
+                break;
+            }
+            //값이 1일 때 더하기.
+            if(cur == 1)
+                answer += 1;
+            //다음 묶을 쌍이 1일 때에도 더하기
+            else if(plus.peek() == 1)
+                answer += cur + plus.poll();
+            //큰 값 × 큰 값
+            else
+                answer += cur * plus.poll();
+        }
+        bw.write(answer + "");	//최대합 BufferedWriter 저장
+        bw.flush();		//결과 출력
+        bw.close();
+        br.close();
+    }
+}</code></pre>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

@@ -1,0 +1,123 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G3알고리즘: dp풀이시간: 1시간힌트 참조 유무: https://www.acmicpc.net/problem/1937 #문제 풀이 위 문제를 순수 dfs 코드로 풀면 O(n x n x n x n)입니다. 값을 대입해보면 500 x 500 x 500 x 500 = 625억입"><title>[백준 1937] 욕심쟁이 판다 / 자바 /dp — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 1937] 욕심쟁이 판다 / 자바 /dp — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G3알고리즘: dp풀이시간: 1시간힌트 참조 유무: https://www.acmicpc.net/problem/1937 #문제 풀이 위 문제를 순수 dfs 코드로 풀면 O(n x n x n x n)입니다. 값을 대입해보면 500 x 500 x 500 x 500 = 625억입"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-167"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-167"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-07-10T09:19:54.000Z"><meta property="article:modified_time" content="2024-07-10T09:19:54.000Z"><meta property="article:section" content="알고리즘/DP"><meta property="og:image" content="https://sunwon12.github.io/media/2c3a6f519ac2dcd876695876.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 1937] 욕심쟁이 판다 / 자바 /dp","description":"#문제 레벨: G3알고리즘: dp풀이시간: 1시간힌트 참조 유무: https://www.acmicpc.net/problem/1937 #문제 풀이 위 문제를 순수 dfs 코드로 풀면 O(n x n x n x n)입니다. 값을 대입해보면 500 x 500 x 500 x 500 = 625억입","datePublished":"2024-07-10T09:19:54.000Z","dateModified":"2024-07-10T09:19:54.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-167","inLanguage":"ko","image":["https://sunwon12.github.io/media/2c3a6f519ac2dcd876695876.png"],"articleSection":"알고리즘/DP"}</script></head><body><div id="root"><article><p>알고리즘/DP</p><h1>[백준 1937] 욕심쟁이 판다 / 자바 /dp</h1><p>정순원 · <time datetime="2024-07-10T09:19:54.000Z">2024-07-10</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G3<br />알고리즘: dp</b><br /><b>풀이시간: 1시간<br />힌트 참조 유무:</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/1937" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/1937</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/2c3a6f519ac2dcd876695876.png" loading="lazy" width="1075" height="939" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p>위 문제를 순수 dfs 코드로 풀면 O(n x n x n x n)입니다. 값을 대입해보면 500 x 500 x 500 x 500 = 625억입니다. 시간제한은 2초이므로 2억 초과인 625억은 시간제한 초과입니다. <br /><br />특별한 규칙이 없으니 dfs임은 확실하고 시간복잡도를 줄이기 위해서 dp를 도입해야 합니다. dp를 도입한다는 것은 이미 방문한 경로는 반복해서 가지 않는 것을 의미합니다. 그럼 각 배열을 한 번씩만 방문하면 되기 때문에 시간 복잡도는 O(n x n)입니다. 이만 오천으로 넉넉히 통과할 수 있습니다. <span>(한 번씩만 방문하면 되므로 시간복잡도는 공간복잡도로 계산한 것입니다.)</span></p>
+<p><b>dp[][] 배열 채워지는 과정</b></p>
+<pre id="code_1720602961697" class="java"><code>3
+3 7 5        //입력값
+1 2 4
+6 8 2
+
+
+210
+000         //1번째 dp
+000
+
+210
+000         //2번째 dp
+000
+
+212
+000         //3번째 dp
+000
+
+212
+543         //4번째 dp
+210
+
+212
+543         //5번째 dp
+210
+
+212
+543         //6번째 dp
+210
+
+212
+543         //7번째 dp
+210
+
+212
+543         //8번째 dp
+210
+
+212
+543         //9번째 dp
+214
+
+5</code></pre>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1720601827446" class="java"><code>import java.io.*;
+import java.util.*;
+
+public class Main {
+    static int n;
+    static int[][] forest;
+    static int[][] dp;
+    static int[] dx = {-1, 1, 0, 0};
+    static int[] dy = {0, 0, -1, 1};
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        n = Integer.parseInt(br.readLine());
+        
+        forest = new int[n][n];
+        dp = new int[n][n];
+        
+        for (int i = 0; i &lt; n; i++) {
+            StringTokenizer st = new StringTokenizer(br.readLine());
+            for (int j = 0; j &lt; n; j++) {
+                forest[i][j] = Integer.parseInt(st.nextToken());
+            }
+        }
+        
+        int maxPath = 0;
+        for (int i = 0; i &lt; n; i++) {
+            for (int j = 0; j &lt; n; j++) {
+                maxPath = Math.max(maxPath, dfs(i, j));
+            }
+        }
+        
+        System.out.println(maxPath);
+    }
+    
+    static int dfs(int x, int y) {
+        if (dp[x][y] != 0) return dp[x][y];
+        
+        dp[x][y] = 1;
+        
+        for (int i = 0; i &lt; 4; i++) {
+            int nx = x + dx[i];
+            int ny = y + dy[i];
+            
+            if (nx &gt;= 0 &amp;&amp; nx &lt; n &amp;&amp; ny &gt;= 0 &amp;&amp; ny &lt; n &amp;&amp; forest[nx][ny] &gt; forest[x][y]) {
+                dp[x][y] = Math.max(dp[x][y], dfs(nx, ny) + 1);
+            }
+        }
+        
+        return dp[x][y];
+    }
+}</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

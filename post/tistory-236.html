@@ -1,0 +1,159 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G1알고리즘: 다익스트라 알고리즘풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/28707 #문제 풀이 이 문제는 다익스트라 알고리즘을 사용한다. 통상적인 다익스트라 알고리즘은 노드에 도입하여 이 문제에 대해서 어떻게 다익스트"><title>[백준 28707] 배열 정렬 / 자바 / 다익스트라 알고리즘 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 28707] 배열 정렬 / 자바 / 다익스트라 알고리즘 — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G1알고리즘: 다익스트라 알고리즘풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/28707 #문제 풀이 이 문제는 다익스트라 알고리즘을 사용한다. 통상적인 다익스트라 알고리즘은 노드에 도입하여 이 문제에 대해서 어떻게 다익스트"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-236"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-236"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-09-11T05:41:28.000Z"><meta property="article:modified_time" content="2024-09-11T05:41:28.000Z"><meta property="article:section" content="알고리즘/다익스트라"><meta property="og:image" content="https://sunwon12.github.io/media/ff1190b10c468ce6db2e3e47.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 28707] 배열 정렬 / 자바 / 다익스트라 알고리즘","description":"#문제 레벨: G1알고리즘: 다익스트라 알고리즘풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/28707 #문제 풀이 이 문제는 다익스트라 알고리즘을 사용한다. 통상적인 다익스트라 알고리즘은 노드에 도입하여 이 문제에 대해서 어떻게 다익스트","datePublished":"2024-09-11T05:41:28.000Z","dateModified":"2024-09-11T05:41:28.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-236","inLanguage":"ko","image":["https://sunwon12.github.io/media/ff1190b10c468ce6db2e3e47.png"],"articleSection":"알고리즘/다익스트라"}</script></head><body><div id="root"><article><p>알고리즘/다익스트라</p><h1>[백준 28707] 배열 정렬 / 자바 / 다익스트라 알고리즘</h1><p>정순원 · <time datetime="2024-09-11T05:41:28.000Z">2024-09-11</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G1<br />알고리즘: 다익스트라 알고리즘</b><br /><b>풀이시간: 1시간<br />힌트 참조 유무: 유</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/28707" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/28707</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/ff1190b10c468ce6db2e3e47.png" loading="lazy" width="1046" height="1629" /></span></figure>
+<p></p>
+<p> </p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p>이 문제는 <b><span>다익스트라 알고리즘</span></b>을 사용한다. 통상적인 다익스트라 알고리즘은 노드에 도입하여 이 문제에 대해서 어떻게 다익스트라 알고리즘을 이용할지 가늠이 안 갈 수도있다. </p>
+<p><b>다익스트라 알고리즘을 적용할 때 노드가 아니라 상태A -&gt; 상태 B로 갈 때 최소 비용이라고 생각하면 이해하기 편할 거다.</b> 만약 예제2번을 들어 설명하자면,</p>
+<p>1313 - &gt; 1133 로 갈 때의 최소비용을 저장하는 것이다. </p>
+<p>다익스트라 알고리즘을 사용할 수 있는데 또 다른 이유가 있다. 당연한 이야기지만, 우리는 정렬된 정답 배열을 알고있다. 만약 1313이 시작이라면 1133이 정답 배열일테고  1432라면 1234가 정답 배열이다. </p>
+<p>우린 1432라는 노드에서 1234라는 노드까지의 최소 비용을 구하면 되는 것이다. </p>
+<p> </p>
+<p><b>[HashMap 사용]<br /></b><b>일반적인 다익스트라 알고리즘</b>은 노드문제여서 노드번호에 따른 <b>배열</b>에 최소 비용을 저장해뒀으면 됐지만, 우린 숫자에 상태이다. 1313 , 1133,1331.... 등 이 상태를 배열에 어떻게 저장해야 할까?<b> 우린</b> <b><span>HashMap</span>을 사용</b>해 상태(Key) 비용(Value)를 저장할 것이다.</p>
+<p><b>[십진법으로 숫자 표현]<br /></b>여러 숫자를 배열그대로 사용한다면 숫자비교 혹은 저장하기 힘들 것이다. 그래서 우린 숫자배열을 하나의 숫자, 즉 십진법을 이용해 사용할 것이다. </p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1726031895788" class="java"><code>import java.util.*;
+import java.io.*;
+
+public class Main {
+    // 명령어(상태 변환)를 나타내는 클래스
+    static class Command implements Comparable&lt;Command&gt; {
+        int state, cost; // state: 배열의 현재 상태, cost: 현재까지의 비용
+
+        public Command(int state, int cost) {
+            this.state = state;
+            this.cost = cost;
+        }
+
+        // 비용 기준으로 정렬하기 위한 compareTo 메서드
+        @Override
+        public int compareTo(Command o) {
+            return this.cost - o.cost;
+        }
+    }
+
+    static int N, M; // N: 배열의 크기, M: 가능한 연산의 수
+    static int[] A; // 초기 배열
+    static List&lt;int[]&gt; operations; // 가능한 연산들의 리스트
+    static final int INF = 1_000_000_000; // 무한대 값 (도달 불가능한 경우를 위함)
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
+
+        // 입력 처리
+        N = Integer.parseInt(br.readLine());
+        A = new int[N];
+        String[] input = br.readLine().split(" ");
+        for (int i = 0; i &lt; N; i++) {
+            A[i] = Integer.parseInt(input[i]) - 1; // 0-based 인덱스로 변환
+        }
+
+        M = Integer.parseInt(br.readLine());
+        operations = new ArrayList&lt;&gt;();
+        for (int i = 0; i &lt; M; i++) {
+            input = br.readLine().split(" ");
+            int l = Integer.parseInt(input[0]) - 1;
+            int r = Integer.parseInt(input[1]) - 1;
+            int c = Integer.parseInt(input[2]);
+            operations.add(new int[]{l, r, c});
+        }
+
+        // 문제 해결 및 결과 출력
+        int result = solve();
+        bw.write(result == INF ? "-1\n" : result + "\n");
+        bw.flush();
+        bw.close();
+        br.close();
+    }
+
+    // 다익스트라 알고리즘을 이용한 문제 해결
+    static int solve() {
+        int start = encodeState(A); // 시작 상태
+        int[] sortedA = Arrays.copyOf(A, N);
+        Arrays.sort(sortedA);
+        int end = encodeState(sortedA); // 목표 상태 (정렬된 상태)
+
+        PriorityQueue&lt;Command&gt; pq = new PriorityQueue&lt;&gt;(); // 우선순위 큐
+        Map&lt;Integer, Integer&gt; dist = new HashMap&lt;&gt;(); // 각 상태까지의 최소 비용
+
+        pq.offer(new Command(start, 0));
+        dist.put(start, 0);
+
+        while (!pq.isEmpty()) {
+            Command current = pq.poll();
+
+            // 목표 상태에 도달한 경우
+            if (current.state == end) {
+                return current.cost;
+            }
+
+            // 이미 더 적은 비용으로 해당 상태에 도달한 경우 스킵
+            if (dist.get(current.state) &lt; current.cost) continue;
+
+            // 모든 가능한 연산에 대해 새로운 상태 탐색
+            for (int[] op : operations) {
+                int newState = applyOperation(current.state, op[0], op[1]);
+                int newCost = current.cost + op[2];
+
+                // 새로운 상태가 처음이거나 기존보다 적은 비용으로 도달 가능한 경우
+                if (!dist.containsKey(newState) || newCost &lt; dist.get(newState)) {
+                    dist.put(newState, newCost);
+                    pq.offer(new Command(newState, newCost));
+                }
+            }
+        }
+
+        return INF; // 목표 상태에 도달할 수 없는 경우
+    }
+
+    // 배열 상태를 정수로 인코딩
+    static int encodeState(int[] state) {
+        int encoded = 0;
+        for (int i = 0; i &lt; N; i++) {
+            encoded = encoded * 10 + state[i];
+        }
+        return encoded;
+    }
+
+    // 주어진 연산을 상태에 적용
+    static int applyOperation(int state, int l, int r) {
+        int[] decodedState = new int[N];
+        // 상태를 배열로 디코딩
+        for (int i = N - 1; i &gt;= 0; i--) {
+            decodedState[i] = state % 10;
+            state /= 10;
+        }
+
+        // l과 r 위치의 원소 교환
+        int temp = decodedState[l];
+        decodedState[l] = decodedState[r];
+        decodedState[r] = temp;
+
+        // 변경된 상태를 다시 인코딩하여 반환
+        return encodeState(decodedState);
+    }
+}</code></pre>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

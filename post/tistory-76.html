@@ -1,0 +1,112 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="Set은 중복을 없애기 위해 사용한다. Set의 구현체로는 HashSet, LikedHashSet, TreeSet이 있다. HashSet: 순서x, 중복x LikedHashSet: 순서o, 중복x TreeSet: 오름차순, 중복x HashSet&amp;lt;Integer&amp;gt; intHashS"><title>Set에 대하여 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="Set에 대하여 — 아무튼, 쓰기"><meta property="og:description" content="Set은 중복을 없애기 위해 사용한다. Set의 구현체로는 HashSet, LikedHashSet, TreeSet이 있다. HashSet: 순서x, 중복x LikedHashSet: 순서o, 중복x TreeSet: 오름차순, 중복x HashSet&amp;lt;Integer&amp;gt; intHashS"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-76"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-76"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-04-16T08:09:59.000Z"><meta property="article:modified_time" content="2024-04-16T08:09:59.000Z"><meta property="article:section" content="CS/자료구조"><meta property="og:image" content="https://sunwon12.github.io/media/c8e61f4bd607a3fb1236aff3.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Set에 대하여","description":"Set은 중복을 없애기 위해 사용한다. Set의 구현체로는 HashSet, LikedHashSet, TreeSet이 있다. HashSet: 순서x, 중복x LikedHashSet: 순서o, 중복x TreeSet: 오름차순, 중복x HashSet&lt;Integer&gt; intHashS","datePublished":"2024-04-16T08:09:59.000Z","dateModified":"2024-04-16T08:09:59.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-76","inLanguage":"ko","image":["https://sunwon12.github.io/media/c8e61f4bd607a3fb1236aff3.png"],"articleSection":"CS/자료구조"}</script></head><body><div id="root"><article><p>CS/자료구조</p><h1>Set에 대하여</h1><p>정순원 · <time datetime="2024-04-16T08:09:59.000Z">2024-04-16</time></p>            
+
+
+
+            <div class="contents_style"><p>Set은 <b>중복을 없애기</b> 위해 사용한다.</p>
+<p>Set의 구현체로는 HashSet, LikedHashSet, TreeSet이 있다.</p>
+<p> </p>
+<p><b>HashSet</b>: 순서x, 중복x</p>
+<p><b>LikedHashSet</b>: 순서o, 중복x</p>
+<p><b>TreeSet</b>: 오름차순, 중복x</p>
+<pre id="code_1713254362874" class="java"><code>HashSet&lt;Integer&gt; intHashSet = new HashSet&lt;&gt;();
+LinkedHashSet&lt;Integer&gt; intLinkedHashSet = new LinkedHashSet&lt;&gt;();
+TreeSet&lt;Integer&gt; intTreeSet = new TreeSet&lt;&gt;();
+
+for (int i : new int[] { 3, 1, 8, 5, 4, 7, 2, 9, 6}) {
+	intHashSet.add(i);
+	intLinkedHashSet.add(i);
+	intTreeSet.add(i);
+}
+
+
+Set&lt;String&gt; strHashSet = new HashSet&lt;&gt;();
+Set&lt;String&gt; strLinkedHashSet = new LinkedHashSet&lt;&gt;();
+Set&lt;String&gt; strTreeSet = new TreeSet&lt;&gt;();
+
+for (String s : new String[] {
+	"Fox", "Banana", "Elephant", "Car", "Apple", "Game", "Dice"
+}) {
+	strHashSet.add(s);
+	strLinkedHashSet.add(s);
+	strTreeSet.add(s);
+}
+
+for (var s : new Set[] {strHashSet, strLinkedHashSet, strTreeSet}) {
+	System.out.println(s);
+}
+
+
+// ⭐ LinkedHashSet : 입력된 순서대로 / TreeSet : 오름차순
+// ⚠ HashSet이 정렬된 것처럼 보이지만 보장된 것이 아님
+// - Hash 방식에 의한 특정 조건에서의 정렬일 뿐</code></pre>
+<p> </p>
+<h3 id="span-style--color--salmon-set-기능-span"><span><b>Set 함수</b></span></h3>
+<ol>
+<li>삽입: Set.add(값);</li>
+<li>제거: Set.remove(값);</li>
+<li>크기: Set.size(); : Set에 크기를 반환한다.</li>
+<li>Set에 요소가 있는지 없는지 판단: Set.isEmpty();<br />(없으면 True, 있으면 False를 반환)</li>
+<li>지정한 값이 Set 안에 있는지 판단: Set.contains(값);<br />(있으면 True, 없으면 False를 반환)</li>
+</ol>
+<h2> </h2>
+<p> </p>
+<p> </p>
+<h3><b>+) Map은 Collection이 아니다.</b></h3>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/c8e61f4bd607a3fb1236aff3.png" loading="lazy" width="432" height="390" /></span></figure>
+<figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/ead31476fae048d9349a3ab4.png" loading="lazy" width="1025" height="29" /></span></figure>
+<p></p>
+<p> removeAll을 보면 파라미터를 Collection을 받는다. 그러면 Collection의 구현체인 HashMap을 파라미터로 넘겨주면 값을 기준으로 삭제하나 키를 기준으로 삭제하나 궁금했다. 그래서 직접 테스트해본 결과 실패했다. </p>
+<p>그동안 Map은 Collectino을 상속받는다 생각했다. </p>
+<p>아니다.</p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/49ddae6786de599445059f60.png" loading="lazy" width="834" height="251" /></span></figure>
+<p></p>
+<ul>
+<li>Map은 컬렉션이 아니고 컬렉션 역시 Map이 아니다.</li>
+<li>맵은 키-값 을 가지고 있고 컬렉션 처럼 키와 값들을 검색하는 메서드들을 하지만 이 것은 “엘리먼트들의 그룹”이라는 컬렉션 인터페이스의 기본 개념과 맞지 않는다.</li>
+</ul>
+<pre id="code_1713256748000" class="processing"><code>import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.TreeSet;
+
+public class Main {
+    public static void main(String[] args) {
+
+        ArrayList&lt;String&gt; strings = new ArrayList&lt;&gt;();
+        strings.add("grape");
+        strings.add("apple");
+        strings.add("banana");
+
+        LinkedHashSet&lt;String&gt; linkedHashSet = new LinkedHashSet&lt;&gt;();
+        linkedHashSet.addAll(strings);
+
+        TreeSet&lt;String&gt; treeSet = new TreeSet&lt;&gt;();
+        treeSet.addAll(strings);
+
+        System.out.println(treeSet);
+        System.out.println(linkedHashSet);
+
+        HashMap&lt;String, String&gt; map = new HashMap&lt;&gt;();
+        map.put("apple", "apple");
+
+        linkedHashSet.removeAll(map.keySet());      // map의 Key값들
+        treeSet.removeAll(map.values());			// map의 Value값들
+
+        System.out.println(treeSet);
+        System.out.println(linkedHashSet);
+    }
+}</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

@@ -1,0 +1,187 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G3알고리즘: 구현 + bfs 조금풀이시간: 2시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/20058 #문제 풀이 이 문제는 bfs문제로 분류되어있지만, 사실상 구현문제라 생각한다. 이 문제에 핵심은 격자회전시키는 식을 잘 세울 수 있"><title>[백준 20058] 마법사 상어와 파이어스톰 / 자바 / 구현 + bfs 조금 *** — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 20058] 마법사 상어와 파이어스톰 / 자바 / 구현 + bfs 조금 *** — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G3알고리즘: 구현 + bfs 조금풀이시간: 2시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/20058 #문제 풀이 이 문제는 bfs문제로 분류되어있지만, 사실상 구현문제라 생각한다. 이 문제에 핵심은 격자회전시키는 식을 잘 세울 수 있"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-189"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-189"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-07-29T06:12:33.000Z"><meta property="article:modified_time" content="2024-07-29T06:12:33.000Z"><meta property="article:section" content="알고리즘/구현"><meta property="og:image" content="https://sunwon12.github.io/media/d86495c86a073e95d7c01026.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 20058] 마법사 상어와 파이어스톰 / 자바 / 구현 + bfs 조금 ***","description":"#문제 레벨: G3알고리즘: 구현 + bfs 조금풀이시간: 2시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/20058 #문제 풀이 이 문제는 bfs문제로 분류되어있지만, 사실상 구현문제라 생각한다. 이 문제에 핵심은 격자회전시키는 식을 잘 세울 수 있","datePublished":"2024-07-29T06:12:33.000Z","dateModified":"2024-07-29T06:12:33.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-189","inLanguage":"ko","image":["https://sunwon12.github.io/media/d86495c86a073e95d7c01026.png"],"articleSection":"알고리즘/구현"}</script></head><body><div id="root"><article><p>알고리즘/구현</p><h1>[백준 20058] 마법사 상어와 파이어스톰 / 자바 / 구현 + bfs 조금 ***</h1><p>정순원 · <time datetime="2024-07-29T06:12:33.000Z">2024-07-29</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G3<br />알고리즘: 구현 + bfs 조금</b><br /><b>풀이시간: 2시간<br />힌트 참조 유무: 유 </b></p>
+<p><a href="https://www.acmicpc.net/problem/20058" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/20058</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/d86495c86a073e95d7c01026.png" loading="lazy" width="1045" height="3394" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span><span><b></b></span></h2>
+<p>이 문제는 bfs문제로 분류되어있지만, 사실상 구현문제라 생각한다. <b>이 문제에 핵심은 격자회전시키는 식을 잘 세울 수 있는지이다.</b></p>
+<p> </p>
+<p>그 방법을 바로 말하겠다. 오른쪽으로 90도 회전한다고 하면 map[i][j]가 map [j][n-1-i]가 된다. 즉, i와 j를 바꿔주고 열은 n-1에다가 바꾼 i를 빼준다. (왼쪽으로 90도 회전한다고 하면 거꾸로 돼서 map[i][j]가 map[n-1-j][i]가 된다.) 우리는 덩어리 째 회전을 시켜야 하므로 이중 <b>for문에서 i+=L 씩 증가시켜줘야 한다. </b></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/184bcc88b8d9ac9a3cd29961.png" loading="lazy" width="616" height="510" /></span></figure>
+<p></p>
+<p>위 방식을 이해하고 구현은 다르게 되어있다. 내가 설명한 바로는 빨간색 글씨가 어디로 갈지로 설명한 거고 구현은 초록색 글씨 자리에 무엇이 와서 채워지는가로 구현되어있다.(그러니 왼쪽 90도 회전으로 구현되어있다.)</p>
+<pre id="code_1722228993191" class="java"><code>   //분할 후 돌리기
+   public static int[][] divide(int L) {  
+        int[][] tmp = new int[n][n];
+        L = (int) Math.pow(2, L);
+        for (int i = 0; i &lt; n; i += L) {
+            for (int j = 0; j &lt; n; j += L) {
+                rotate(i, j, L, tmp);
+            }
+        }
+        return tmp;
+
+    }
+    
+    
+    // 돌리기 
+    public static void rotate(int x, int y, int L, int[][] tmp) {
+        for (int i = 0; i &lt; L; i++) {
+            for (int j = 0; j &lt; L; j++) {
+                tmp[x + i][y + j] = map[x + L - 1 - j][y + i];
+            }
+        }
+    }</code></pre>
+<p> </p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   <br /><br /></b></span></h2>
+<pre id="code_1722233212776" class="java"><code>import java.io.*;
+import java.util.*;
+
+public class Main {
+
+	public static int n, q;
+	public static int[][] map;
+	public static int[] dx = { -1, 1, 0, 0 };
+	public static int[] dy = { 0, 0, -1, 1 };
+	public static int land, totalIce;
+
+	public static void main(String[] args) throws IOException {
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		StringTokenizer st;
+		st = new StringTokenizer(br.readLine());
+
+		n = Integer.parseInt(st.nextToken());
+		q = Integer.parseInt(st.nextToken());
+
+		n = (int) Math.pow(2, n);
+		map = new int[n][n];
+		for (int i = 0; i &lt; n; i++) {
+			st = new StringTokenizer(br.readLine());
+			for (int j = 0; j &lt; n; j++) {
+				map[i][j] = Integer.parseInt(st.nextToken());
+			}
+		}
+
+		st = new StringTokenizer(br.readLine());
+		int[] L = new int[q];
+		for (int i = 0; i &lt; q; i++) {
+			L[i] = Integer.parseInt(st.nextToken());
+		}
+
+		for (int i = 0; i &lt; q; i++) {
+			// 파이어스톰 시전
+			map = divide(L[i]);// 회전
+			map = melt();// 얼음 녹이기
+		}
+		land = totalIce = 0;
+
+		biggest();
+		System.out.println(totalIce);
+		System.out.println(land);
+
+	}
+
+	public static int[][] divide(int L) {
+		int[][] tmp = new int[n][n];
+		L = (int) Math.pow(2, L);
+		for (int i = 0; i &lt; n; i += L) {
+			for (int j = 0; j &lt; n; j += L) {
+				rotate(i, j, L, tmp);
+			}
+		}
+		return tmp;
+
+	}
+
+	public static void rotate(int x, int y, int L, int[][] tmp) {
+		for (int i = 0; i &lt; L; i++) {
+			for (int j = 0; j &lt; L; j++) {
+				tmp[x + i][y + j] = map[x + L - 1 - j][y + i];
+			}
+		}
+	}
+
+	public static int[][] melt() {
+		int[][] tmp = new int[n][n];
+		for (int i = 0; i &lt; n; i++) {
+			tmp[i] = Arrays.copyOf(map[i], n);
+		}
+
+		for (int i = 0; i &lt; n; i++) {
+			for (int j = 0; j &lt; n; j++) {
+				int cnt = 0;
+				if (map[i][j] == 0)
+					continue;
+				for (int k = 0; k &lt; 4; k++) {
+					int nx = i + dx[k];
+					int ny = j + dy[k];
+					if (nx &gt;= 0 &amp;&amp; nx &lt; n &amp;&amp; ny &gt;= 0 &amp;&amp; ny &lt; n) {
+						if (map[nx][ny] &gt; 0) {
+							cnt++;
+						}
+					}
+				}
+				if (cnt &lt; 3)
+					tmp[i][j]--;
+			}
+		}
+		return tmp;
+	}
+
+	public static void biggest() {
+		Queue&lt;int[]&gt; q = new LinkedList&lt;&gt;();
+		boolean[][] visit = new boolean[n][n];
+
+		for (int i = 0; i &lt; n; i++) {
+			for (int j = 0; j &lt; n; j++) {
+				totalIce += map[i][j];
+				if (map[i][j] &gt; 0 &amp;&amp; !visit[i][j]) {
+					q.add(new int[] { i, j });
+					visit[i][j] = true;
+					int cnt = 1;
+
+					while (!q.isEmpty()) {
+						int[] t = q.poll();
+						int tx = t[0];
+						int ty = t[1];
+
+						for (int k = 0; k &lt; 4; k++) {
+							int nx = tx + dx[k];
+							int ny = ty + dy[k];
+							if (nx &gt;= 0 &amp;&amp; nx &lt; n &amp;&amp; ny &gt;= 0 &amp;&amp; ny &lt; n) {
+								if (map[nx][ny] &gt; 0 &amp;&amp; !visit[nx][ny]) {
+									visit[nx][ny] = true;
+									q.add(new int[] { nx, ny });
+									cnt++;
+								}
+							}
+						}
+
+					}
+					land = Math.max(land, cnt);
+				}
+			}
+		}
+	}
+}
+//출처; https://velog.io/@kimmjieun/%EB%B0%B1%EC%A4%80-20058%EB%B2%88-%EB%A7%88%EB%B2%95%EC%82%AC-%EC%83%81%EC%96%B4%EC%99%80-%ED%8C%8C%EC%9D%B4%EC%96%B4%EC%8A%A4%ED%86%B0-Java-%EC%9E%90%EB%B0%94</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

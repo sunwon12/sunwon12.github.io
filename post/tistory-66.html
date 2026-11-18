@@ -1,0 +1,306 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 사고과정 문제를 요약하자면 최소한의 피로도로 최대한 광물을 캐는 것이다. 광물 캐는"><title>항해 99 16일차 TIL( 광물캐기 / 프로그래머스) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="항해 99 16일차 TIL( 광물캐기 / 프로그래머스) — 아무튼, 쓰기"><meta property="og:description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 사고과정 문제를 요약하자면 최소한의 피로도로 최대한 광물을 캐는 것이다. 광물 캐는"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-66"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-66"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-04-13T01:45:34.000Z"><meta property="article:modified_time" content="2024-04-13T01:45:34.000Z"><meta property="article:section" content="알고리즘"><meta property="og:image" content="https://sunwon12.github.io/media/7f8cddb0219f84ce4b2f3738.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"항해 99 16일차 TIL( 광물캐기 / 프로그래머스)","description":"문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 사고과정 문제를 요약하자면 최소한의 피로도로 최대한 광물을 캐는 것이다. 광물 캐는","datePublished":"2024-04-13T01:45:34.000Z","dateModified":"2024-04-13T01:45:34.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-66","inLanguage":"ko","image":["https://sunwon12.github.io/media/7f8cddb0219f84ce4b2f3738.png"],"articleSection":"알고리즘"}</script></head><body><div id="root"><article><p>알고리즘</p><h1>항해 99 16일차 TIL( 광물캐기 / 프로그래머스)</h1><p>정순원 · <time datetime="2024-04-13T01:45:34.000Z">2024-04-13</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제    </b></span></h3>
+<figure id="og_1710825395340"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/172927" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">프로그래머스</p>
+<p class="og-desc">코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요.</p>
+<p class="og-host">programmers.co.kr</p>
+</div>
+</a></figure>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/7f8cddb0219f84ce4b2f3738.png" loading="lazy" width="734" height="561" /></span></figure>
+<p></p>
+<p> </p>
+<p><b>사고과정</b></p>
+<p>문제를 요약하자면 최소한의 피로도로 최대한 광물을 캐는 것이다.</p>
+<p>광물 캐는 규칙을 세워보겠다.</p>
+<p> </p>
+<ol>
+<li>돌은 어느 곡갱이로 캐든 피로도가 1로 똑같다. 그러므로 가장 성능이 안 좋은 곡갱이를 우선순위로 사용해야 한다.<br />돌을 캘 때는  <b>다이아몬드 &lt; 철 &lt; 돌 곡갱이로 우선순위를 돌 것</b></li>
+<li>다이아 몬드를 캘 때는 <b>돌 &lt; 철 &lt; 다이아몬드</b></li>
+<li>철을 캘 때는<b> 돌 &lt; 다이아몬드 &lt; 철</b></li>
+<li><b>하나의 곡갱이를 선택하면 무조건 연속으로 5개 캐야한다.</b></li>
+</ol>
+<p> </p>
+<h3><span><b>1번째 시도</b></span></h3>
+<ul>
+<li>끝나는 상황이 두 개로 나누어진다
+<ul>
+<li>1. 곡갱이가 부족한 상황</li>
+<li>2. 곡갱이가 딱 맞거나 충분한 상황</li>
+</ul>
+</li>
+</ul>
+<p> </p>
+<p>알고리즘 기법으로 생각해보았다. <br /><br />1. 완전탐색<br /><b>2. 그리드 </b><br /><br />완전탐색은 당연히 성공하겠지만 시간초과가 걸릴 것 같아 패스!</p>
+<p>그리드는 그 상황에서 최선을 고르는 것이다. <span>선택 당시 이후에 상황을 고려하지 않는 그리드가 맞는지 긴가 민가 했지만 다른 사람들의 아이디어에서 힌트를 얻었다.<span> </span></span>  </p>
+<p><b> 1. 곡갱이가 캘 수 있는 광물의 개수보다 주어진 광물의 개수가 클시 주어진 광물의 개수를 곡갱이 수에 맞게 삭제한다.   <br /></b><b></b><b> 2. 5그룹으로 묶고 피로도를 기준으로 내림차순으로 정렬한다<br /></b><b> 3. 첫 번째(가장 높은 피로도를 가진 그룹)를 선택한다. 가장 좋은(다이아몬드 &gt; 철 &gt; 돌) 곡갱이를 고른다.</b><br /><b> 4. 두 번째, 세 번 째 ~ .... 나머지도 마찬가지도 </b></p>
+<p>결국, 졍렬 후 현재 상황에서 가장 좋은 곡갱이를 고르는 거므로 <b>그리드 알고리즘이다.</b></p>
+<p> </p>
+<p><b>코드 </b></p>
+<pre id="code_1710840223106" class="java"><code>import java.util.*;
+
+class Solution {
+    
+    List&lt;String&gt; mlist;
+    int allN;
+    
+    public int solution(int[] picks, String[] minerals) {
+    
+        allN = picks[0] + picks[1] + picks[2];
+        
+        mlist = new ArrayList&lt;&gt;(Arrays.asList(minerals));
+        decideMineralSize();
+        
+        ArrayList&lt;int[]&gt; list = initFatiques();
+        Collections.sort(list, ((o1,o2) -&gt;  o2[3] - o1[3]));
+        
+        
+        int pInd =0;    
+        int fatigue = 0;
+
+        for(int i =0; i &lt; list.size();  i++) {
+            if(picks[pInd] != 0) {
+                if(pInd == 0) 
+                    fatigue += list.get(i)[0] + list.get(i)[1] + list.get(i)[2] ;
+                else if(pInd == 1)
+                     fatigue += 5*list.get(i)[0] + list.get(i)[1] + list.get(i)[2];
+                else if(pInd == 2)
+                     fatigue += 25*list.get(i)[0] + 5*list.get(i)[1] + list.get(i)[2];
+                picks[pInd]--;
+            }
+            if(picks[pInd] == 0)
+                pInd++;
+        }
+            return fatigue;
+        
+    }
+    
+    private void decideMineralSize() {
+        if(mlist.size() &gt; allN*5) {
+          int gap = mlist.size() - (allN*5);
+          for(int i= 0; i &lt; gap; i++) {
+            mlist.remove(mlist.size() -1 - i);
+          }
+        } 
+    }
+    private ArrayList&lt;int[]&gt; initFatiques() {
+        ArrayList&lt;int[]&gt; list = new ArrayList&lt;int[]&gt;(); 
+        int mInd = 0;
+        
+        for(int i = 0; i &lt; Math.ceil((double)mlist.size()/5); i++) {
+            int[] j = {0,0,0,0};
+            list.add(j);    
+        } //list 초기화
+        
+        for(int i = 0; i &lt; mlist.size(); i++) {
+                
+                if(mlist.get(i).equals("diamond"))
+                   list.get(mInd)[0]++; 
+                else if(mlist.get(i).equals("iron")) 
+                   list.get(mInd)[1]++; 
+                else if(mlist.get(i).equals("stone"))
+                   list.get(mInd)[2]++;
+
+                if( ((i+1)%5 == 0) || i+1 == mlist.size()) { //5개 원소 탐색 또는 끝까지 탐색했으면 미네랄 가중치 계산
+                    list.get(mInd)[3] = 25*list.get(mInd)[0] + 5*list.get(mInd)[1] + list.get(mInd)[2];
+                    mInd++;
+                }
+            
+        }
+        
+        return list;
+        
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/ecbf6ac6754aa1b0dfeea39b.png" loading="lazy" width="310" height="657" /></span></figure>
+<p></p>
+<p>pInd를 올리는 부분(곡갱이를 다른 걸로 선택)하는 부분이 잘못되어있다. 현재 코드에서는 반복문의 뒷부분에 선언되어있는데 앞부분에서 곡갱이가 1개이상 있는 곡갱이를 선태하도록 코드를 바꿔보겠다.</p>
+<p> </p>
+<p>또한 변수명이나 함수명을 의도에 맞게 바꿔보겠다.</p>
+<p> </p>
+<h3><b>2번째 시도</b></h3>
+<pre id="code_1712823952997" class="java"><code>import java.util.*;
+
+class Solution {
+    
+    List&lt;String&gt; mineralsList;
+    int totalPicks;
+    
+    public int calculateFatigue(int[] picks, String[] minerals) {
+    
+        totalPicks = picks[0] + picks[1] + picks[2];
+        
+        mineralsList = new ArrayList&lt;&gt;(Arrays.asList(minerals));
+        filterMineralsByPicks();
+        
+        ArrayList&lt;int[]&gt; mineralStats = calculateMineralStats();
+        Collections.sort(mineralStats, ((o1,o2) -&gt;  o2[3] - o1[3]));
+        
+        int pickIndex = 0;    
+        int fatigue = 0;
+        
+        for(int i = 0; i &lt; mineralStats.size();  i++) {
+            while(picks[pickIndex] == 0) {
+                pickIndex++;
+            }
+          
+            if(picks[pickIndex] != 0) {
+                if(pickIndex == 0) {
+                    fatigue += mineralStats.get(i)[0] + mineralStats.get(i)[1] + mineralStats.get(i)[2];
+                }
+                else if(pickIndex == 1){
+                    fatigue += 5 * mineralStats.get(i)[0] + mineralStats.get(i)[1] + mineralStats.get(i)[2];
+                }
+                else if(pickIndex == 2) {
+                    fatigue += 25 * mineralStats.get(i)[0] + 5 * mineralStats.get(i)[1] + mineralStats.get(i)[2];
+                }
+                picks[pickIndex]--;
+            }
+        }
+        
+        return fatigue;
+    }
+    
+    private void filterMineralsByPicks() {
+        if(mineralsList.size() &gt; totalPicks * 5) {
+            int excess = mineralsList.size() - (totalPicks * 5);
+            for(int i = 0; i &lt; excess; i++) {
+                mineralsList.remove(mineralsList.size() - 1 - i);
+            }
+        }
+    }
+    
+    private ArrayList&lt;int[]&gt; calculateMineralStats() {
+        ArrayList&lt;int[]&gt; mineralStats = new ArrayList&lt;int[]&gt;(); 
+        int mineralIndex = 0;
+        
+        for(int i = 0; i &lt; Math.ceil((double)mineralsList.size() / 5); i++) {
+            int[] stats = {0, 0, 0, 0};
+            mineralStats.add(stats);    
+        } // Initialize the list
+        
+        for(int i = 0; i &lt; mineralsList.size(); i++) {
+            if(mineralIndex &lt; mineralStats.size()) {
+                if(mineralsList.get(i).equals("diamond"))
+                    mineralStats.get(mineralIndex)[0]++; 
+                else if(mineralsList.get(i).equals("iron")) 
+                    mineralStats.get(mineralIndex)[1]++; 
+                else if(mineralsList.get(i).equals("stone"))
+                    mineralStats.get(mineralIndex)[2]++;
+                
+                if(((i + 1) % 5 == 0) || i + 1 == mineralsList.size()) { // Calculate mineral weight after every 5 elements or at the end
+                    mineralStats.get(mineralIndex)[3] = 25 * mineralStats.get(mineralIndex)[0] + 5 * mineralStats.get(mineralIndex)[1] + mineralStats.get(mineralIndex)[2];
+                    mineralIndex++;
+                }
+            }
+        }
+        
+        return mineralStats;
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/90b2368e78b6aea5b2c475e2.png" loading="lazy" width="298" height="583" /></span></figure>
+<p></p>
+<p>테스트 1번과 테스트 16번이 통과가 안됐다.</p>
+<p>                mineralsList.remove(mineralsList.size() - 1 -i);</p>
+<p>이부분이 문제가 있다.  가장 끝에 있는 광물들을 업애고 싶은 의도였는데 이코드는 항상 맨 마지막 광물을 없애는 게 아니다 수정해보겠다.</p>
+<p> </p>
+<h3><b>3번째 시도</b></h3>
+<pre id="code_1712972374595" class="java"><code>import java.util.*;
+
+class Solution {
+    
+    List&lt;String&gt; mineralsList;
+    int totalPicks;
+    
+    public int solution(int[] picks, String[] minerals) {
+    
+        totalPicks = picks[0] + picks[1] + picks[2];
+        
+        mineralsList = new ArrayList&lt;&gt;(Arrays.asList(minerals));
+        filterMineralsByPicks();
+        
+        ArrayList&lt;int[]&gt; mineralStats = calculateMineralStats();
+        Collections.sort(mineralStats, ((o1,o2) -&gt;  o2[3] - o1[3]));
+        
+        int pickIndex = 0;    
+        int fatigue = 0;
+        
+        for(int i = 0; i &lt; mineralStats.size();  i++) {
+            while(picks[pickIndex] == 0) {
+                pickIndex++;
+            }
+          
+            if(picks[pickIndex] != 0) {
+                if(pickIndex == 0) {
+                    fatigue += mineralStats.get(i)[0] + mineralStats.get(i)[1] + mineralStats.get(i)[2];
+                }
+                else if(pickIndex == 1){
+                    fatigue += 5 * mineralStats.get(i)[0] + mineralStats.get(i)[1] + mineralStats.get(i)[2];
+                }
+                else if(pickIndex == 2) {
+                    fatigue += 25 * mineralStats.get(i)[0] + 5 * mineralStats.get(i)[1] + mineralStats.get(i)[2];
+                }
+                picks[pickIndex]--;
+            }
+        }
+        
+        return fatigue;
+    }
+    
+    private void filterMineralsByPicks() {
+        if(mineralsList.size() &gt; totalPicks * 5) {
+            int excess = mineralsList.size() - (totalPicks * 5);
+            for(int i = 0; i &lt; excess; i++) {
+                mineralsList.remove(mineralsList.size() - 1);
+            }
+        }
+    }
+    
+    private ArrayList&lt;int[]&gt; calculateMineralStats() {
+        ArrayList&lt;int[]&gt; mineralStats = new ArrayList&lt;int[]&gt;(); 
+        int mineralIndex = 0;
+        
+        for(int i = 0; i &lt; Math.ceil((double)mineralsList.size() / 5); i++) {
+            int[] stats = {0, 0, 0, 0};
+            mineralStats.add(stats);    
+        } // Initialize the list
+        
+        for(int i = 0; i &lt; mineralsList.size(); i++) {
+            if(mineralIndex &lt; mineralStats.size()) {
+                if(mineralsList.get(i).equals("diamond"))
+                    mineralStats.get(mineralIndex)[0]++; 
+                else if(mineralsList.get(i).equals("iron")) 
+                    mineralStats.get(mineralIndex)[1]++; 
+                else if(mineralsList.get(i).equals("stone"))
+                    mineralStats.get(mineralIndex)[2]++;
+                
+                if(((i + 1) % 5 == 0) || i + 1 == mineralsList.size()) { // Calculate mineral weight after every 5 elements or at the end
+                    mineralStats.get(mineralIndex)[3] = 25 * mineralStats.get(mineralIndex)[0] + 5 * mineralStats.get(mineralIndex)[1] + mineralStats.get(mineralIndex)[2];
+                    mineralIndex++;
+                }
+            }
+        }
+        
+        return mineralStats;
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/53a1ccf39c4ccce4d2cb5ceb.png" loading="lazy" width="329" height="746" /></span></figure>
+<p></p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

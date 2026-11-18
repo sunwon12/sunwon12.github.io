@@ -1,0 +1,104 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: P4알고리즘: 이분 매칭 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/11375 #문제 풀이 이 문제는 이분 매칭 문제이다. 예시를 통해 문제를 설명하겠다. 헷갈릴 수 있으니 일을 1 ~5로 표현하고 직원을 A,B,C,D,"><title>[백준 11375] 열혈강호 / 자바 / 이분 매칭 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 11375] 열혈강호 / 자바 / 이분 매칭 — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: P4알고리즘: 이분 매칭 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/11375 #문제 풀이 이 문제는 이분 매칭 문제이다. 예시를 통해 문제를 설명하겠다. 헷갈릴 수 있으니 일을 1 ~5로 표현하고 직원을 A,B,C,D,"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-214"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-214"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-08-15T10:12:18.000Z"><meta property="article:modified_time" content="2024-08-15T10:12:18.000Z"><meta property="article:section" content="알고리즘/이분매칭"><meta property="og:image" content="https://sunwon12.github.io/media/0e3a712488c13a1a263b03b2.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 11375] 열혈강호 / 자바 / 이분 매칭","description":"#문제 레벨: P4알고리즘: 이분 매칭 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/11375 #문제 풀이 이 문제는 이분 매칭 문제이다. 예시를 통해 문제를 설명하겠다. 헷갈릴 수 있으니 일을 1 ~5로 표현하고 직원을 A,B,C,D,","datePublished":"2024-08-15T10:12:18.000Z","dateModified":"2024-08-15T10:12:18.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-214","inLanguage":"ko","image":["https://sunwon12.github.io/media/0e3a712488c13a1a263b03b2.png"],"articleSection":"알고리즘/이분매칭"}</script></head><body><div id="root"><article><p>알고리즘/이분매칭</p><h1>[백준 11375] 열혈강호 / 자바 / 이분 매칭</h1><p>정순원 · <time datetime="2024-08-15T10:12:18.000Z">2024-08-15</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: P4<br />알고리즘: 이분 매칭 </b><br /><b>풀이시간: 1시간<br />힌트 참조 유무: 유</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/11375" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/11375</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/0e3a712488c13a1a263b03b2.png" loading="lazy" width="1044" height="897" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p> </p>
+<p><b>이 문제는 이분 매칭 문제이다. </b></p>
+<p><b>예시를 통해 문제를 설명하겠다. 헷갈릴 수 있으니 일을 1 ~5로 표현하고 직원을 A,B,C,D,E로 표현하겠다.</b></p>
+<p>예제 1을 보면</p>
+<p> </p>
+<p>1. A는 1번 일과 2 번일을 할 수 있다. 일단 1번 일을 맡겠다고 치자.</p>
+<p><b> A B C D E</b><br /><b>1</b></p>
+<p> </p>
+<p>2. B는 1번 일만 할 수 있다. 그래서 1 번 일을 맡고 있는 A가 다른 일을 맡을 수 있는지 확인한다. 확인하니 1 번 말고 2 번 일을 맡을 수 있다. B는 1 번일, A는 2 번일을 맡도록 하자.</p>
+<p><b> A B C D E</b><br /><b>2 1</b></p>
+<p> </p>
+<p>3. C는 2, 3 번일을 할 수 있다. 2 번 일을 살펴보니 A가 맡고 있다. A가 다른 일을 맡을 수 있는지 확인한다. 확인하니 2 번 말고 1 번일을 맡을 수 있다. 그러나 1 번 일을 확인하니 B가 맡고 있다. B가 다른 일을 할 수 있는지 확인하니 없다.<b> 그래서 B가 못 바꾸니 A도 못 바꾸고 C도 2 번일을 못하는 거다.</b></p>
+<p> 그럼 3 번일을 살펴본다. 3 번일은 아무도 안 맡고 있으니 C가 3 번일을 맡든다.</p>
+<p><b>A B C D E</b><br /><b>2 1 3</b></p>
+<p> </p>
+<p>4. D는 3,4,5 번 일을 할 수 있다. 3 번일을 살펴보니 C가 맡고 있다. C가 다른 일을 할 수 있는지 확인한다. 확인하니 2번 일을 할 수 있다. 2 번일을 확인하니 A가 맡고 있다. A가 다른 일을 맡을 수 있는지 확인한다. 확인하니 2 번 말고 1번일을 맡을 수 있다.  3번과정과 똑같은 걸 느끼나? 3번 과정대로 꼬리를 물면 B가 다른일을 할 수 없어. D는 3 번일을 못한다.  </p>
+<p>그럼 4 번일을 살펴본다. 4 번 일은 아무도 안 맡고 있으니 D가 4 번 일을 맡는다.</p>
+<p><b> A B C D E</b><br /><b>2 1 3  4</b></p>
+<p> </p>
+<p> </p>
+<p>5. E는 1 번 일을 할 수 있다. 1 번 일은 B가 맡고 있다. B는 다른 일을 할 수 없으니 E에게 일을 줄 수 없다. 고로 E는 아무것도 안한다. 결국 정답은 4이다.</p>
+<p> </p>
+<p> </p>
+<p> </p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1723714554149" class="java"><code>import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Main {
+    static int N, M;
+    static List&lt;Integer&gt;[] adj;
+    static int[] task;
+    static boolean[] visited;
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        N = scanner.nextInt();
+        M = scanner.nextInt();
+        adj = new ArrayList[N + 1];
+        task = new int[M + 1];
+        visited = new boolean[N + 1];
+
+        for (int i = 1; i &lt;= N; i++) {
+            adj[i] = new ArrayList&lt;&gt;();
+            int numTasks = scanner.nextInt();
+            for (int j = 0; j &lt; numTasks; j++) {
+                adj[i].add(scanner.nextInt());
+            }
+        }
+
+        int maxMatch = 0;
+        for (int i = 1; i &lt;= N; i++) {
+            visited = new boolean[N + 1];
+            if (dfs(i)) {
+                maxMatch++;
+            }
+        }
+
+        System.out.println(maxMatch);
+        scanner.close();
+    }
+
+    static boolean dfs(int employee) {
+        if (visited[employee]) {
+            return false;
+        }
+        visited[employee] = true;
+
+        for (int t : adj[employee]) {
+            if (task[t] == 0 || dfs(task[t])) {
+                task[t] = employee;
+                return true;
+            }
+        }
+        return false;
+    }
+}</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

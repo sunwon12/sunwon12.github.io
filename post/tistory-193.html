@@ -1,0 +1,305 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G5알고리즘: 구현 + 자료구조풀이시간: 1시간힌트 참조 유무: https://www.acmicpc.net/problem/14891 #문제 풀이 위 문제는 간단한 구현 문제이다. 회전을 하기 전 그 상태가 모든 톱니바퀴의 회전 여부를 결정하기 때문이다. 만약 처음 그상태가"><title>[백준 14891] 톱니바퀴 / 자바 / 구현 + 자료구조 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 14891] 톱니바퀴 / 자바 / 구현 + 자료구조 — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G5알고리즘: 구현 + 자료구조풀이시간: 1시간힌트 참조 유무: https://www.acmicpc.net/problem/14891 #문제 풀이 위 문제는 간단한 구현 문제이다. 회전을 하기 전 그 상태가 모든 톱니바퀴의 회전 여부를 결정하기 때문이다. 만약 처음 그상태가"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-193"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-193"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-08-01T08:15:47.000Z"><meta property="article:modified_time" content="2024-08-01T08:15:47.000Z"><meta property="article:section" content="알고리즘/자료구조"><meta property="og:image" content="https://sunwon12.github.io/media/e06e4175ecdcc471e09841c1.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 14891] 톱니바퀴 / 자바 / 구현 + 자료구조","description":"#문제 레벨: G5알고리즘: 구현 + 자료구조풀이시간: 1시간힌트 참조 유무: https://www.acmicpc.net/problem/14891 #문제 풀이 위 문제는 간단한 구현 문제이다. 회전을 하기 전 그 상태가 모든 톱니바퀴의 회전 여부를 결정하기 때문이다. 만약 처음 그상태가","datePublished":"2024-08-01T08:15:47.000Z","dateModified":"2024-08-01T08:15:47.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-193","inLanguage":"ko","image":["https://sunwon12.github.io/media/e06e4175ecdcc471e09841c1.png"],"articleSection":"알고리즘/자료구조"}</script></head><body><div id="root"><article><p>알고리즘/자료구조</p><h1>[백준 14891] 톱니바퀴 / 자바 / 구현 + 자료구조</h1><p>정순원 · <time datetime="2024-08-01T08:15:47.000Z">2024-08-01</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G5<br />알고리즘: 구현 + 자료구조</b><br /><b>풀이시간: 1시간<br />힌트 참조 유무:</b><b></b></p>
+<p><b><a href="https://www.acmicpc.net/problem/14891" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/14891</a></b></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/e06e4175ecdcc471e09841c1.png" loading="lazy" width="1036" height="3697" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p>위 문제는 간단한 구현 문제이다. 회전을 하기 전 그 상태가 모든 톱니바퀴의 회전 여부를 결정하기 때문이다. 만약 처음 그상태가 아니라 톱니바퀴 하나를 돌리고 나서 다른 톱니바퀴의 회전 여부를 결정해야 했다면 이것보다는 조금 더 구현이 복잡해졌을 수 있다. </p>
+<p>1. 해당 톱니바퀴를 기준으로 연속적으로 왼쪽 톱니바퀴들이 회전하는지 체크하고 같은 방식으로 오른쪽 톱니바퀴들이 회전하는지 체크한다.</p>
+<p>2. 회전 시켜준다. </p>
+<p>3. 스코어를 구한다. </p>
+<p> </p>
+<p><span><b>난 이 문제를 통해 구현연습을 한 것도 있지만 자료구조를 더 집중적으로 공부해봤다. </b></span></p>
+<p>톱니바퀴의 N,S 상태를 한줄로 1과0의 연속으로 한줄로 주었다. 우린 습관적으로 이를 배열로 받고 회전할 때는 temp 방식을 이용해 숫자를 한 칸식 밀어 회전을 구현할 수 있다. 하지만, 톱니바퀴의 회전을 구현할 때 용이한 자료구조가 있지 않는가? 앞, 뒤에서 입출력을 전부 할 수 있는 <b>DeQue</b>(Double Ended Queue / <b>LinkedList로 구현</b>)가 있다. 시계방향으로 회전한다고 하면, 맨 마지막 요소를 추출해 맨 앞 자리에 추가하면 끝이다. <b>즉, 배열로 회전을 구현했다면 무조건 배열을 한번 돌아야 하니 O(n)이다. Deque는 O(1)이다. </b></p>
+<p><b>그러나 두 개의 톱니바퀴의 N,S를 비교할 때는 배열이 더 효율적이다.</b> 배열은 arr[2]로 한 번에 접근할 수 있고 Deque는 중간 요소에 한 번에 접근할 수 없어 인덱스 0부터 2까지 탐색 후 인덱스 2를 반환한다. <b>즉, 배열은 시간복잡도가 O(1)이고, Deque는 O(n)이다. 그렇다 하면 우린 어떤 자료구조가 효율적일까?  </b></p>
+<p>현재 톱니바퀴의 톱니는 8개이다. 8은 상당히 작은 숫자이다. 배열은 연속적으로 메모리가 할당되어 캐시친화적이다. 또한 JVM의 배열 최적하로 인해 <b>배열을 사용하는 것이 제일 빠르다.</b></p>
+<p> </p>
+<p> </p>
+<p>+<b>) ArrayDeque로 Deque구현<br /></b><b>ArrayDeque로 Deque구현하면 회전 구현 때 Deque의 이점을 가져갈 수 있고 요소를 접근할 때는 배열처럼 한 번에 접근할 수 있어. LinkedList로 구현하는 것보다 더 효율적이다. 그렇다 하더라도 톱니가 적을 때는 배열이 더 효율적이다.</b></p>
+<p> </p>
+<p><b>우린 개발을 할 때 이런 자료구조의 장단점을 생각하며 자료구조를 선택해 개발해야한다.</b></p>
+<p> </p>
+<p><b><a href="https://jsw5913.tistory.com/73" target="_blank" rel="noopener noreferrer">https://jsw5913.tistory.com/73</a></b></p>
+<figure id="og_1722501738419"><a href="https://jsw5913.tistory.com/73" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">Queue에 대해서</p>
+<p class="og-desc">Queue의 구조는 한쪽에서는 삽입만 일어나고 한쪽에서는 삭제만 하는 자료구조 입니다. 즉, 먼저 들어간 것이 먼저 나오는 FIFO 구조입니다. Queue 인터페이스를 구현하는 대표적인 두 가지 클래스</p>
+<p class="og-host">jsw5913.tistory.com</p>
+</div>
+</a></figure>
+<p> </p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<p> </p>
+<p><b>배열 자료구조 이용</b></p>
+<pre id="code_1722497760031" class="java"><code>import java.util.*;
+import java.io.*;
+
+public class Main {
+    static int[][] gears = new int[4][8];
+    static int K;
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+
+        // 톱니바퀴 상태 입력
+        for (int i = 0; i &lt; 4; i++) {
+            String line = br.readLine();
+            for (int j = 0; j &lt; 8; j++) {
+                gears[i][j] = line.charAt(j) - '0';
+            }
+        }
+
+        // 회전 횟수 입력
+        K = Integer.parseInt(br.readLine());
+
+        // 회전 명령 처리
+        for (int i = 0; i &lt; K; i++) {
+            StringTokenizer st = new StringTokenizer(br.readLine());
+            int gearNum = Integer.parseInt(st.nextToken()) - 1;
+            int direction = Integer.parseInt(st.nextToken());
+
+            rotate(gearNum, direction);
+        }
+
+        // 점수 계산
+        int score = 0;
+        for (int i = 0; i &lt; 4; i++) {
+            if (gears[i][0] == 1) {
+                score += (1 &lt;&lt; i);
+            }
+        }
+
+        System.out.println(score);
+    }
+
+    static void rotate(int gearNum, int direction) {
+        int[] rotations = new int[4];
+        rotations[gearNum] = direction;
+
+        // 왼쪽 톱니바퀴 확인
+        for (int i = gearNum - 1; i &gt;= 0; i--) {
+            if (gears[i][2] != gears[i+1][6]) {
+                rotations[i] = -rotations[i+1];
+            } else {
+                break;
+            }
+        }
+
+        // 오른쪽 톱니바퀴 확인
+        for (int i = gearNum + 1; i &lt; 4; i++) {
+            if (gears[i-1][2] != gears[i][6]) {
+                rotations[i] = -rotations[i-1];
+            } else {
+                break;
+            }
+        }
+
+        // 회전 실행
+        for (int i = 0; i &lt; 4; i++) {
+            if (rotations[i] != 0) {
+                rotateGear(i, rotations[i]);
+            }
+        }
+    }
+
+    static void rotateGear(int gearNum, int direction) {
+        if (direction == 1) {
+            int temp = gears[gearNum][7];
+            for (int i = 7; i &gt; 0; i--) {
+                gears[gearNum][i] = gears[gearNum][i-1];
+            }
+            gears[gearNum][0] = temp;
+        } else {
+            int temp = gears[gearNum][0];
+            for (int i = 0; i &lt; 7; i++) {
+                gears[gearNum][i] = gears[gearNum][i+1];
+            }
+            gears[gearNum][7] = temp;
+        }
+    }
+}</code></pre>
+<p> </p>
+<p><b>Deque(LinkedList로 구현)자료구조 이용</b></p>
+<pre id="code_1722497252328" class="java"><code>import java.util.*;
+import java.io.*;
+
+public class Main {
+    static Deque&lt;Integer&gt;[] gears = new LinkedList[4];
+    static int K;
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+
+        // 톱니바퀴 상태 입력
+        for (int i = 0; i &lt; 4; i++) {
+            gears[i] = new LinkedList&lt;&gt;();
+            String line = br.readLine();
+            for (char c : line.toCharArray()) {
+                gears[i].addLast(c - '0');
+            }
+        }
+
+        // 회전 횟수 입력
+        K = Integer.parseInt(br.readLine());
+
+        // 회전 명령 처리
+        for (int i = 0; i &lt; K; i++) {
+            StringTokenizer st = new StringTokenizer(br.readLine());
+            int gearNum = Integer.parseInt(st.nextToken()) - 1;
+            int direction = Integer.parseInt(st.nextToken());
+
+            rotate(gearNum, direction);
+        }
+
+        // 점수 계산
+        int score = 0;
+        for (int i = 0; i &lt; 4; i++) {
+            if (gears[i].peekFirst() == 1) {
+                score += (1 &lt;&lt; i);
+            }
+        }
+
+        System.out.println(score);
+    }
+
+    static void rotate(int gearNum, int direction) {
+        int[] rotations = new int[4];
+        rotations[gearNum] = direction;
+
+        // 왼쪽 톱니바퀴 확인
+        for (int i = gearNum - 1; i &gt;= 0; i--) {
+            if (getElementAt(gears[i], 2) != getElementAt(gears[i+1], 6)) {
+                rotations[i] = -rotations[i+1];
+            } else {
+                break;
+            }
+        }
+
+        // 오른쪽 톱니바퀴 확인
+        for (int i = gearNum + 1; i &lt; 4; i++) {
+            if (getElementAt(gears[i-1], 2) != getElementAt(gears[i], 6)) {
+                rotations[i] = -rotations[i-1];
+            } else {
+                break;
+            }
+        }
+
+        // 회전 실행
+        for (int i = 0; i &lt; 4; i++) {
+            if (rotations[i] == 1) {
+                gears[i].addFirst(gears[i].removeLast());
+            } else if (rotations[i] == -1) {
+                gears[i].addLast(gears[i].removeFirst());
+            }
+        }
+    }
+
+    static int getElementAt(Deque&lt;Integer&gt; deque, int index) {
+        Iterator&lt;Integer&gt; iterator = deque.iterator();
+        for (int i = 0; i &lt; index; i++) {
+            iterator.next();
+        }
+        return iterator.next();
+    }
+}</code></pre>
+<p> </p>
+<p><b>Deque(ArrayDeque로 구현)자료구조 이용</b></p>
+<pre id="code_1722497621296" class="java"><code>import java.util.*;
+import java.io.*;
+
+public class Main {
+    static ArrayDeque&lt;Integer&gt;[] gears = new ArrayDeque[4];
+    static int K;
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+
+        // 톱니바퀴 상태 입력
+        for (int i = 0; i &lt; 4; i++) {
+            gears[i] = new ArrayDeque&lt;&gt;(8);
+            String line = br.readLine();
+            for (char c : line.toCharArray()) {
+                gears[i].addLast(c - '0');
+            }
+        }
+
+        // 회전 횟수 입력
+        K = Integer.parseInt(br.readLine());
+
+        // 회전 명령 처리
+        for (int i = 0; i &lt; K; i++) {
+            StringTokenizer st = new StringTokenizer(br.readLine());
+            int gearNum = Integer.parseInt(st.nextToken()) - 1;
+            int direction = Integer.parseInt(st.nextToken());
+
+            rotate(gearNum, direction);
+        }
+
+        // 점수 계산
+        int score = 0;
+        for (int i = 0; i &lt; 4; i++) {
+            if (gears[i].peekFirst() == 1) {
+                score += (1 &lt;&lt; i);
+            }
+        }
+
+        System.out.println(score);
+    }
+
+    static void rotate(int gearNum, int direction) {
+        int[] rotations = new int[4];
+        rotations[gearNum] = direction;
+
+        // 왼쪽 톱니바퀴 확인
+        for (int i = gearNum - 1; i &gt;= 0; i--) {
+            if (getElementAt(gears[i], 2) != getElementAt(gears[i+1], 6)) {
+                rotations[i] = -rotations[i+1];
+            } else {
+                break;
+            }
+        }
+
+        // 오른쪽 톱니바퀴 확인
+        for (int i = gearNum + 1; i &lt; 4; i++) {
+            if (getElementAt(gears[i-1], 2) != getElementAt(gears[i], 6)) {
+                rotations[i] = -rotations[i-1];
+            } else {
+                break;
+            }
+        }
+
+        // 회전 실행
+        for (int i = 0; i &lt; 4; i++) {
+            if (rotations[i] == 1) {
+                gears[i].addFirst(gears[i].removeLast());
+            } else if (rotations[i] == -1) {
+                gears[i].addLast(gears[i].removeFirst());
+            }
+        }
+    }
+
+    static int getElementAt(ArrayDeque&lt;Integer&gt; deque, int index) {
+        return (int) deque.toArray()[index];
+    }
+}</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

@@ -1,0 +1,42 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="1. 로직에 대한 설명을 주석으로 담지 마라 주석은 나쁜 코드를 보안하지 못한다. 주석으로 설명해야만 하는 코드는 나쁜 코드이다. 리팩토링을 고려하라. 2. 날짜에 대한 리턴타입을 제공하는 주석은 달아라 //kk:mm:ss EEE, MMM dd, yyyy 형식이다. Pattern tim"><title>[클린코드] 4. 주석 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[클린코드] 4. 주석 — 아무튼, 쓰기"><meta property="og:description" content="1. 로직에 대한 설명을 주석으로 담지 마라 주석은 나쁜 코드를 보안하지 못한다. 주석으로 설명해야만 하는 코드는 나쁜 코드이다. 리팩토링을 고려하라. 2. 날짜에 대한 리턴타입을 제공하는 주석은 달아라 //kk:mm:ss EEE, MMM dd, yyyy 형식이다. Pattern tim"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-36"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-36"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-03-04T10:18:12.000Z"><meta property="article:modified_time" content="2024-03-04T10:18:12.000Z"><meta property="article:section" content="객체지향"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[클린코드] 4. 주석","description":"1. 로직에 대한 설명을 주석으로 담지 마라 주석은 나쁜 코드를 보안하지 못한다. 주석으로 설명해야만 하는 코드는 나쁜 코드이다. 리팩토링을 고려하라. 2. 날짜에 대한 리턴타입을 제공하는 주석은 달아라 //kk:mm:ss EEE, MMM dd, yyyy 형식이다. Pattern tim","datePublished":"2024-03-04T10:18:12.000Z","dateModified":"2024-03-04T10:18:12.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-36","inLanguage":"ko","articleSection":"객체지향"}</script></head><body><div id="root"><article><p>객체지향</p><h1>[클린코드] 4. 주석</h1><p>정순원 · <time datetime="2024-03-04T10:18:12.000Z">2024-03-04</time></p>            
+
+
+
+            <div class="contents_style"><p> </p>
+<h3><b>1. 로직에 대한 설명을 주석으로 담지 마라</b></h3>
+<p><b>주석은 나쁜 코드를 보안하지 못한다. 주석으로 설명해야만 하는 코드는 나쁜 코드이다. 리팩토링을 고려하라.</b></p>
+<p> </p>
+<h3><b>2. 날짜에 대한 리턴타입을 제공하는 주석은 달아라</b><b></b></h3>
+<pre id="code_1709537320100" class="java"><code>//kk:mm:ss EEE, MMM dd, yyyy 형식이다.
+Pattern timeMathcher = Pattern.compile(
+	"||d*:||d||:d* ||w*, ||w* ||d*, ||d*");</code></pre>
+<p> </p>
+<h3><b>3. 코드로 설명할 수 있으면 주석을 달지마라.</b></h3>
+<pre id="code_1709537609338" class="java"><code>//기본 생성자
+protected AnnaualDateRule() {}</code></pre>
+<pre id="code_1709537738430" class="java"><code>// this.closed가 true일 때 반환되는 유틸리티 메소드다.
+// 타임아웃에 도달하면 예외를 던진다.
+public synchronized oid waitForClose(final long timeouyMillis) 
+throw Exception
+{
+	if(!closed)
+    {
+    	wait(timeouyMillis);
+        if(!closed)
+        	throw new Exception("MockReponseSender could not be close");
+    }
+ }</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

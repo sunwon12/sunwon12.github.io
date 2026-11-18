@@ -1,0 +1,143 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 가중치가 있는 그래프 해결법: 다익스트라 알고리즘 관계도에따라 map"><title>항해99 23일차 TIL ( 배달 / 프로그래머스 ) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="항해99 23일차 TIL ( 배달 / 프로그래머스 ) — 아무튼, 쓰기"><meta property="og:description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 가중치가 있는 그래프 해결법: 다익스트라 알고리즘 관계도에따라 map"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-83"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-83"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-04-19T17:13:40.000Z"><meta property="article:modified_time" content="2024-04-19T17:13:40.000Z"><meta property="article:section" content="알고리즘/그리디"><meta property="og:image" content="https://sunwon12.github.io/media/50a57f944b0f7796fc7d4027.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"항해99 23일차 TIL ( 배달 / 프로그래머스 )","description":"문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 가중치가 있는 그래프 해결법: 다익스트라 알고리즘 관계도에따라 map","datePublished":"2024-04-19T17:13:40.000Z","dateModified":"2024-04-19T17:13:40.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-83","inLanguage":"ko","image":["https://sunwon12.github.io/media/50a57f944b0f7796fc7d4027.png"],"articleSection":"알고리즘/그리디"}</script></head><body><div id="root"><article><p>알고리즘/그리디</p><h1>항해99 23일차 TIL ( 배달 / 프로그래머스 )</h1><p>정순원 · <time datetime="2024-04-19T17:13:40.000Z">2024-04-20</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제                        </b></span></h3>
+<figure id="og_1711610325754"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/12978?language=java" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">프로그래머스</p>
+<p class="og-desc">코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요.</p>
+<p class="og-host">programmers.co.kr</p>
+</div>
+</a></figure>
+<p> </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/50a57f944b0f7796fc7d4027.png" loading="lazy" width="672" height="1258" /></span></figure>
+<p></p>
+<p> </p>
+<h3><span><b>1 번째 시도                         </b></span></h3>
+<ul>
+<li>가중치가 있는 그래프
+<ul>
+<li>해결법: 다익스트라 알고리즘</li>
+</ul>
+</li>
+<li>관계도에따라 map을 만든다.</li>
+<li>start에서 갈 수 있는 곳들을 탐색하고 disct배열에 기록해둔다.</li>
+<li><span>disct</span> 에서 방문한 노드를 제외한 노드중에 가장 가까운곳으로 간다.</li>
+<li>위의 사항들을 반복한다.</li>
+</ul>
+<pre id="code_1713543062491" class="java"><code>import java.util.*;
+
+class Solution {
+    
+    boolean[] visited;
+    int[] disct;
+    int[][] map;
+    int n;
+    public int solution(int N, int[][] road, int K) {
+        int answer = 0;
+        visited = new boolean[N+1];
+        disct = new int[N+1];
+        map = new int[N+1][N+1];
+        n = N;
+        Arrays.fill(disct, Integer.MAX_VALUE);
+        //자기자신은 거리가 0
+        for (int i = 0; i &lt;= N; i++) disct[i] = Integer.MAX_VALUE; 
+
+        disct[1] = 0;
+
+        //인접행렬 첫 번째 초기화
+         for (int i = 0; i &lt;= N; i++) {
+             Arrays.fill(map[i], Integer.MAX_VALUE);
+        }
+        
+        //인접행렬 두 번째 초기화 
+        for(int i = 0; i &lt; road.length; i++) {
+            int a = road[i][0];
+            int b = road[i][1];
+            int c = road[i][2];
+            //중복도로를 위한 조건문
+            if (map[a][b] &gt; c) {
+            map[a][b] = c;
+            map[b][a] = c;
+            }
+        }
+        
+        dijkstra();
+
+        for(int i = 1; i &lt;= n; i++) {
+            if(K &gt;= disct[i])
+                answer++;
+        }
+        return answer;
+    }
+    
+    public void dijkstra() {
+        PriorityQueue&lt;Node&gt; pq = new PriorityQueue&lt;Node&gt;();
+        
+        pq.add(new Node(1,0));
+        while(!pq.isEmpty()) {
+            Node node = pq.poll();
+            int edge = node.edge;
+            int weight = node.weight;
+            visited[edge] = true;
+
+            for(int i = 1; i &lt;= n; i++) {
+                //직접 갈 수 있고
+                if(map[edge][i] != Integer.MAX_VALUE) {
+                   // 선택되지 않은 노드이고 기존 disct보다 값이 작은
+                    if (!visited[i] &amp;&amp; disct[i] &gt; weight + map[edge][i]) {
+                        disct[i] = weight + map[edge][i]; 
+                        pq.add(new Node(i, weight + map[edge][i]));
+                    }
+                }
+            }
+        }
+    }
+     class Node implements Comparable&lt;Node&gt;{
+        int edge;
+        int weight;
+        
+        public Node(int edge, int weight) {
+            this.edge = edge;
+            this.weight = weight;
+        }
+        
+        public int compareTo(Node node) {
+            return this.weight - node.weight;
+        }
+    }
+}</code></pre>
+<p> </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/200045ec36ae4bd9cc82841d.png" loading="lazy" width="315" height="505" /></span></figure>
+<p></p>
+<p> </p>
+<figure><img src="https://sunwon12.github.io/media/e57e1d330ed5f8e2210979ed.gif" width="150" loading="lazy" /></figure>
+<h2><b>배운점</b></h2>
+<ul>
+<li>다익스트라 알고리즘 with 우선순위 큐</li>
+<li>우선순위 큐 메소드
+<ul>
+<li>add()</li>
+<li>poll()</li>
+<li>peek()</li>
+<li>(추후 정리 후 포스팅 예정)</li>
+</ul>
+</li>
+<li>우선순위 큐 배열이 아닌 Node 클래스로 넣기</li>
+</ul></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

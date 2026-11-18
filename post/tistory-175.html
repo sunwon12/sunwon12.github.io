@@ -1,0 +1,124 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G2알고리즘: 자료구조 (우선순위 큐)풀이시간: 1시간힌트 참조 유무: https://www.acmicpc.net/problem/1655 #문제 풀이 이 문제를 봤을 때 한 번에 떠올리는 아이디어로 한다면 시간초과가 날 것이다. 입력을 받을 때마다 정렬을 하고 중간값을 찾"><title>[백준 1655] 가운데를 말해요 / 자바 / 우선순위 큐 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 1655] 가운데를 말해요 / 자바 / 우선순위 큐 — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G2알고리즘: 자료구조 (우선순위 큐)풀이시간: 1시간힌트 참조 유무: https://www.acmicpc.net/problem/1655 #문제 풀이 이 문제를 봤을 때 한 번에 떠올리는 아이디어로 한다면 시간초과가 날 것이다. 입력을 받을 때마다 정렬을 하고 중간값을 찾"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-175"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-175"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-07-20T06:04:49.000Z"><meta property="article:modified_time" content="2024-07-20T06:04:49.000Z"><meta property="article:section" content="알고리즘/자료구조"><meta property="og:image" content="https://sunwon12.github.io/media/1f22c1ba50f79546884eaaef.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 1655] 가운데를 말해요 / 자바 / 우선순위 큐","description":"#문제 레벨: G2알고리즘: 자료구조 (우선순위 큐)풀이시간: 1시간힌트 참조 유무: https://www.acmicpc.net/problem/1655 #문제 풀이 이 문제를 봤을 때 한 번에 떠올리는 아이디어로 한다면 시간초과가 날 것이다. 입력을 받을 때마다 정렬을 하고 중간값을 찾","datePublished":"2024-07-20T06:04:49.000Z","dateModified":"2024-07-20T06:04:49.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-175","inLanguage":"ko","image":["https://sunwon12.github.io/media/1f22c1ba50f79546884eaaef.png"],"articleSection":"알고리즘/자료구조"}</script></head><body><div id="root"><article><p>알고리즘/자료구조</p><h1>[백준 1655] 가운데를 말해요 / 자바 / 우선순위 큐</h1><p>정순원 · <time datetime="2024-07-20T06:04:49.000Z">2024-07-20</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G2<br />알고리즘: 자료구조 (우선순위 큐)</b><br /><b>풀이시간: 1시간<br />힌트 참조 유무:</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/1655" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/1655</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/1f22c1ba50f79546884eaaef.png" loading="lazy" width="1139" height="983" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p><b>이 문제를 봤을 때 한 번에 떠올리는 아이디어로 한다면 시간초과가 날 것이다.</b> 입력을 받을 때마다 정렬을 하고  중간값을 찾는 다는 생각은 오답이다. 배열 정렬의 최선의 시간복잡도는 O(n)이고 최악은 O(n^2)이다. 그래서 <b>우리는 더 나은 정렬된 자료구조를 사용해야 한다.</b> 그건 정렬의 특화된 우선순위 큐이다. <b>우선순위 큐 정렬(Heap정렬 사용)의 시간복잡도는 O(logn)이다.</b></p>
+<p>아이디어는 이러하다. 중간값보다 낮은 숫자들을 담을 maxHeap과 중간값보다 높은 숫자들을 담을 minHeap을 생성한다. maxHeap은 내림찬순으로, minHeap은 오름차순으로 정렬한다. 그리고 매입력마다 구별해서 넣어준다. 구별하는 방법은 heap들의 사이즈이다. 두 heap의 사이즈가 같을 경우에는 maxHeap에 담고 아니면 minHeap에 넣어준다. 이렇게 담으면 두 힙의 사이즈가 +1차이나거나 같을 것이다. <b>우린 maxHeap의 최상단값을 중간값으로 여길 것이다. </b></p>
+<p>근데, 이렇게 반문할 수 있다. 사이즈로 구별하는 것이 중간값을 기준으로 나누는 건 아니지 않냐? <b>중간값의 확실성을 어떻게 보장하냐?</b> 그래서 우린 추가코드를 써야 한다. <b>maxHeap의 상단값이 minHeap의 상단값보다 큰 경우에는 두 값을 바꿔서 넣어준다.</b>  아래 예시 그림을 보고 이해를 도와보자.</p>
+<p> </p>
+<p><b>예시1 그림</b></p>
+<pre id="code_1721454794404" class="java"><code>1. 1 입력:
+maxHeap:    minHeap:
+   1           (empty)
+중간값: 1
+
+
+
+2. 5 입력:
+maxHeap:    minHeap:
+   1            5
+중간값: 1
+
+
+
+3. 2 입력:
+maxHeap:    minHeap:
+   2            5
+  /
+ 1
+중간값: 2
+
+
+
+4. 10 입력:
+maxHeap:    minHeap:
+   2            5
+  /            /
+ 1            10
+중간값: 2
+
+
+
+5. -99 입력:
+maxHeap:    minHeap:
+    2           5
+   / \         /
+  1  -99      10
+중간값: 2
+
+
+
+6. 7 입력:
+maxHeap:    minHeap:
+    2           5
+   / \         / \
+  1  -99      10  7
+중간값: 2
+
+
+
+7. 5 입력:
+maxHeap:    minHeap:
+     5           5
+   /   \        / \
+  2     1      10  7
+ /
+-99
+중간값: 5</code></pre>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1721454716808" class="java"><code>import java.io.*;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        int N = Integer.parseInt(br.readLine());
+        
+        PriorityQueue&lt;Integer&gt; maxHeap = new PriorityQueue&lt;&gt;(Collections.reverseOrder());
+        PriorityQueue&lt;Integer&gt; minHeap = new PriorityQueue&lt;&gt;();
+        
+        StringBuilder sb = new StringBuilder();
+        
+        for (int i = 0; i &lt; N; i++) {
+            int num = Integer.parseInt(br.readLine());
+            
+            if (maxHeap.size() == minHeap.size()) {
+                maxHeap.offer(num);
+            } else {
+                minHeap.offer(num);
+            }
+            
+            if (!minHeap.isEmpty() &amp;&amp; maxHeap.peek() &gt; minHeap.peek()) {
+                int temp = maxHeap.poll();
+                maxHeap.offer(minHeap.poll());
+                minHeap.offer(temp);
+            }
+            
+            sb.append(maxHeap.peek()).append('\n');
+        }
+        
+        System.out.print(sb);
+    }
+}</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

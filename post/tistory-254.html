@@ -1,0 +1,154 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="1. 😱 중복된 검증 로직의 지옥에서 탈출하기 문제 코드 //일급 컬렉션을 사용하지 않을 시 public class RacingGame { public void race(List&amp;lt;Car&amp;gt; cars) { if (cars == null || cars.isEmpty()) { th"><title>🤔 일급 컬렉션을 써야하는 이유 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="🤔 일급 컬렉션을 써야하는 이유 — 아무튼, 쓰기"><meta property="og:description" content="1. 😱 중복된 검증 로직의 지옥에서 탈출하기 문제 코드 //일급 컬렉션을 사용하지 않을 시 public class RacingGame { public void race(List&amp;lt;Car&amp;gt; cars) { if (cars == null || cars.isEmpty()) { th"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-254"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-254"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-11-12T11:30:13.000Z"><meta property="article:modified_time" content="2024-11-12T11:30:13.000Z"><meta property="article:section" content="객체지향"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"🤔 일급 컬렉션을 써야하는 이유","description":"1. 😱 중복된 검증 로직의 지옥에서 탈출하기 문제 코드 //일급 컬렉션을 사용하지 않을 시 public class RacingGame { public void race(List&lt;Car&gt; cars) { if (cars == null || cars.isEmpty()) { th","datePublished":"2024-11-12T11:30:13.000Z","dateModified":"2024-11-12T11:30:13.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-254","inLanguage":"ko","articleSection":"객체지향"}</script></head><body><div id="root"><article><p>객체지향</p><h1>🤔 일급 컬렉션을 써야하는 이유</h1><p>정순원 · <time datetime="2024-11-12T11:30:13.000Z">2024-11-12</time></p>            
+
+
+
+            <div class="contents_style"><h1><b>1. 😱 중복된 검증 로직의 지옥에서 탈출하기</b></h1>
+<p><b>문제 코드</b></p>
+<pre class="cs"><code>//일급 컬렉션을 사용하지 않을 시
+public class RacingGame {
+    public void race(List&lt;Car&gt; cars) {
+        if (cars == null || cars.isEmpty()) {
+            throw new IllegalArgumentException("자동차가 없습니다.");
+        }
+        if (cars.size() &gt; 8) {
+            throw new IllegalArgumentException("자동차가 너무 많습니다.");
+        }
+        // 게임 로직...
+    }
+
+    public void announceWinner(List&lt;Car&gt; cars) {
+        // 여기도 검증이 필요합니다
+        if (cars == null || cars.isEmpty()) {
+            throw new IllegalArgumentException("자동차가 없습니다.");
+        }
+        // 우승자 발표 로직...
+    }
+}
+
+</code></pre>
+<ul>
+<li>매 메서드 작성시 검증 로직의 필요성을 고민해야 합니다</li>
+<li>동일한 검증 로직이 여러 곳에 흩어져 있습니다</li>
+<li>검증 로직 변경 시 모든 곳을 수정해야 합니다</li>
+</ul>
+<p><b>일급 컬렉션 적용</b></p>
+<pre class="java"><code>public class Cars {
+    private final List&lt;Car&gt; cars;
+
+    public Cars(List&lt;Car&gt; cars) {
+        validateCars(cars);
+        this.cars = new ArrayList&lt;&gt;(cars);
+    }
+
+    private void validateCars(List&lt;Car&gt; cars) {
+        if (cars == null || cars.isEmpty()) {
+            throw new IllegalArgumentException("자동차가 없습니다.");
+        }
+        if (cars.size() &gt; 8) {
+            throw new IllegalArgumentException("자동차가 너무 많습니다.");
+        }
+    }
+}
+
+</code></pre>
+<h1>2. 🔒 불변성 보장으로 얻은 안정성</h1>
+<p><b>문제 코드</b></p>
+<pre class="cs"><code>public class RacingGame {
+    private List&lt;Car&gt; cars;  // 여러 곳에서 수정이 가능한 상태입니다
+
+    public void addCar(Car car) {
+        cars.add(car);  // 경주 중에도 차량 추가가 가능합니다
+    }
+
+    public void removeCar(Car car) {
+        cars.remove(car);  // 경주 중에 차량 제거도 가능합니다
+    }
+}
+
+</code></pre>
+<ul>
+<li>경기 진행 중에도 자동차 추가/제거가 가능합니다</li>
+<li>여러 메서드에서 컬렉션 수정이 가능하여 디버깅이 어렵습니다</li>
+<li>특정 시점의 컬렉션 상태를 예측하기 어렵습니다</li>
+</ul>
+<p><b>일급 컬렉션 적용</b></p>
+<pre class="java"><code>public class Cars {
+    private final List&lt;Car&gt; cars;  // final로 재할당을 방지합니다
+
+    public Cars(List&lt;Car&gt; cars) {
+        this.cars = new ArrayList&lt;&gt;(cars);  // 방어적 복사를 수행합니다
+    }
+
+    // 수정 메서드가 없어 불변성이 보장됩니다
+    public List&lt;Car&gt; getCars() {
+        return Collections.unmodifiableList(cars);
+    }
+}
+
+</code></pre>
+<h1>3. 🎯 상태와 행위의 응집도 높이기</h1>
+<p><b>문제 코드</b></p>
+<pre class="cs"><code>// 여러 곳에 흩어진 자동차 관련 로직들입니다
+public class CarUtils {
+    public static int getMaxPosition(List&lt;Car&gt; cars) { ... }
+}
+
+public class WinnerCalculator {
+    public List&lt;Car&gt; findWinners(List&lt;Car&gt; cars) { ... }
+}
+
+public class RacingGame {
+    public void moveForward(List&lt;Car&gt; cars) { ... }
+}
+
+</code></pre>
+<ul>
+<li>자동차 관련 로직이 여러 클래스에 흩어져 있습니다</li>
+<li>새로운 기능 추가 시 위치 선정이 어렵습니다</li>
+<li>코드 재사용이 어려운 상태입니다</li>
+</ul>
+<p><b>일급 컬렉션 적용</b></p>
+<pre class="reasonml"><code>public class Cars {
+    private final List&lt;Car&gt; cars;
+
+    public Cars move() {
+        List&lt;Car&gt; movedCars = cars.stream()
+            .map(Car::move)
+            .collect(Collectors.toList());
+        return new Cars(movedCars);
+    }
+
+    public List&lt;Car&gt; findWinners() {
+        int maxPosition = getMaxPosition();
+        return cars.stream()
+            .filter(car -&gt; car.getPosition() == maxPosition)
+            .collect(Collectors.toList());
+    }
+
+    private int getMaxPosition() {
+        return cars.stream()
+            .mapToInt(Car::getPosition)
+            .max()
+            .orElse(0);
+    }
+}
+
+</code></pre>
+<p>생각 없이 일급 컬렉션을 써왔지만 이번 기회에 공부해봄으로써 일급 컬렉션의 본질을 알 수 있었습니다.</p>
+<blockquote>
+<p>일급 컬렉션(First Class Collection)이라는 개념은 <b>The ThoughtWorks Anthology라는</b> 책의 6장에서 Jeff Bay가 처음 소개했습니다.</p>
+</blockquote></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

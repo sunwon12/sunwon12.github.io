@@ -1,0 +1,90 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="1. 문제 리뷰삭제 요청에서 단일결과를 예상했지만, 9개의 결과를 리턴한다고 합니다. 예상대로라면 리뷰좋아요는 member당 하나씩 밖에 갖지 못합니다. 1-1. 문제 원인 리뷰를 저장할 때 동시성 이슈가 발생해서 그렇습니다. Transaction1과 Transaction2가 거의 동시"><title>동시성 문제 해결 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="동시성 문제 해결 — 아무튼, 쓰기"><meta property="og:description" content="1. 문제 리뷰삭제 요청에서 단일결과를 예상했지만, 9개의 결과를 리턴한다고 합니다. 예상대로라면 리뷰좋아요는 member당 하나씩 밖에 갖지 못합니다. 1-1. 문제 원인 리뷰를 저장할 때 동시성 이슈가 발생해서 그렇습니다. Transaction1과 Transaction2가 거의 동시"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-274"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-274"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-12-22T00:18:26.000Z"><meta property="article:modified_time" content="2024-12-22T00:18:26.000Z"><meta property="article:section" content="스프링"><meta property="og:image" content="https://github.com/user-attachments/assets/e731a27d-5b86-4fdd-9efd-3608654fdc30"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"동시성 문제 해결","description":"1. 문제 리뷰삭제 요청에서 단일결과를 예상했지만, 9개의 결과를 리턴한다고 합니다. 예상대로라면 리뷰좋아요는 member당 하나씩 밖에 갖지 못합니다. 1-1. 문제 원인 리뷰를 저장할 때 동시성 이슈가 발생해서 그렇습니다. Transaction1과 Transaction2가 거의 동시","datePublished":"2024-12-22T00:18:26.000Z","dateModified":"2024-12-22T00:18:26.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-274","inLanguage":"ko","image":["https://github.com/user-attachments/assets/e731a27d-5b86-4fdd-9efd-3608654fdc30"],"articleSection":"스프링"}</script></head><body><div id="root"><article><p>스프링</p><h1>동시성 문제 해결</h1><p>정순원 · <time datetime="2024-12-22T00:18:26.000Z">2024-12-22</time></p>            
+
+
+
+            <div class="contents_style"><h1><b>1. 문제</b></h1>
+<hr />
+<p><img src="https://github.com/user-attachments/assets/e731a27d-5b86-4fdd-9efd-3608654fdc30" alt="image" loading="lazy" /><img src="https://github.com/user-attachments/assets/c364a26b-baa2-46a5-9822-f0eb51bc47db" alt="image" loading="lazy" /></p>
+<p>리뷰삭제 요청에서 단일결과를 예상했지만, 9개의 결과를 리턴한다고 합니다. 예상대로라면 리뷰좋아요는 member당 하나씩 밖에 갖지 못합니다.</p>
+<h2>1-1. 문제 원인</h2>
+<hr />
+<p>리뷰를 저장할 때 동시성 이슈가 발생해서 그렇습니다.</p>
+<p><img src="https://github.com/user-attachments/assets/e0ef8128-a3d3-46b7-aeef-8acc122aef50" alt="image" loading="lazy" /><img src="https://github.com/user-attachments/assets/33c71774-d8ac-411b-9220-4c2baae351ce" alt="image" loading="lazy" /></p>
+<ol>
+<li>Transaction1과 Transaction2가 거의 동시에 시작되어 각각 BEGIN을 합니다.</li>
+<li>두 트랜잭션 모두 memberId=1, reviewId=1인 데이터를 찾기 위해 findByMemberIdAndReviewId를 호출합니다.</li>
+<li>빨간색 박스로 표시된 Race Condition 구간에서:
+<ul>
+<li>Transaction1이 조회했을 때 "결과 없음"을 받습니다 (아직 좋아요가 없으므로)</li>
+<li>Transaction2도 조회했을 때 "결과 없음"을 받습니다 (Transaction1이 아직 커밋하지 않았으므로)</li>
+<li>두 트랜잭션 모두 데이터가 없다고 판단하여 각각 ReviewLike를 생성합니다</li>
+</ul>
+</li>
+<li>두 트랜잭션이 모두 COMMIT에 성공하면서 결과적으로 같은 (memberId, reviewId) 조합의 좋아요 데이터가 두 번 저장됩니다.</li>
+</ol>
+<h1>2. 해결</h1>
+<hr />
+<h2>2-1. 기술 선택</h2>
+<hr />
+<p>처음에 고유 제약 조건, 낙관적/비관적 잠금, 트랜잭션 격리 수준 높임, 네임드락, Synchronized들을해결방법으로 생각하였습니다.</p>
+<p><b>낙관적 잠</b>은 주로 기존 데이터를 수정(UPDATE)할 때 발생하는 충돌을 감지하는 데 사용됩니다. 저의 문제는 좋아요 로그라는 새로운 레코드를 생성(INSERT)할 때 발생하는 중복이었습니다. 버전(version) 관리 방식의 낙관적 락은 이 중복 생성 자체를 근본적으로 방지할 수는 없다고 판단하여 제외했습니다</p>
+<p><b>비관적 잠금</b>은 충돌 가능성이 높은 환경에서 사용합니다. 락을 획득하고 해제하는 오버헤드가 발생하기 때문에 패스하겠습니다.</p>
+<p><b>네임드 락</b>은 user_id와 review_id를 조합한 문자열 키로 락을 걸면 이 문제를 해결할 수는 있습니다.하지만 이 방식은, 충돌이 거의 발생하지 않<b>는 </b>대부분의 정상적인 '좋아요' 요청에 대해서도 매번 락생성, 락해제하는 불필요한 오버헤드를 발생시킨다고 판단했습니다. 또한 락의 획득/해제를 애플리케이션 코드에서 명시적으로 관리해야 하는 복잡성이 생기기 때문에, 더 간단하고 근본적인 해결책을 우선적으로 고려했습니다</p>
+<p><b>트랜잭션 격리 수준을 높이는 방법</b>은 간단하게 동시성을 제어할 수 있는 방법이지만, 락 방식과 마찬가지로 성능에 영향을 미칠 수 있으므로 최후의 선택이 되어야 할 것입니다.</p>
+<p><b>Synchronized</b>는 키워드 추가로 간단하게 동시성 문제를 해결할 수 있지만, 분산 환경에서는 적용할 수 없을 뿐더러(확장성 고려), Synchronized는 성능상 최대한 지양해야 하기 때문에 패스하겠습니다.</p>
+<p><b>이러한 트레이드오프를 종합적으로 분석한 결과, 유니크 제약 조건을 선택했습니다.</b></p>
+<p><b>기존에 잇던 validation 조회 로직을 없앨 뿐더러 가장 간단하게 처리할 수 있고 코드에서 데이터 정합성을 보장하기 보단 데이터베이스 자체에서 무결성을 보장하는 것이 더 안전하다고 판단하였기 때문입니다.</b></p>
+<p><img src="https://github.com/user-attachments/assets/4b2ec1eb-e2f5-4e5f-b606-d8e60ee2ac6f" alt="image" loading="lazy" /></p>
+<pre class="reasonml"><code> @Test
+    @DisplayName("동시에 한 리뷰에 대해 좋아요를 할 경우 한번만 요청에 성공해 데이터를 저장한다")
+    void concurrentLike() {
+        //given
+        Member member = memberRepository.save(FixtureMonkeyConfig.fixtureMonkey
+                .giveMeOne(Member.class));
+
+        Review review = reviewRepository.save(FixtureMonkeyConfig.fixtureMonkey
+                .giveMeBuilder(Review.class)
+                .set("memberId", member.getId())
+                .sample());
+
+        final int threadCount = 2;
+        final ExecutorService executorService = Executors.newFixedThreadPool(threadCount);
+        final CountDownLatch countDownLatch = new CountDownLatch(threadCount);
+
+        //when
+        for (int i = 0; i &lt; threadCount; i++) {
+            executorService.submit(() -&gt; {
+                try {
+                    reviewService.insertLike(review.getId(), member.getId());
+                } finally {
+                    countDownLatch.countDown();
+                }
+            });
+        }
+
+        //then
+        Assertions.assertThatCode(() -&gt;
+                        reviewLikeRepository.findByMemberIdAndReviewId(member.getId(), review.getId()))
+                 .doesNotThrowAnyException();
+    }</code></pre>
+<p><img src="https://github.com/user-attachments/assets/2cdaa3e3-999f-4929-9205-e29a6e2b993a" alt="image" loading="lazy" /></p>
+<h2>2-2. 코드 개선</h2>
+<hr />
+<p>기존 코드에는 '좋아요'를 저장하기 전에 findByMemberIdAndReviewId로 이미 레코드가 존재하는지 검증하는 SELECT 쿼리가 있었습니다. 이는 <b>'읽기'와 '쓰기'가 분리되어 동시성 문제에 취약</b>할 뿐만 아니라, <b>불필요한 조회 오버헤드</b>를 발생시켰습니다.</p>
+<p>이 문제를 해결하기 위해 SELECT 쿼리를 제거하고, DB 레벨에서 (memberId, reviewId) 컬럼에 **복합 유니크 인덱스(Composite Unique Index)**를 설정했습니다.</p>
+<p>이제 중복된 '좋아요' INSERT 요청이 발생하면, 데이터베이스가 <b>DataIntegrityViolationException</b> (정확히는 Spring이 변환해주는 DuplicateKeyException)을 발생시킵니다. 저는 이 예외를 시스템 오류가 아닌, <b>이미 좋아요가 처리된 중복 요청이라는 정상적인 비즈니스 흐름</b>으로 간주했습니다.</p>
+<p>따라서 try-catch 문으로 이 예외를 명시적으로 잡아, <b>클라이언트에게 멱등성을 보장하는 정상 응답(예: 200 OK 또는 409 Conflict)을 반환</b>하도록 로직을 수정했습니다.</p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

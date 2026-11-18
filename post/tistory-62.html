@@ -1,0 +1,143 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="@Data @Entity @NoArgsConstructor public class Member { @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id; private String name; public Memb"><title>Id로 연관관계 짓기(엔티티로 연관관계x) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="Id로 연관관계 짓기(엔티티로 연관관계x) — 아무튼, 쓰기"><meta property="og:description" content="@Data @Entity @NoArgsConstructor public class Member { @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id; private String name; public Memb"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-62"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-62"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-04-09T05:23:38.000Z"><meta property="article:modified_time" content="2024-04-09T05:23:38.000Z"><meta property="article:section" content="스프링"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Id로 연관관계 짓기(엔티티로 연관관계x)","description":"@Data @Entity @NoArgsConstructor public class Member { @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id; private String name; public Memb","datePublished":"2024-04-09T05:23:38.000Z","dateModified":"2024-04-09T05:23:38.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-62","inLanguage":"ko","articleSection":"스프링"}</script></head><body><div id="root"><article><p>스프링</p><h1>Id로 연관관계 짓기(엔티티로 연관관계x)</h1><p>정순원 · <time datetime="2024-04-09T05:23:38.000Z">2024-04-09</time></p>            
+
+
+
+            <div class="contents_style"><pre class="kotlin"><code>@Data
+@Entity
+@NoArgsConstructor
+public class Member {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    
+  	public Member(Long id) {
+      this.id = id;
+  	}
+    
+  	public Member(String name) {
+      this.name = name;
+  	}
+}</code></pre>
+<pre class="java"><code>@Data
+@Entity
+@NoArgsConstructor
+public class Team {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+
+    @ManyToOne
+    @JoinColumn(name = "member_id")
+    private Member member;
+	 
+  	public Team(Member member) {
+        this.member = member;
+    }
+}</code></pre>
+<h3 id="객체를-활용한-jpa-연관관계-사용">객체를 활용한 JPA 연관관계 사용</h3>
+<pre class="java"><code>@Service
+@RequiredArgsConstructor
+public class TeamService {
+
+    private final TeamRepository teamRepository;
+    private final MemberRepository memberRepository;
+
+    @Transactional
+    public void save(Long memberId) throws NotFoundException {
+        Member member = memberRepository.findById(memberId).orElseThrow(NotFoundException::new);
+        Team team = new Team(member);
+        teamRepository.save(team);
+    }
+}</code></pre>
+<p>위의 코드는 Spring을 처음하는 사람에게 가장 익숙할 수 있는 JPA 연관관계를 사용하는 코드이다.</p>
+<p>위의 코드를 사용하며 아래와 같은 sql 쿼리가 생성된다.</p>
+<pre class="java"><code>Hibernate: 
+    select
+        member0_.id as id1_0_0_,
+        member0_.name as name2_0_0_ 
+    from
+        member member0_ 
+    where
+        member0_.id=?
+Hibernate: 
+    insert 
+    into
+        team
+        (member_id) 
+    values
+        (?, ?)</code></pre>
+<p>내가 하고 싶은 건 Team을 저장하는 것인데 member 조회 쿼리까지 나가는 겁니다. </p>
+<p>불필요한 쿼리를 없애고자 </p>
+<p>연관관계를 엔티티가 아닌 Id로 하고자 합니다.</p>
+<pre id="code_1712639773014" class="java"><code>@Data
+@Entity
+@NoArgsConstructor
+public class Team {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    private Long memberId;
+	 
+  	public Team(Long memberId) {
+        this.memberId = memberId;
+    }
+}</code></pre>
+<pre id="code_1712639805582" class="java"><code>@Service
+@RequiredArgsConstructor
+public class TeamService {
+
+    private final TeamRepository teamRepository;
+    private final MemberRepository memberRepository;
+
+    @Transactional
+    public void save(Long memberId) {
+        Team team = new Team(memberId);
+        teamRepository.save(team);
+    }
+}</code></pre>
+<pre id="code_1712639831622" class="java"><code>Hibernate: 
+    insert 
+    into
+        team
+        (member_id) 
+    values
+        (?, ?)</code></pre>
+<p>이렇게 된다면 저희에게 필요한 team 저장하는 쿼리만 나가게 됩니다.</p>
+<p> </p>
+<h3><span><b>단점           </b></span></h3>
+<ul>
+<li>데이터 무결성이 보장이 안된다.
+<ul>
+<li>DDD 같은 경우는 루트엔티티가 내부의 객체들을 관리하기 때문에 무결성이 보장이 된다.</li>
+<li>그러나 DDD가 아닌 경우 데이터 무결성이 보장이 안된다</li>
+<li>또한 관리가 복잡할 수도 있다
+<ul>
+<li>예를 들면 member가 삭제되면 team도 삭제되어야 한다. 엔티티로 연관관계를 지을 경우 자동으로 삭제된다. 그러나 Id로 연관관계를 할 경우 직접 삭제한 memberId를 가지고 있는 team을 찾아 삭제해야 한다.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p> </p>
+<p>엔티티 연관관계와 id로 연관관계 중 어떤 게 실무에 적합해 보이나요?</p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

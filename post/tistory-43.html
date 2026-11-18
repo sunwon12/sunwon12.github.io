@@ -1,0 +1,133 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 import java.util.*; class Solution { p"><title>99클럽 코테 스터디 2일차 TIL(최댓값과 최솟값 /프로그래머스) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="99클럽 코테 스터디 2일차 TIL(최댓값과 최솟값 /프로그래머스) — 아무튼, 쓰기"><meta property="og:description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 import java.util.*; class Solution { p"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-43"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-43"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-03-27T11:33:11.000Z"><meta property="article:modified_time" content="2024-03-27T11:33:11.000Z"><meta property="article:section" content="알고리즘"><meta property="og:image" content="https://sunwon12.github.io/media/2ff13b89a73385c25f302e2d.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"99클럽 코테 스터디 2일차 TIL(최댓값과 최솟값 /프로그래머스)","description":"문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 import java.util.*; class Solution { p","datePublished":"2024-03-27T11:33:11.000Z","dateModified":"2024-03-27T11:33:11.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-43","inLanguage":"ko","image":["https://sunwon12.github.io/media/2ff13b89a73385c25f302e2d.png"],"articleSection":"알고리즘"}</script></head><body><div id="root"><article><p>알고리즘</p><h1>99클럽 코테 스터디 2일차 TIL(최댓값과 최솟값 /프로그래머스)</h1><p>정순원 · <time datetime="2024-03-27T11:33:11.000Z">2024-03-27</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제                                                  </b></span></h3>
+<figure><a href="https://programmers.co.kr/" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">프로그래머스</p>
+<p class="og-desc">코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요.</p>
+<p class="og-host">programmers.co.kr</p>
+</div>
+</a></figure>
+<p> </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/2ff13b89a73385c25f302e2d.png" loading="lazy" width="751" height="452" /></span></figure>
+<p></p>
+<p> </p>
+<h2><span><b>1 번째 시도             </b></span><span><b>                               </b></span></h2>
+<pre class="java"><code>import java.util.*;
+
+class Solution {
+    public String solution(String s) {
+        String[] ch = s.split(" "); 
+        int n = ch.length; 
+        int[] numbers = new int[n];
+        
+        for (int i = 0; i &lt; n; i++) {
+            numbers[i] = Integer.parseInt(ch[i]);
+        }
+        
+        int min = numbers[0];
+        int max = numbers[0];
+       
+        for (int j = 1; j &lt; n; j++) {
+            min = Math.min(min, numbers[j]);
+            max = Math.max(max, numbers[j]);
+        }
+        
+        return min + " " + max;
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/ccdb59cb5ff63205575a6ff7.png" loading="lazy" width="373" height="441" /></span></figure>
+<p></p>
+<p><br /><br />문제가 너무 쉽기 때문에 요구사항을 따로 정리하지 않았습니다. <br />쉬운문제를 금방 풀었을지라도 더 좋은 풀이법이 있는지 다른 분의 코드를 보며 공부해봤습니다.<br /> </p>
+<pre class="java"><code>import java.util.Arrays;
+public class Solution {
+    public String solution(String str) {
+        String[] arrStr = str.split(" ");
+        int[] arrInt = new int[arrStr.length];
+        int i=0;
+        for(String part : arrStr){
+          arrInt[i] = Integer.parseInt(part);
+          i++;
+        }
+
+        StringBuffer sb = new StringBuffer();
+        sb.append(Arrays.stream(arrInt).min().getAsInt());
+        sb.append(" ");
+        sb.append(Arrays.stream(arrInt).max().getAsInt());
+
+        return sb.toString();
+    }
+}</code></pre>
+<p><span>출처: </span><span><span> 프로그래머스 R</span></span><span><span>anny의 코드</span></span><span><span> </span></span></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/39a93fcf1edae8da70d2b391.png" loading="lazy" width="368" height="432" /></span></figure>
+<p></p>
+<p> <br /> <br />다른 사람의 풀이인데요 제 코드보다 <b>10배는 빠른 걸</b> 확인할 수 있습니다.<br />이 분의 코드와 저의 코드는 다른 점이 두 가지가 있습니다.<br /><b>1. StringBuffer를 이용한다.</b><br /><b>2. Arrays.stream.min(), max() 함수를 이용한다.</b><b><br /></b><b><br /></b><b><br /></b><b><br /></b></p>
+<h3><b><br /></b><span><b>나의 코드에 Stream 적용                          </b></span></h3>
+<pre class="java"><code>        // StringBuffer sb = new StringBuffer();
+        String min = Arrays.stream(arrInt).min().getAsInt() + "";
+        // sb.append(" ");
+        String max = Arrays.stream(arrInt).max().getAsInt() + "";
+
+        return min + " " + max;</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/a5fde6906a72d70336f0a337.png" loading="lazy" width="353" height="427" /></span></figure>
+<p></p>
+<p>처음 for문과 Stream의 차이인 줄 알고 위 코드로 수정하고 테스트 했지만, 오히려 제 코드보다 <b>2배는 느렸습니다</b>. 당연히 Stream보다 for문이 빠른 사실을 재차 확인할 수 있었습니다.<br />그럼 <b>StringBuffer</b>의 차이일 것 같은데요 <br /><br />제 코드에 StringBuffer를 적용 시켜보겠습니다.<br /><br /><br /></p>
+<h3><span><b>나의 코드에 </b></span><span><b>StringBuffer</b></span><span><b> 적용                      </b></span></h3>
+<pre class="java"><code>import java.util.*;
+
+class Solution {
+    public String solution(String s) {
+        String[] ch = s.split(" "); 
+        int n = ch.length; 
+        int[] numbers = new int[n];
+        
+        for (int i = 0; i &lt; n; i++) {
+            numbers[i] = Integer.parseInt(ch[i]);
+        }
+        
+        int min = numbers[0];
+        int max = numbers[0];
+       
+        for (int j = 1; j &lt; n; j++) {
+            min = Math.min(min, numbers[j]);
+            max = Math.max(max, numbers[j]);
+        }
+        
+        StringBuffer sb = new StringBuffer();
+        sb.append(min);
+        sb.append(" ");
+        sb.append(max);
+
+        return sb.toString();
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/250afc3661802bce3f4342d9.png" loading="lazy" width="352" height="405" /></span></figure>
+<p></p>
+<p> <br />그 어떤 코드보다 빨라졌습니다. 제 코드보다 100배는 빨라졌고 <span><span>R</span></span><span><span>anny 코드보다 10배는 빨라졌습니다.</span></span><br />그렇다면 왜 StringBuffer를 쓰면 빨라질까요?<br /><br /><br /></p>
+<ol>
+<li><b>불변 문자열</b>: Java에서 'String' 객체는 불변입니다. + 연산자를 사용하여 문자열을 연결하면 매번 새로운 String 개체가 생성됩니다. 이 작업은 특히 루프나 여러 문자열을 연결할 때 메모리와 시간 측면에서 비용이 많이 듭니다.</li>
+<li><b>StringBuffer는 변경 가능합니다</b>: String과 달리 StringBuffer는 변경 가능합니다. StringBuffer에 추가하면 새 객체를 생성하는 대신 기존 버퍼를 수정합니다. 이는 특히 루프에서 또는 연속 작업을 통해 문자열을 작성하는 시나리오에서 메모리 할당 및 가비지 수집과 관련된 오버헤드를 크게 줄입니다.</li>
+</ol>
+<p> <br /> <br />그렇다 하더라도 StringBuff 차이로 속도가 100배 차이나는 건 잘 이해가 되지 않네용...<br />좀 더 고민해보아야 할 것 같습니다</p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/92f30e5ac9c8418083a3feb2.png" loading="lazy" width="278" height="373" /></span></figure>
+<figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/41357dbffd06fd64952d2da2.png" loading="lazy" width="292" height="441" /></span></figure>
+<figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/a34dbb47a141d905ace56482.png" loading="lazy" width="311" height="590" /></span></figure>
+<p></p>
+<p> <br />+) TIL 같이 하시는 99클럽분들에게  위글을 공유하니 감사하게도 몇 가지 피드백이 올라와서 공유으립니다!</p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

@@ -1,0 +1,263 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="1. @Transactional이란 @Transactional은 Spring에서 제공하는 선언적 트랜잭션 관리 방식입니다. 이 어노테이션 하나로 다음과 같은 복잡한 트랜잭션 처리 코드들을 자동으로 처리할 수 있습니다: 데이터베이스 커넥션 획득 트랜잭션 시작 (setAutoCommit(f"><title>@Transactional 어노테이션에 대한 작동방식 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="@Transactional 어노테이션에 대한 작동방식 — 아무튼, 쓰기"><meta property="og:description" content="1. @Transactional이란 @Transactional은 Spring에서 제공하는 선언적 트랜잭션 관리 방식입니다. 이 어노테이션 하나로 다음과 같은 복잡한 트랜잭션 처리 코드들을 자동으로 처리할 수 있습니다: 데이터베이스 커넥션 획득 트랜잭션 시작 (setAutoCommit(f"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-266"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-266"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-12-16T05:02:16.000Z"><meta property="article:modified_time" content="2024-12-16T05:02:16.000Z"><meta property="article:section" content="스프링/기본지식"><meta property="og:image" content="https://github.com/user-attachments/assets/55554381-ee03-4f0b-ac43-83a6eeca3e9d"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"@Transactional 어노테이션에 대한 작동방식","description":"1. @Transactional이란 @Transactional은 Spring에서 제공하는 선언적 트랜잭션 관리 방식입니다. 이 어노테이션 하나로 다음과 같은 복잡한 트랜잭션 처리 코드들을 자동으로 처리할 수 있습니다: 데이터베이스 커넥션 획득 트랜잭션 시작 (setAutoCommit(f","datePublished":"2024-12-16T05:02:16.000Z","dateModified":"2024-12-16T05:02:16.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-266","inLanguage":"ko","image":["https://github.com/user-attachments/assets/55554381-ee03-4f0b-ac43-83a6eeca3e9d"],"articleSection":"스프링/기본지식"}</script></head><body><div id="root"><article><p>스프링/기본지식</p><h1>@Transactional 어노테이션에 대한 작동방식</h1><p>정순원 · <time datetime="2024-12-16T05:02:16.000Z">2024-12-16</time></p>            
+
+
+
+            <div class="contents_style"><h2><strong>1. @Transactional이란</strong></h2>
+<p><code>@Transactional</code>은 Spring에서 제공하는 선언적 트랜잭션 관리 방식입니다. 이 어노테이션 하나로 다음과 같은 복잡한 트랜잭션 처리 코드들을 자동으로 처리할 수 있습니다:</p>
+<ul>
+<li><p>데이터베이스 커넥션 획득</p>
+</li>
+<li><p>트랜잭션 시작 (setAutoCommit(false))</p>
+<p>  (비즈니스 로직 실행)</p>
+</li>
+<li><p>정상 완료시 커밋 또는 예외 발생시 롤백</p>
+</li>
+<li><p>커넥션 반환</p>
+</li>
+</ul>
+<h2><strong>2. @Transactional 동작 원리</strong></h2>
+<p>@Transactional의 동작은 Spring AOP를 기반으로 합니다.</p>
+<p>프록시 객체는 다음과 같은 트랜잭션 관련 코드를 자동으로 삽입합니다:</p>
+<h3><strong>1) 메서드 호출 전</strong></h3>
+<ul>
+<li>데이터베이스 연결 (<code>Connection</code> 객체 생성).</li>
+<li>트랜잭션 시작 (<code>setAutoCommit(false)</code>).</li>
+<li>트랜잭션 동기화 (현재 트랜잭션 정보를 ThreadLocal에 저장).</li>
+</ul>
+<h3><strong>2) 메서드 실행 중</strong></h3>
+<ul>
+<li>타겟 객체의 메서드를 호출하여 실제 비즈니스 로직 수행.</li>
+</ul>
+<h3><strong>3) 메서드 호출 후</strong></h3>
+<ul>
+<li>메서드가 성공적으로 실행되면 <strong>트랜잭션 커밋</strong> (<code>commit</code>).</li>
+<li>예외가 발생하면 <strong>트랜잭션 롤백</strong> (<code>rollback</code>).</li>
+<li>트랜잭션 동기화 해제 (ThreadLocal에서 트랜잭션 정보 제거).</li>
+</ul>
+<p>크게 다음 두 가지 프록시 방식으로 구현됩니다:</p>
+<p><img src="https://github.com/user-attachments/assets/55554381-ee03-4f0b-ac43-83a6eeca3e9d" alt="image" loading="lazy" /></p>
+<h3>2.1 JDK Dynamic Proxy</h3>
+<pre><code class="language-java">Object proxy = Proxy.newProxyInstance(
+   ClassLoader, 
+   Class&lt;?&gt;[],
+   InvocationHandler
+);</code></pre>
+<ul>
+<li>JDK Proxy는 반드시 <strong>인터페이스를 구현한 클래스</strong>만 프록시를 생성할 수 있습니다.<ul>
+<li>인터페이스가 반드시 있어야 함</li>
+</ul>
+</li>
+<li>java.lang.reflect.Proxy를 사용하여 프록시 객체 생성<ul>
+<li>Reflection을 사용하기 때문에 성능이 떨어지는 단점</li>
+</ul>
+</li>
+</ul>
+<h3>2.2 CGLIB Proxy</h3>
+<pre><code class="language-java">Enhancer enhancer = new Enhancer();
+enhancer.setSuperclass(Target.class); 
+enhancer.setCallback(MethodInterceptor);
+
+Object proxy = enchancer.create(); // proxy 생성</code></pre>
+<ul>
+<li><strong>JDK Proxy의 제약을 극복</strong>하고 <strong>유연한 AOP와 빈 관리를 제공</strong>하기 위함</li>
+<li><strong>바이트코드 조작 라이브러리</strong>로, 동적으로 클래스를 상속받아 프록시 객체를 생성합니다.</li>
+<li>클래스를 상속받아 프록시 객체 생성</li>
+<li>Spring Boot 2 이후의 기본 프록시 방식</li>
+<li><strong>final 메서드</strong>는 오버라이딩할 수 없으므로, 프록시 적용이 불가능합니다.</li>
+</ul>
+<p><code>Enhander 의존성 추가</code>, <code>default 생성자 필요</code>, <code>target의 생성자 2번 호출</code>의 단점으로 인해 <strong>Spring에서는 CGLIB를 권장하지 않았습니다.</strong></p>
+<ul>
+<li>그러나 <code>Spring 3.2</code>버전부터 Spring Core 패키지에 <code>cglib가 포함</code>되었고,</li>
+<li><code>Spring 4.0</code>부터  Objensis 라이브러리를 통해 CGLIB의 단점 개선하였습니다.<ul>
+<li><strong>Default 생성자 없이도 Proxy 생성 가능</strong></li>
+<li>생성자 호출 2번 문제 해결</li>
+</ul>
+</li>
+</ul>
+<p>+) </p>
+<p>Spring Boot 2.x는 Spring Framework 5.x를 기반으로 동작.</p>
+<p>Spring Boot 3.x는 Spring Framework 6.x를 기반으로 동작.</p>
+<h3>2.3 ByteBuddy</h3>
+<p>스프링 4.3 이후, 스프링은 CGLIB 대신 <strong>ByteBuddy</strong>를 기본적으로 사용하기 시작했습니다.</p>
+<ul>
+<li><strong>ByteBuddy</strong>는 CGLIB보다 성능과 유지보수성 측면에서 우수합니다.<ul>
+<li><strong>성능</strong>: 프록시 생성 속도, 메모리 사용량, 클래스 로딩 효율성 등에서 ByteBuddy가 더 뛰어남.</li>
+<li><strong>유지보수성</strong>: ByteBuddy는 현재도 활발히 개발 및 개선되고 있지만, CGLIB는 유지보수가 사실상 중단된 상태입니다.</li>
+</ul>
+</li>
+</ul>
+<p>CGLIB은 여전히 <strong>Spring Core에 포함되어 있으며</strong>, 특별한 이유가 있거나 레거시 코드와 호환이 필요한 경우 사용할 수 있습니다.</p>
+<h2>3. 트랜잭션 처리 과정</h2>
+<p>트랜잭션 처리는 다음과 같은 순서로 진행됩니다:</p>
+<p><img src="https://github.com/user-attachments/assets/3006ff0f-851c-4af8-a1b9-d20d6194cbb4" alt="image" loading="lazy" /></p>
+<ol>
+<li><strong>Caller (호출자)</strong><ul>
+<li>서비스나 비즈니스 로직을 호출하는 클라이언트가 <strong>프록시 객체</strong>를 호출합니다.</li>
+<li><strong>직접 타겟 메서드를 호출하지 않고</strong> AOP Proxy를 호출하게 됩니다.</li>
+</ul>
+</li>
+<li><strong>AOP Proxy (프록시 객체)</strong><ul>
+<li><code>@Transactional</code>이 적용된 메서드가 호출되면 스프링이 생성한 프록시 객체가 실행됩니다.</li>
+<li>이 프록시는 트랜잭션 관련 로직을 수행하기 위해 <strong>Transaction Advisor</strong>로 제어를 넘깁니다.</li>
+</ul>
+</li>
+<li><strong>Transaction Advisor (트랜잭션 어드바이저/ TransactionInterceptor)</strong><ul>
+<li>프록시는 <strong>Advisor</strong>(어드바이저)를 통해 <strong>Advice</strong>(로직)를 실행하는데, 트랜잭션 처리의 경우 <strong>TransactionInterceptor</strong>가 이 Advice를 담당합니다.</li>
+<li>트랜잭션 관리 로직이 실행됩니다.<ul>
+<li><strong>트랜잭션 시작</strong>: 데이터베이스 연결을 열고 <code>setAutoCommit(false)</code> 설정.</li>
+<li>트랜잭션 컨텍스트를 설정한 뒤 다음 단계로 넘어갑니다.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Custom Advisor(s) (사용자 정의 어드바이저)</strong><ul>
+<li>트랜잭션과 상관없이 <strong>커스텀 인터셉터</strong>들이 실행될 수 있습니다.</li>
+<li>사용자가 추가한 AOP 로직이 트랜잭션 실행 전/후에 실행될 수 있습니다.</li>
+</ul>
+</li>
+<li><strong>Target Method (비즈니스 로직 실행)</strong><ul>
+<li>프록시 객체는 최종적으로 타겟 메서드(비즈니스 로직)를 호출합니다.</li>
+<li>여기서 <strong>비즈니스 로직</strong>이 수행됩니다.</li>
+</ul>
+</li>
+<li><strong>Transaction Commit/Rollback (트랜잭션 종료)</strong><ul>
+<li>비즈니스 로직 수행이 끝나면 <strong>Transaction Advisor</strong>로 다시 돌아갑니다.<ul>
+<li>예외가 없으면 <strong>commit</strong> 실행.</li>
+<li>예외가 발생하면 <strong>rollback</strong> 실행.</li>
+</ul>
+</li>
+<li>트랜잭션이 종료되고 리소스를 정리합니다.</li>
+</ul>
+</li>
+<li><strong>제어 반환 (Control Flow Back)</strong><ul>
+<li>프록시 객체를 통해 원래의 호출자(Caller)에게 결과를 반환합니다.</li>
+<li>호출된 로직의 결과값이나 예외가 호출자에게 전달됩니다.</li>
+</ul>
+</li>
+</ol>
+<h2>4. 주요 속성</h2>
+<p><code>@Transactional</code>은 다양한 속성을 제공합니다:</p>
+<ul>
+<li>propagation: 트랜잭션 전파 방식 설정</li>
+<li>isolation: 트랜잭션 격리 수준 설정</li>
+<li>readOnly: 읽기 전용 트랜잭션 여부</li>
+<li>timeout: 트랜잭션 타임아웃 설정</li>
+<li>rollbackFor: 특정 예외 발생 시 롤백</li>
+</ul>
+<h3><strong>4-1. 트랜잭션 전파 방식 (Propagation)</strong></h3>
+<p><strong>트랜잭션 전파 방식</strong>은 트랜잭션이 호출되는 메서드 간에 <strong>트랜잭션을 어떻게 관리할지</strong>를 설정하는 옵션입니다.</p>
+<ol>
+<li><strong><code>REQUIRED</code></strong><ul>
+<li><strong>기존 트랜잭션이 있으면 그 트랜잭션에 참여하고</strong>, 없으면 새로 생성합니다.</li>
+<li><strong>기본값</strong>이며 가장 많이 사용됩니다.</li>
+</ul>
+</li>
+<li><strong><code>REQUIRES_NEW</code></strong><ul>
+<li>기존 트랜잭션이 있더라도 <strong>항상 새로운 트랜잭션</strong>을 생성합니다.</li>
+<li>기존 트랜잭션은 <strong>일시 정지</strong>됩니다.</li>
+</ul>
+</li>
+<li><strong><code>NESTED</code></strong><ul>
+<li><strong>기존 트랜잭션 내에서 중첩된 트랜잭션</strong>을 생성합니다.</li>
+<li><strong>SAVEPOINT</strong>를 생성해 롤백 시 중첩 트랜잭션의 부분만 롤백합니다.</li>
+<li><strong>JDBC 드라이버와 데이터베이스가 SAVEPOINT를 지원해야 사용 가능합니다.</strong></li>
+</ul>
+</li>
+<li><strong><code>MANDATORY</code></strong><ul>
+<li>반드시 기존 트랜잭션이 있어야 합니다.</li>
+<li>트랜잭션이 없으면 예외를 발생시킵니다.</li>
+</ul>
+</li>
+<li><strong><code>SUPPORTS</code></strong><ul>
+<li>트랜잭션이 있으면 참여하고, 없으면 트랜잭션 없이 실행합니다.</li>
+<li><strong>선택적 트랜잭션</strong>입니다.</li>
+</ul>
+</li>
+<li><strong><code>NOT_SUPPORTED</code></strong><ul>
+<li>기존 트랜잭션이 있으면 <strong>일시 정지</strong>하고 트랜잭션 없이 실행합니다.</li>
+<li>트랜잭션이 필요 없는 로직에 사용합니다.</li>
+</ul>
+</li>
+<li><strong><code>NEVER</code></strong><ul>
+<li><strong>트랜잭션 없이 실행해야만 합니다.</strong></li>
+<li>기존 트랜잭션이 있으면 예외를 발생시킵니다.</li>
+</ul>
+</li>
+</ol>
+<h3><strong>4-2. 트랜잭션 격리 수준 (Isolation Level)</strong></h3>
+<p><strong>트랜잭션 격리 수준</strong>은 여러 트랜잭션이 동시에 실행될 때 데이터의 <strong>일관성과 무결성</strong>을 보장하기 위해 설정합니다.</p>
+<ul>
+<li><strong>격리 수준이 높을수록 데이터 일관성은 좋아지지만 성능은 저하</strong>됩니다.</li>
+</ul>
+<ol>
+<li><strong><code>DEFAULT</code></strong><ul>
+<li>데이터베이스의 기본 격리 수준을 따릅니다.</li>
+<li>대부분의 DBMS는 <strong>READ_COMMITTED</strong>가 기본입니다.</li>
+</ul>
+</li>
+<li><strong><code>READ_UNCOMMITTED</code></strong><ul>
+<li>다른 트랜잭션에서 커밋되지 않은 변경사항도 읽을 수 있습니다.</li>
+<li><strong>Dirty Read</strong> 발생 가능</li>
+<li>성능은 가장 좋지만 데이터 일관성은 낮습니다.</li>
+</ul>
+</li>
+<li><strong><code>READ_COMMITTED</code></strong> (기본값)<ul>
+<li>다른 트랜잭션에서 <strong>커밋된 데이터만</strong> 읽을 수 있습니다.</li>
+<li><strong>Dirty Read</strong>는 방지되지만 <strong>Non-Repeatable Read</strong>는 발생할 수 있습니다.</li>
+</ul>
+</li>
+<li><strong><code>REPEATABLE_READ</code></strong><ul>
+<li>트랜잭션 동안 <strong>같은 데이터를 읽으면 항상 동일한 결과를 보장</strong>합니다.</li>
+<li><strong>Dirty Read</strong>와 <strong>Non-Repeatable Read</strong> 방지</li>
+<li>하지만 <strong>Phantom Read</strong>는 발생할 수 있습니다.</li>
+</ul>
+</li>
+<li><strong><code>SERIALIZABLE</code></strong><ul>
+<li><strong>가장 높은 격리 수준</strong>으로 트랜잭션을 순차적으로 실행하는 것처럼 동작합니다.</li>
+<li><strong>Dirty Read</strong>, <strong>Non-Repeatable Read</strong>, <strong>Phantom Read</strong>를 모두 방지합니다.</li>
+<li>성능 저하가 심할 수 있습니다.</li>
+</ul>
+</li>
+</ol>
+<h2>5. 사용 시 주의사항</h2>
+<ol>
+<li>private 메서드에는 적용되지 않습니다</li>
+<li>같은 클래스 내부 호출에는 프록시가 적용되지 않습니다</li>
+</ol>
+<pre><code class="language-java">@Service
+public class MyService {
+
+      public void selfInvokeMethod() {
+        transactionalMethod(); // 프록시를 거치지 않고 직접(this) 호출
+    }
+
+    @Transactional
+    public void transactionalMethod() {
+        System.out.println("Transaction started");
+    }
+}
+</code></pre>
+<ol>
+<li>RuntimeException과 Error만 기본적으로 롤백됩니다</li>
+</ol>
+<h1>글을 다 쓴 후 의문점</h1>
+<ul>
+<li>스프링에서 AOP 어떻게 활용하는지?</li>
+</ul>
+<p>참고</p>
+<hr />
+<p><a href="https://gmoon92.github.io/spring/aop/2019/04/20/jdk-dynamic-proxy-and-cglib.html" rel="noopener noreferrer">https://gmoon92.github.io/spring/aop/2019/04/20/jdk-dynamic-proxy-and-cglib.html</a></p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

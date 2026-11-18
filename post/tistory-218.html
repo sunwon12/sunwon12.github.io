@@ -1,0 +1,132 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G1알고리즘: 자료구조(세그먼트 트리) 풀이시간: 힌트 참조 유무: https://www.acmicpc.net/problem/1275 #문제 풀이 위 문제는 세그먼트 트리의 전형적인 문제이다. https://jsw5913.tistory.com/208 [백준 2243] 사탕"><title>[백준 1275] 커피숍2 / 자바 / 자료구조(세그먼트 트리) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 1275] 커피숍2 / 자바 / 자료구조(세그먼트 트리) — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G1알고리즘: 자료구조(세그먼트 트리) 풀이시간: 힌트 참조 유무: https://www.acmicpc.net/problem/1275 #문제 풀이 위 문제는 세그먼트 트리의 전형적인 문제이다. https://jsw5913.tistory.com/208 [백준 2243] 사탕"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-218"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-218"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-08-22T09:39:02.000Z"><meta property="article:modified_time" content="2024-08-22T09:39:02.000Z"><meta property="article:section" content="알고리즘/자료구조"><meta property="og:image" content="https://sunwon12.github.io/media/78d38ed858c78ccf6dc91fc0.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 1275] 커피숍2 / 자바 / 자료구조(세그먼트 트리)","description":"#문제 레벨: G1알고리즘: 자료구조(세그먼트 트리) 풀이시간: 힌트 참조 유무: https://www.acmicpc.net/problem/1275 #문제 풀이 위 문제는 세그먼트 트리의 전형적인 문제이다. https://jsw5913.tistory.com/208 [백준 2243] 사탕","datePublished":"2024-08-22T09:39:02.000Z","dateModified":"2024-08-22T09:39:02.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-218","inLanguage":"ko","image":["https://sunwon12.github.io/media/78d38ed858c78ccf6dc91fc0.png"],"articleSection":"알고리즘/자료구조"}</script></head><body><div id="root"><article><p>알고리즘/자료구조</p><h1>[백준 1275] 커피숍2 / 자바 / 자료구조(세그먼트 트리)</h1><p>정순원 · <time datetime="2024-08-22T09:39:02.000Z">2024-08-22</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G1<br />알고리즘: 자료구조(세그먼트 트리) </b><br /><b>풀이시간: <br />힌트 참조 유무:</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/1275" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/1275</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/78d38ed858c78ccf6dc91fc0.png" loading="lazy" width="1067" height="1034" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p>위 문제는 세그먼트 트리의 전형적인 문제이다.</p>
+<p><a href="https://jsw5913.tistory.com/208" rel="noopener noreferrer">https://jsw5913.tistory.com/208</a></p>
+<figure id="og_1724319269293"><a href="https://jsw5913.tistory.com/208" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">[백준 2243] 사탕상자 / 자바 / 자료구조(세그먼트 트리)</p>
+<p class="og-desc">#문제         레벨: P5알고리즘: 세그먼트 트리풀이시간: 1시간힌트 참조 유무: 유https://www.acmicpc.net/problem/2243#문제 풀이         위 문제는 2가지로 구현할 것이다.위 문제를 봤을 때 가장 직</p>
+<p class="og-host">jsw5913.tistory.com</p>
+</div>
+</a></figure>
+<p>위 글을 보고 오면 이해하기 쉬울 것이다.</p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1724319093332" class="java"><code>import java.io.*;
+import java.util.StringTokenizer;
+
+public class Main {
+
+	static long[] elements, tree;
+	public static void main(String[] args) throws IOException{
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		StringTokenizer st = new StringTokenizer(br.readLine());
+		int n = Integer.parseInt(st.nextToken());
+		int q = Integer.parseInt(st.nextToken());
+		
+		elements = new long[n];
+		st = new StringTokenizer(br.readLine());
+		for(int i=0; i&lt;n; i++) {
+			elements[i] = Integer.parseInt(st.nextToken());
+		}
+		int size = getTreeSize(n);
+		tree = new long[size];
+		init(0,n-1,1);
+
+		StringBuilder sb = new StringBuilder();
+		for(int i=0; i&lt;q; i++) {
+			st = new StringTokenizer(br.readLine());
+			int x = Integer.parseInt(st.nextToken())-1;
+			int y = Integer.parseInt(st.nextToken())-1;
+			
+			if(x&gt;y) {
+				int tmp =x;
+				x = y;
+				y = tmp; 
+			}
+			int idx = Integer.parseInt(st.nextToken())-1;
+			int value = Integer.parseInt(st.nextToken());
+			
+			long pSum = prefixSum(0, n-1, 1, x, y);
+			sb.append(pSum+"\n");
+			
+			long dif = value - elements[idx];
+			update(0, n-1, 1, idx, dif);
+			elements[idx] = value;
+		}
+		System.out.println(sb.toString());
+		
+	}
+	
+	static int getTreeSize(int n) {
+		int h = (int)Math.ceil(Math.log(n)/Math.log(2));
+		return (int) Math.pow(2, h+1);
+	}
+	
+	static long init(int s, int e, int node) {
+		if(s == e) {
+			return tree[node] = elements[s];
+		}
+		int mid = (s+e)/2;
+		return tree[node] = init(s, mid, node*2)+init(mid+1, e, node*2+1);
+	}
+	
+	static void update(int s, int e, int node, int idx, long dif) {
+		if(s &lt;= idx &amp;&amp; idx &lt;= e) {
+			tree[node] += dif;
+		}else return;
+		
+		if(s == e) return;
+		
+		int mid = (s+e)/2;
+		update(s, mid, node*2, idx, dif);
+		update(mid+1, e, node*2+1, idx, dif);
+	}
+	
+	static long prefixSum(int s, int e, int node, int l, int r) {
+		if(e &lt; l || r &lt; s) return 0;
+		if(l &lt;= s &amp;&amp; e &lt;= r) {
+			return tree[node];
+		}
+		
+		int mid = (s+e)/2;
+		return prefixSum(s, mid, node*2, l, r)+ prefixSum(mid+1, e, node*2+1, l, r);
+	}
+}</code></pre>
+<hr />
+<h2><span><b>#비슷한 유형   </b></span><span><b>   </b></span></h2>
+<p><a href="https://jsw5913.tistory.com/208" rel="noopener noreferrer">https://jsw5913.tistory.com/208</a></p>
+<figure id="og_1724319290639"><a href="https://jsw5913.tistory.com/208" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">[백준 2243] 사탕상자 / 자바 / 자료구조(세그먼트 트리)</p>
+<p class="og-desc">#문제         레벨: P5알고리즘: 세그먼트 트리풀이시간: 1시간힌트 참조 유무: 유https://www.acmicpc.net/problem/2243#문제 풀이         위 문제는 2가지로 구현할 것이다.위 문제를 봤을 때 가장 직</p>
+<p class="og-host">jsw5913.tistory.com</p>
+</div>
+</a></figure>
+<p> </p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

@@ -1,0 +1,73 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 레벨: G4알고리즘: 스택 풀이시간: 3:41힌트 참조 유무: https://www.acmicpc.net/problem/17298 1 번째 시도 이 문제는 이중 for문으로 하면 쉽게 풀 수 있지만 1,000,000 x 1,000,000이니 반드시 시간초과가 난다. 스택이 비어있지"><title>[백준 17928] 오큰수 / 자바 / 스택 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 17928] 오큰수 / 자바 / 스택 — 아무튼, 쓰기"><meta property="og:description" content="문제 레벨: G4알고리즘: 스택 풀이시간: 3:41힌트 참조 유무: https://www.acmicpc.net/problem/17298 1 번째 시도 이 문제는 이중 for문으로 하면 쉽게 풀 수 있지만 1,000,000 x 1,000,000이니 반드시 시간초과가 난다. 스택이 비어있지"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-148"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-148"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-06-21T06:58:55.000Z"><meta property="article:modified_time" content="2024-06-21T06:58:55.000Z"><meta property="article:section" content="알고리즘/스택"><meta property="og:image" content="https://sunwon12.github.io/media/634602338e60b81216769fb6.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 17928] 오큰수 / 자바 / 스택","description":"문제 레벨: G4알고리즘: 스택 풀이시간: 3:41힌트 참조 유무: https://www.acmicpc.net/problem/17298 1 번째 시도 이 문제는 이중 for문으로 하면 쉽게 풀 수 있지만 1,000,000 x 1,000,000이니 반드시 시간초과가 난다. 스택이 비어있지","datePublished":"2024-06-21T06:58:55.000Z","dateModified":"2024-06-21T06:58:55.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-148","inLanguage":"ko","image":["https://sunwon12.github.io/media/634602338e60b81216769fb6.png"],"articleSection":"알고리즘/스택"}</script></head><body><div id="root"><article><p>알고리즘/스택</p><h1>[백준 17928] 오큰수 / 자바 / 스택</h1><p>정순원 · <time datetime="2024-06-21T06:58:55.000Z">2024-06-21</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<p><b>레벨: G4<br />알고리즘: 스택 </b><br /><b>풀이시간: 3:41<br />힌트 참조 유무:</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/17298" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/17298</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/634602338e60b81216769fb6.png" loading="lazy" width="774" height="796" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<p>이 문제는 이중 for문으로 하면 쉽게 풀 수 있지만 1,000,000 x  1,000,000이니 반드시 시간초과가 난다.<br /><br /><br /> 스택이 비어있지 않으면서 현재 원소가 스택의 맨 위 원소가 가리키는 원소보다 큰 경우 <br /> 해당 조건을 만족할 때 까지 stack의 원소를 pop하면서 <br /> 해당 인덱스의 값을 현재 원소로 바꿔준다.  </p>
+<p>배열을 다 순회했다면<br />  스택의 모든 원소를 pop하면서 해당 인덱스의 value를 <br />  -1로 초기화한다. <br /><br /></p>
+<p> </p>
+<pre id="code_1714368963364" class="java"><code>import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.IOException;
+import java.util.StringTokenizer;
+import java.util.Stack;
+ 
+public class Main {
+ 
+	public static void main(String[] args) throws IOException {
+		
+		
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		Stack&lt;Integer&gt; stack = new Stack&lt;Integer&gt;();
+		
+		int N = Integer.parseInt(br.readLine());
+		int[] seq = new int[N];
+		
+		
+		StringTokenizer st = new StringTokenizer(br.readLine(), " ");
+		
+		for(int i = 0; i &lt; N; i++) {
+			seq[i] = Integer.parseInt(st.nextToken());
+		}
+ 
+ 
+		for(int i = 0; i &lt; N; i++) {
+			
+			while(!stack.isEmpty() &amp;&amp; seq[stack.peek()] &lt; seq[i]) {
+				seq[stack.pop()] = seq[i];
+			}
+			
+			stack.push(i);
+		}
+		while(!stack.isEmpty()) {
+			seq[stack.pop()] = -1;
+		}
+		
+		StringBuilder sb = new StringBuilder();
+		for(int i = 0; i &lt; N; i++) {
+			sb.append(seq[i]).append(' ');
+		}
+		
+		System.out.println(sb);
+	}
+}</code></pre>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

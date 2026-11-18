@@ -1,0 +1,116 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 레벨: G4알고리즘: DFS + 구현 풀이시간: 1시간 힌트 참조 유무: 유 https://www.acmicpc.net/problem/14500 1 번째 시도 [알고리즘 설명] 4방향 depth 4로 dfs를 해보면 &#39;ㅜ&#39; 모양 빼고 다 만들 수 있다. &#39;ㅜ&#39; 모양을 만들려면 de"><title>[백준 14500] 테트로미노 / 자바 / DFS + 구현 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 14500] 테트로미노 / 자바 / DFS + 구현 — 아무튼, 쓰기"><meta property="og:description" content="문제 레벨: G4알고리즘: DFS + 구현 풀이시간: 1시간 힌트 참조 유무: 유 https://www.acmicpc.net/problem/14500 1 번째 시도 [알고리즘 설명] 4방향 depth 4로 dfs를 해보면 &#39;ㅜ&#39; 모양 빼고 다 만들 수 있다. &#39;ㅜ&#39; 모양을 만들려면 de"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-159"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-159"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-07-03T08:12:10.000Z"><meta property="article:modified_time" content="2024-07-03T08:12:10.000Z"><meta property="article:section" content="알고리즘/DFS"><meta property="og:image" content="https://sunwon12.github.io/media/ce9cfa58eec6af37792a04ad.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 14500] 테트로미노 / 자바 / DFS + 구현","description":"문제 레벨: G4알고리즘: DFS + 구현 풀이시간: 1시간 힌트 참조 유무: 유 https://www.acmicpc.net/problem/14500 1 번째 시도 [알고리즘 설명] 4방향 depth 4로 dfs를 해보면 'ㅜ' 모양 빼고 다 만들 수 있다. 'ㅜ' 모양을 만들려면 de","datePublished":"2024-07-03T08:12:10.000Z","dateModified":"2024-07-03T08:12:10.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-159","inLanguage":"ko","image":["https://sunwon12.github.io/media/ce9cfa58eec6af37792a04ad.png"],"articleSection":"알고리즘/DFS"}</script></head><body><div id="root"><article><p>알고리즘/DFS</p><h1>[백준 14500] 테트로미노 / 자바 / DFS + 구현</h1><p>정순원 · <time datetime="2024-07-03T08:12:10.000Z">2024-07-03</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제         </b></span></h3>
+<p><b>레벨: G4<br />알고리즘: DFS + 구현 </b><br /><b>풀이시간: 1시간 <br />힌트 참조 유무: 유 </b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/14500" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/14500</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/ce9cfa58eec6af37792a04ad.png" loading="lazy" width="989" height="1513" /></span></figure>
+<p></p>
+<h3><span><b>1 번째 시도   </b></span></h3>
+<p><b>[알고리즘 설명]<br /></b></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/128558903df26b70b5d60e01.png" loading="lazy" width="257" height="162" /></span></figure>
+<p></p>
+<p> </p>
+<p>4방향 depth 4로 dfs를 해보면 'ㅜ' 모양 빼고 다 만들 수 있다.</p>
+<p>'ㅜ' 모양을 만들려면 depth가 2일 때, 즉 'ㅜ'의 중앙일 때 그 위치에서 next로 넘어가지 않고, next의 값만 +해서 파라미터에 넘겨줘 재귀를 한다. 그렇다면 dpeth는 3이 됐는데 전이랑 위치가 변함이 없고 next의 값은 반영 되어있다. 실질적으로 한 칸 갔다 온 걸로 치는 것이다.</p>
+<p> </p>
+<p>dfs 구현은 꾸준히 연습해야겠다.</p>
+<pre id="code_1714368963364" class="java"><code>import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.StringTokenizer;
+
+public class Main {
+
+	static int max = Integer.MIN_VALUE;
+	static int[][] arr;
+	static boolean[][] visit;
+	static int n;
+	static int m;
+
+	// 상하좌우
+	static int[] dx = {-1,1,0,0};
+	static int[] dy = {0,0,-1,1};
+
+	public static void main(String[] args) throws NumberFormatException, IOException {
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+
+		StringTokenizer st = new StringTokenizer(br.readLine());
+
+		n = Integer.parseInt(st.nextToken());
+		m = Integer.parseInt(st.nextToken());
+		arr = new int[n][m];
+		visit = new boolean[n][m];
+
+		// 입력
+		for(int i = 0; i &lt; n; i++) {
+			st = new StringTokenizer(br.readLine());
+			for(int j = 0; j &lt; m; j++) {
+				arr[i][j] = Integer.parseInt(st.nextToken());
+			}
+		}
+
+		// 전체 탐색 (dfs)
+		for(int i = 0; i &lt; n; i++) {
+			for(int j = 0; j &lt; m; j++) {
+				visit[i][j] = true;
+				solve(i,j,arr[i][j],1);
+				visit[i][j] = false;
+			}
+		}
+
+		System.out.println(max);
+	}
+
+	static void solve(int row, int col, int sum, int count) {
+
+		// 테트로미노 완성 시 수들의 합 계산
+		if(count == 4) {
+			max = Math.max(max, sum);
+			return;
+		}
+
+		// 상하좌우 탐색
+		for(int i = 0; i &lt; 4; i++) {
+			int curRow = row + dx[i];
+			int curCol = col + dy[i];
+
+			// 범위 벗어나면 예외 처리
+			if(curRow &lt; 0 || curRow &gt;= n || curCol &lt; 0 || curCol &gt;= m) {
+				continue;
+			}
+
+			// 아직 방문하지 않은 곳이라면
+			if(!visit[curRow][curCol]) {
+
+				// 보라색(ㅗ) 테트로미노 만들기 위해 2번째 칸에서 탐색 한번 더 진행
+				if(count == 2) {
+					visit[curRow][curCol] = true;
+					solve(row, col, sum + arr[curRow][curCol], count + 1);
+					visit[curRow][curCol] = false;
+				}
+
+				visit[curRow][curCol] = true;
+				solve(curRow, curCol, sum + arr[curRow][curCol], count + 1);
+				visit[curRow][curCol] = false;
+			}
+		}
+	}
+}</code></pre>
+<p> </p>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

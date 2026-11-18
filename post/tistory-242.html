@@ -1,0 +1,118 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: P4알고리즘: 이분매칭 풀이시간: 1시간 힌트 참조 유무: 유 https://www.acmicpc.net/problem/2188 #문제 풀이 이분매칭이 처음이라면 https://jsw5913.tistory.com/214 [백준 11375] 열혈강호 / 자바 / 이분 매칭 "><title>[백준 2188] 축사 배정 / 자바 / 이분매칭 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 2188] 축사 배정 / 자바 / 이분매칭 — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: P4알고리즘: 이분매칭 풀이시간: 1시간 힌트 참조 유무: 유 https://www.acmicpc.net/problem/2188 #문제 풀이 이분매칭이 처음이라면 https://jsw5913.tistory.com/214 [백준 11375] 열혈강호 / 자바 / 이분 매칭 "><link rel="canonical" href="https://sunwon12.github.io/post/tistory-242"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-242"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-09-21T06:54:13.000Z"><meta property="article:modified_time" content="2024-09-21T06:54:13.000Z"><meta property="article:section" content="알고리즘/이분매칭"><meta property="og:image" content="https://sunwon12.github.io/media/26def1ec22bfa197bad912e3.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 2188] 축사 배정 / 자바 / 이분매칭","description":"#문제 레벨: P4알고리즘: 이분매칭 풀이시간: 1시간 힌트 참조 유무: 유 https://www.acmicpc.net/problem/2188 #문제 풀이 이분매칭이 처음이라면 https://jsw5913.tistory.com/214 [백준 11375] 열혈강호 / 자바 / 이분 매칭 ","datePublished":"2024-09-21T06:54:13.000Z","dateModified":"2024-09-21T06:54:13.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-242","inLanguage":"ko","image":["https://sunwon12.github.io/media/26def1ec22bfa197bad912e3.png"],"articleSection":"알고리즘/이분매칭"}</script></head><body><div id="root"><article><p>알고리즘/이분매칭</p><h1>[백준 2188] 축사 배정 / 자바 / 이분매칭</h1><p>정순원 · <time datetime="2024-09-21T06:54:13.000Z">2024-09-21</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: P4<br />알고리즘: 이분매칭 </b><br /><b>풀이시간: 1시간 <br />힌트 참조 유무: 유</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/2188" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/2188</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/26def1ec22bfa197bad912e3.png" loading="lazy" width="1037" height="923" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p>이분매칭이 처음이라면 <br /><a href="https://jsw5913.tistory.com/214" target="_blank" rel="noopener noreferrer">https://jsw5913.tistory.com/214</a></p>
+<figure id="og_1726901547347"><a href="https://jsw5913.tistory.com/214" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">[백준 11375] 열혈강호 / 자바 / 이분 매칭</p>
+<p class="og-desc">#문제         레벨: P4알고리즘: 이분 매칭 풀이시간: 1시간힌트 참조 유무: 유https://www.acmicpc.net/problem/11375#문제 풀이         이 문제는 이분 매칭 문제이다. 예시를 통해 문제를 설명하겠</p>
+<p class="og-host">jsw5913.tistory.com</p>
+</div>
+</a></figure>
+<p>이 글을 먼저 읽고 오길 바란다.</p>
+<p> </p>
+<h3><b>[풀이방법]</b></h3>
+<p> </p>
+<ul>
+<li>DFS 함수에서는 해당 소가 들어갈 수 있는 모든 축사를 확인한다:
+<ul>
+<li>이미 방문한 축사는 건너뛴다.</li>
+<li>빈 축사를 발견하면 바로 매칭한다.</li>
+<li>이미 다른 소가 배정된 축사라면, 그 소를 다른 축사로 옮길 수 있는지 재귀적으로 확인한다.</li>
+</ul>
+</li>
+<li>매칭에 성공할 때마다 결과값을 1 증가시킨다.</li>
+</ul>
+<p> </p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1726901399064" class="java"><code>import java.io.*;
+import java.util.*;
+
+public class Main {
+    static int N, M;
+    static ArrayList&lt;Integer&gt;[] graph;
+    static int[] match;
+    static boolean[] visited;
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        
+        N = Integer.parseInt(st.nextToken());
+        M = Integer.parseInt(st.nextToken());
+        
+        graph = new ArrayList[N+1];
+        for (int i = 1; i &lt;= N; i++) {
+            graph[i] = new ArrayList&lt;&gt;();
+        }
+        
+        for (int i = 1; i &lt;= N; i++) {
+            st = new StringTokenizer(br.readLine());
+            int S = Integer.parseInt(st.nextToken());
+            for (int j = 0; j &lt; S; j++) {
+                int shed = Integer.parseInt(st.nextToken());
+                graph[i].add(shed);
+            }
+        }
+        
+        match = new int[M+1];
+        int result = 0;
+        
+        for (int i = 1; i &lt;= N; i++) {
+            visited = new boolean[M+1];
+            if (dfs(i)) result++;
+        }
+        
+        System.out.println(result);
+    }
+    
+    static boolean dfs(int cow) {
+        for (int shed : graph[cow]) {
+            if (visited[shed]) continue;
+            visited[shed] = true;
+            
+            if (match[shed] == 0 || dfs(match[shed])) {
+                match[shed] = cow;
+                return true;
+            }
+        }
+        return false;
+    }
+}</code></pre>
+<p> </p>
+<hr />
+<h2><span><b>#비슷한 문제   </b></span><span><b>   </b></span></h2>
+<p><a href="https://jsw5913.tistory.com/214" target="_blank" rel="noopener noreferrer">https://jsw5913.tistory.com/214</a></p>
+<figure id="og_1726901308496"><a href="https://jsw5913.tistory.com/214" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">[백준 11375] 열혈강호 / 자바 / 이분 매칭</p>
+<p class="og-desc">#문제         레벨: P4알고리즘: 이분 매칭 풀이시간: 1시간힌트 참조 유무: 유https://www.acmicpc.net/problem/11375#문제 풀이         이 문제는 이분 매칭 문제이다. 예시를 통해 문제를 설명하겠</p>
+<p class="og-host">jsw5913.tistory.com</p>
+</div>
+</a></figure>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

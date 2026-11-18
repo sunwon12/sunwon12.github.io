@@ -1,0 +1,178 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 문자로 나왔을 때 1 번째 글자와 2 번째 글자만 보면 된다. ze가"><title>항해99 TIL 5일차 (숫자 문자열과 영단어 / 프로그래머스) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="항해99 TIL 5일차 (숫자 문자열과 영단어 / 프로그래머스) — 아무튼, 쓰기"><meta property="og:description" content="문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 문자로 나왔을 때 1 번째 글자와 2 번째 글자만 보면 된다. ze가"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-49"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-49"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-03-30T06:05:34.000Z"><meta property="article:modified_time" content="2024-03-30T06:05:34.000Z"><meta property="article:section" content="알고리즘"><meta property="og:image" content="https://sunwon12.github.io/media/370ffff9ab2b258c46c6e4d1.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"항해99 TIL 5일차 (숫자 문자열과 영단어 / 프로그래머스)","description":"문제 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 1 번째 시도 문자로 나왔을 때 1 번째 글자와 2 번째 글자만 보면 된다. ze가","datePublished":"2024-03-30T06:05:34.000Z","dateModified":"2024-03-30T06:05:34.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-49","inLanguage":"ko","image":["https://sunwon12.github.io/media/370ffff9ab2b258c46c6e4d1.png"],"articleSection":"알고리즘"}</script></head><body><div id="root"><article><p>알고리즘</p><h1>항해99 TIL 5일차 (숫자 문자열과 영단어 / 프로그래머스)</h1><p>정순원 · <time datetime="2024-03-30T06:05:34.000Z">2024-03-30</time></p>            
+
+
+
+            <div class="contents_style"><h3><span><b>문제             </b></span></h3>
+<figure id="og_1711775323910"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/81301" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">프로그래머스</p>
+<p class="og-desc">코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요.</p>
+<p class="og-host">programmers.co.kr</p>
+</div>
+</a></figure>
+<p> </p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/370ffff9ab2b258c46c6e4d1.png" loading="lazy" width="716" height="758" /></span></figure>
+<figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/9cc1b6eb3c14766530d9fddd.png" loading="lazy" width="678" height="414" /></span></figure>
+<figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/3a530c8ba518c273f1e8d3ee.png" loading="lazy" width="712" height="548" /></span></figure>
+<p></p>
+<p> </p>
+<h3><span><b>1 번째 시도     </b></span></h3>
+<p><b> </b></p>
+<p> </p>
+<ul>
+<li>문자로 나왔을 때 1 번째 글자와 2 번째 글자만 보면 된다.</li>
+<li>ze가 나오면 0,  on가 나오면 1  .....</li>
+<li>for문을 돌면서  i, i+1을 확인한다. </li>
+<li>숫자라면  i++를 해주고</li>
+<li>문자로 표현된 숫자라면 i += 문자열 길이를 해주면 된다(지금 문자가 무엇인지 확인했으므로 바로 다음 문자 확인)</li>
+</ul>
+<pre id="code_1711778016599" class="java"><code>import java.util.*;
+
+class Solution {
+    public int solution(String s) {
+       
+        StringBuffer sb = new StringBuffer();
+        
+        for(int i = 0; i &lt; s.length();) {
+            String present = String.valueOf(s.charAt(i));
+            String next = i + 1 &lt; s.length() ? String.valueOf(s.charAt(i+1)) : "";
+            
+            if(present.equals("z") &amp;&amp; next.equals("e")){ // Use .equals() for string comparison
+                sb.append("0");
+                i += 4;
+            } 
+            else if(present.equals("o") &amp;&amp; next.equals("n")) {
+                sb.append("1");
+                i += 3;
+            }
+            else if(present.equals("t") &amp;&amp; next.equals("w")) {
+                sb.append("2");
+                i += 3;
+            }
+            else if(present.equals("t") &amp;&amp; next.equals("h")) {
+                sb.append("3");
+                i += 5;
+            }
+            else if(present.equals("f") &amp;&amp; next.equals("o")) {
+                sb.append("4");
+                i += 4;
+            }
+            else if(present.equals("f") &amp;&amp; next.equals("i")) {
+                sb.append("5");
+                i += 4;
+            }
+            else if(present.equals("s") &amp;&amp; next.equals("i")) {
+                sb.append("6");
+                i += 3;
+            }
+            else if(present.equals("s") &amp;&amp; next.equals("e")) {
+                sb.append("7");
+                i += 5;
+            }
+            else if(present.equals("e") &amp;&amp; next.equals("i")) {
+                sb.append("8");
+                i += 5;
+            }
+            else if(present.equals("n") &amp;&amp; next.equals("i")) {
+                sb.append("9");
+                i += 4;
+            }
+            else {
+                sb.append(present);
+                i += 1;
+            }
+        }
+                    return Integer.parseInt(sb.toString());
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/9b111ff2a1a4761a3eeb982d.png" loading="lazy" width="874" height="205" /></span></figure>
+<p></p>
+<p> </p>
+<p>NumberFormatException 에러가 떴다.<br />만약 "010"을 Integer.parseInt("010") 한다면 숫자로 변환될까? 10을 기대했지만 절대 아니다.<br />그러기에 예외처리를 해주어야 한다.<br /><br />물론 우리 문제에서는 첫 숫자가 0인 예시를 주지 않는다 했다.<br />그러므로 try catch문만 작성해주면 해결 될 것이다.</p>
+<p> </p>
+<p> </p>
+<h3><span><b>2 번째 코드   </b></span></h3>
+<pre id="code_1711778300461" class="java"><code>import java.util.*;
+
+class Solution {
+    public int solution(String s) {
+       
+        StringBuffer sb = new StringBuffer();
+        
+        for(int i = 0; i &lt; s.length();) {
+            String present = String.valueOf(s.charAt(i));
+            String next = i + 1 &lt; s.length() ? String.valueOf(s.charAt(i+1)) : "";
+            
+            if(present.equals("z") &amp;&amp; next.equals("e")){ // Use .equals() for string comparison
+                sb.append("0");
+                i += 4;
+            } 
+            else if(present.equals("o") &amp;&amp; next.equals("n")) {
+                sb.append("1");
+                i += 3;
+            }
+            else if(present.equals("t") &amp;&amp; next.equals("w")) {
+                sb.append("2");
+                i += 3;
+            }
+            else if(present.equals("t") &amp;&amp; next.equals("h")) {
+                sb.append("3");
+                i += 5;
+            }
+            else if(present.equals("f") &amp;&amp; next.equals("o")) {
+                sb.append("4");
+                i += 4;
+            }
+            else if(present.equals("f") &amp;&amp; next.equals("i")) {
+                sb.append("5");
+                i += 4;
+            }
+            else if(present.equals("s") &amp;&amp; next.equals("i")) {
+                sb.append("6");
+                i += 3;
+            }
+            else if(present.equals("s") &amp;&amp; next.equals("e")) {
+                sb.append("7");
+                i += 5;
+            }
+            else if(present.equals("e") &amp;&amp; next.equals("i")) {
+                sb.append("8");
+                i += 5;
+            }
+            else if(present.equals("n") &amp;&amp; next.equals("i")) {
+                sb.append("9");
+                i += 4;
+            }
+            else {
+                sb.append(present);
+                i += 1;
+            }
+        }
+        
+        try {
+            return Integer.parseInt(sb.toString());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("The converted string is not a valid integer: " + sb.toString());
+        }
+    }
+}</code></pre>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/de6acec0fe0e0096cf04fdec.png" loading="lazy" width="360" height="446" /></span></figure>
+<p></p>
+<p> </p>
+<p> </p>
+<p>성공!!</p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

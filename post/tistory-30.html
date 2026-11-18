@@ -1,0 +1,82 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="문제 링크 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 문제 주황색은 폭탄이 날라가는 구간이다. 우린 이 폭탄을 미사일로 요격해야 한"><title>[프로그래머스] 요격 시스템(정렬, 그리드 / 자바) — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[프로그래머스] 요격 시스템(정렬, 그리드 / 자바) — 아무튼, 쓰기"><meta property="og:description" content="문제 링크 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 문제 주황색은 폭탄이 날라가는 구간이다. 우린 이 폭탄을 미사일로 요격해야 한"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-30"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-30"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-02-20T09:00:06.000Z"><meta property="article:modified_time" content="2024-02-20T09:00:06.000Z"><meta property="article:section" content="알고리즘"><meta property="og:image" content="https://sunwon12.github.io/media/fdc57a5415bc44be607150fe.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[프로그래머스] 요격 시스템(정렬, 그리드 / 자바)","description":"문제 링크 프로그래머스 코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요. programmers.co.kr 문제 주황색은 폭탄이 날라가는 구간이다. 우린 이 폭탄을 미사일로 요격해야 한","datePublished":"2024-02-20T09:00:06.000Z","dateModified":"2024-02-20T09:00:06.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-30","inLanguage":"ko","image":["https://sunwon12.github.io/media/fdc57a5415bc44be607150fe.png"],"articleSection":"알고리즘"}</script></head><body><div id="root"><article><p>알고리즘</p><h1>[프로그래머스] 요격 시스템(정렬, 그리드 / 자바)</h1><p>정순원 · <time datetime="2024-02-20T09:00:06.000Z">2024-02-20</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>문제 링크</b></span></h2>
+<figure id="og_1708417156093"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/181188" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">프로그래머스</p>
+<p class="og-desc">코드 중심의 개발자 채용. 스택 기반의 포지션 매칭. 프로그래머스의 개발자 맞춤형 프로필을 등록하고, 나와 기술 궁합이 잘 맞는 기업들을 매칭 받으세요.</p>
+<p class="og-host">programmers.co.kr</p>
+</div>
+</a></figure>
+<h2> </h2>
+<h2><span><b>문제</b></span></h2>
+<p><span>주황색은 폭탄이 날라가는 구간이다. 우린 이 폭탄을 미사일로 요격해야 한다. 이때 최소로 필요하는 요격 미사일 개수를 구하면 되는 문제다.</span></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/fdc57a5415bc44be607150fe.png" loading="lazy" width="489" height="225" /></span></figure>
+<p></p>
+<figure class="imageblock alignCenter"><br />
+<figcaption>입출력 예 설명 사진 - 프로그래머스 출처</figcaption>
+</figure>
+<p> </p>
+<h3>풀이</h3>
+<p>어떤 유형의 문제인지 파악하는 것이 첫 번째이다.</p>
+<p>정렬, 그리드 문제이다.</p>
+<p>그리드 알고리즘 : <span>매 순간 최적이라고 생각되는 선택을 해나가면서 최종적인 해답에 도달하는 방식</span></p>
+<p> </p>
+<ol>
+<li>이차원 배열을 첫번째 원소 기준으로 오름차순으로 정렬한다.</li>
+<li>카운트를 해주며 요격 구간을 변경한다.</li>
+<li>이전 폭탄구간에  현재 폭탄 시작점이 들지 않으면 카운트를 한다. 폭탄 구간을 현재 폭타구간으로 바꾼다.</li>
+<li>만약, 이전 폭탄구간에  현재 폭탄 시작점이 든다면 카운트를 하지 않는다.</li>
+<li>요격 구간을 변경하는 기준은 이전 시작점과 현재 시작점을 비교한다. 더 큰 것이 시작점이다. 이전 끝나는 점과 현재 끝나는 점을 비교한다. 더 작은 것이 끝나는 점이다. </li>
+</ol>
+<p> </p>
+<pre id="code_1708419537224" class="java"><code>import java.util.*;
+
+class Solution {
+    public int solution(int[][] targets) {
+        // 첫 번째 구간을 이미 포함하므로 answer를 1로 초기화
+        int answer = 1;
+
+        // targets 배열을 첫 번째 요소를 기준으로 오름차순 정렬
+        Arrays.sort(targets, (x, y) -&gt; x[0] - y[0]);
+
+        // 첫 번째 구간을 초기값으로 설정
+        int currentStart = targets[0][0];
+        int currentEnd = targets[0][1];
+
+        for (int i = 1; i &lt; targets.length; i++) {
+            int nextStart = targets[i][0];
+            int nextEnd = targets[i][1];
+
+            // 현재 구간의 끝점과 다음 구간의 시작점이 겹치는 경우
+            if (currentEnd &gt; nextStart) {
+                // 겹치는 구간의 끝점을 업데이트
+                currentEnd = Math.min(currentEnd, nextEnd);
+            } else {
+                // 겹치지 않는 경우, 새로운 구간으로 간주하고 카운트 증가
+                currentStart = nextStart;
+                currentEnd = nextEnd;
+                answer++;
+            }
+        }
+
+        return answer;
+    }
+}</code></pre></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

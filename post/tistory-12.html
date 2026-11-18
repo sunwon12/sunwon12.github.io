@@ -1,0 +1,63 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="일급컬렉션 Collection을 Wrapping하면서, 그 외 다른 멤버 변수가 없는 상태를 일급 컬렉션이라 합니다. 1. 비지니스에 종속적인 자료구조 6개의 숫자로만 이루어져야만 하고 6개의 숫자는 서로 중복되지 않아야만 하는 이런 자료구조가 없을까요? 없으니 저희가 직접 만들면 됩니"><title>일급컬렉션을 쓰는 이유 — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="일급컬렉션을 쓰는 이유 — 아무튼, 쓰기"><meta property="og:description" content="일급컬렉션 Collection을 Wrapping하면서, 그 외 다른 멤버 변수가 없는 상태를 일급 컬렉션이라 합니다. 1. 비지니스에 종속적인 자료구조 6개의 숫자로만 이루어져야만 하고 6개의 숫자는 서로 중복되지 않아야만 하는 이런 자료구조가 없을까요? 없으니 저희가 직접 만들면 됩니"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-12"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-12"><meta property="og:type" content="article"><meta property="article:published_time" content="2023-11-02T04:18:34.000Z"><meta property="article:modified_time" content="2023-11-02T04:18:34.000Z"><meta property="article:section" content="자바"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"일급컬렉션을 쓰는 이유","description":"일급컬렉션 Collection을 Wrapping하면서, 그 외 다른 멤버 변수가 없는 상태를 일급 컬렉션이라 합니다. 1. 비지니스에 종속적인 자료구조 6개의 숫자로만 이루어져야만 하고 6개의 숫자는 서로 중복되지 않아야만 하는 이런 자료구조가 없을까요? 없으니 저희가 직접 만들면 됩니","datePublished":"2023-11-02T04:18:34.000Z","dateModified":"2023-11-02T04:18:34.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-12","inLanguage":"ko","articleSection":"자바"}</script></head><body><div id="root"><article><p>자바</p><h1>일급컬렉션을 쓰는 이유</h1><p>정순원 · <time datetime="2023-11-02T04:18:34.000Z">2023-11-02</time></p>            
+
+
+
+            <div class="contents_style"><h1>일급컬렉션</h1>
+<p><b>Collection을 Wrapping</b>하면서, <b>그 외 다른 멤버 변수가 없는 상태</b>를 일급 컬렉션이라 합니다.</p>
+<h2><b><b>1. 비지니스에 종속적인 자료구조</b></b></h2>
+<ul>
+<li>6개의 숫자로만 이루어져야만 하고</li>
+<li>6개의 숫자는 서로 중복되지 않아야만 하는</li>
+</ul>
+<p>이런 자료구조가 없을까요?</p>
+<p>없으니 저희가 직접 만들면 됩니다.</p>
+<p>타인이 읽었을 때 자료형을 만들고 계산하는 로직을 본다면 어떤 비지니스 요구사항에 의해서 만든지 직관적으로 이해하기 힘듭니다. 일급컬렉션을 이용한다면 비지니스 요구사항중 관련되 것들을 한 곳에서 관리할 수 있어 타인이 이해하기 편합니다.</p>
+<h2>2. 불변</h2>
+<p>불변이 중요한 이유는?</p>
+<p>⇒ 규모가 커질 수록 객체가 절대 값이 바뀔일이 없다는 게 보장되면 코드를 수정하는데 사이드 이펙트가 최소화 되기 때문입니다.</p>
+<pre class="arduino"><code>@Test
+    public void final도_값변경이_가능하다() {
+        //given
+        final Map&lt;String, Boolean&gt; collection = new HashMap&lt;&gt;();
+
+        //when
+        collection.put("1", true);
+        collection.put("2", true);
+        collection.put("3", true);
+        collection.put("4", true);
+
+        //then
+        assertThat(collection.size()).isEqualTo(4);
+    }</code></pre>
+<p>테스트 결과: final인데도 불구하고 컬렉션에 값이 들어가집니다.</p>
+<pre class="processing"><code>@Test
+    public void final은_재할당이_불가능하다() {
+        //given
+        final Map&lt;String, Boolean&gt; collection = new HashMap&lt;&gt;();
+
+        //when
+        collection = new HashMap&lt;&gt;();
+
+        //then
+        assertThat(collection.size()).isEqualTo(4);
+    }</code></pre>
+<p>테스트 결과: final일 경우 값이 들어가지지만 새로 메모리를 할당하는 건 안됩니다.</p>
+<p><code>일급컬렉션</code></p>
+<p>setter, add 메소드를 따로 만들어주지 않는다면 컬렉션에 접근할 수 있는 방법이 없기 때문에 값을 변경/추가가 안됩니다. 생성자에 의해서만 값이 결정됩니다.</p>
+<h2><b><b>3. 상태와 행위를 한곳에서 관리</b></b></h2>
+<p>저는 이 장점이 가장 와닿았습니다!<br /><b>상태와 행위를 한 곳에서 관리 = 객체지향</b></p>
+<p>저희는 결국 코드를 잘 짜기 위해서 객체지향을 추구합니다. 상태와 행위를 한 곳에서 관리한다면 계산로직이 아니라 글을 읽듯 코드를 이해할 수 있기 때문입니다.</p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>

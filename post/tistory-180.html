@@ -1,0 +1,119 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffc928"/><meta name="description" content="#문제 레벨: G3알고리즘: bfs 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/2638 #문제 풀이 1. 2변이상 접촉 시 1시간만에 다 녹음 2. 치즈 내부에 있는 경우에는 안 녹음3. 치즈가 다 녹는데 걸리는 시간은? 이 문제의 중"><title>[백준 2638] 자바 / 치즈 / bfs — 아무튼, 쓰기</title><link rel="icon" href="/heart.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="아무튼, 쓰기" href="/rss.xml"/>  <script type="module" crossorigin src="/assets/index-DqpaQJM4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcVnlxV0.css">
+<meta property="og:site_name" content="아무튼, 쓰기"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[백준 2638] 자바 / 치즈 / bfs — 아무튼, 쓰기"><meta property="og:description" content="#문제 레벨: G3알고리즘: bfs 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/2638 #문제 풀이 1. 2변이상 접촉 시 1시간만에 다 녹음 2. 치즈 내부에 있는 경우에는 안 녹음3. 치즈가 다 녹는데 걸리는 시간은? 이 문제의 중"><link rel="canonical" href="https://sunwon12.github.io/post/tistory-180"><meta property="og:url" content="https://sunwon12.github.io/post/tistory-180"><meta property="og:type" content="article"><meta property="article:published_time" content="2024-07-23T04:34:01.000Z"><meta property="article:modified_time" content="2024-07-23T04:34:01.000Z"><meta property="article:section" content="알고리즘/BFS"><meta property="og:image" content="https://sunwon12.github.io/media/ae5e0c002e82a6e32b358a7a.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[백준 2638] 자바 / 치즈 / bfs","description":"#문제 레벨: G3알고리즘: bfs 풀이시간: 1시간힌트 참조 유무: 유 https://www.acmicpc.net/problem/2638 #문제 풀이 1. 2변이상 접촉 시 1시간만에 다 녹음 2. 치즈 내부에 있는 경우에는 안 녹음3. 치즈가 다 녹는데 걸리는 시간은? 이 문제의 중","datePublished":"2024-07-23T04:34:01.000Z","dateModified":"2024-07-23T04:34:01.000Z","author":{"@type":"Person","name":"정순원","url":"https://sunwon12.github.io/about"},"publisher":{"@type":"Person","name":"정순원"},"mainEntityOfPage":"https://sunwon12.github.io/post/tistory-180","inLanguage":"ko","image":["https://sunwon12.github.io/media/ae5e0c002e82a6e32b358a7a.png"],"articleSection":"알고리즘/BFS"}</script></head><body><div id="root"><article><p>알고리즘/BFS</p><h1>[백준 2638] 자바 / 치즈 / bfs</h1><p>정순원 · <time datetime="2024-07-23T04:34:01.000Z">2024-07-23</time></p>            
+
+
+
+            <div class="contents_style"><h2><span><b>#문제         </b></span></h2>
+<p><b>레벨: G3<br />알고리즘: bfs </b><br /><b>풀이시간: 1시간<br />힌트 참조 유무: 유</b><b></b></p>
+<p><a href="https://www.acmicpc.net/problem/2638" target="_blank" rel="noopener noreferrer">https://www.acmicpc.net/problem/2638</a></p>
+<p></p><figure class="imageblock alignCenter"><span><img src="https://sunwon12.github.io/media/ae5e0c002e82a6e32b358a7a.png" loading="lazy" width="1050" height="1656" /></span></figure>
+<p></p>
+<hr />
+<h2><span><b>#문제 풀이   </b></span><span><b>     </b></span></h2>
+<p> </p>
+<p>1. 2변이상 접촉 시 1시간만에 다 녹음 <br />2. 치즈 내부에 있는 경우에는 안 녹음<br />3. 치즈가 다 녹는데 걸리는 시간은? </p>
+<p><b>이 문제의 중심은 치즈의 안인지 밖인지 어떻게 판단할 것인지이다.</b></p>
+<p><b>처음엔 치즈 안 쪽을 표시해야겠다고 생각했다. 그러나 구현이 복잡해 보였다.(</b>알고리즘 문제에서 구현이 복잡하면 웬만하면 올바른 방향으로 풀이되는 게 아님<b>) 그래서  치즈 바깥 쪽을 표시하기로 결정했다. 치즈 바깥면을 구하는 건 bfs로 해결할 수 있다.</b> 녹이기 전,  치즈 밖에 있는 (0,0)에서부터 bfs를 시작한다. 1을 만나면 aircontact[i][j]에 +1해준다. 그리고 for문을 돌면서 aircontact[i][j]가 2이상이고 cheese[i][j]가 1인(치즈)를  0으로 만들어준다.(녹여준다.) 이 과정이 1초이다. 이과정을 치즈배열이 다 0일 때까지 반복한다. </p>
+<p>인터넷에 많은 풀이가 있지만, 이 풀이가 가장 직관적이어서 이해하기 쉬운 것 같다.</p>
+<hr />
+<h2><span><b>#풀이 코드   </b></span><span><b>   </b></span></h2>
+<pre id="code_1721708176569" class="java"><code>import java.util.*;
+import java.io.*;
+
+public class Main {
+    static int N, M;
+    static int[][] cheese;
+    static int[][] airContact;
+    static boolean[][] visited;
+    static int[] dx = {-1, 1, 0, 0};
+    static int[] dy = {0, 0, -1, 1};
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+
+        N = Integer.parseInt(st.nextToken());
+        M = Integer.parseInt(st.nextToken());
+
+        cheese = new int[N][M];
+        for (int i = 0; i &lt; N; i++) {
+            st = new StringTokenizer(br.readLine());
+            for (int j = 0; j &lt; M; j++) {
+                cheese[i][j] = Integer.parseInt(st.nextToken());
+            }
+        }
+
+        int time = 0;
+        while (true) {
+            airContact = new int[N][M];
+            visited = new boolean[N][M];
+            bfs(0, 0);
+
+            boolean melted = false;
+            for (int i = 0; i &lt; N; i++) {
+                for (int j = 0; j &lt; M; j++) {
+                    if (cheese[i][j] == 1 &amp;&amp; airContact[i][j] &gt;= 2) {
+                        cheese[i][j] = 0;
+                        melted = true;
+                    }
+                }
+            }
+
+            if (!melted) break;
+            time++;
+        }
+
+        System.out.println(time);
+    }
+
+    static void bfs(int x, int y) {
+        Queue&lt;int[]&gt; queue = new LinkedList&lt;&gt;();
+        queue.offer(new int[]{x, y});
+        visited[x][y] = true;
+
+        while (!queue.isEmpty()) {
+            int[] cur = queue.poll();
+            x = cur[0];
+            y = cur[1];
+
+            for (int i = 0; i &lt; 4; i++) {
+                int nx = x + dx[i];
+                int ny = y + dy[i];
+
+                if (nx &lt; 0 || nx &gt;= N || ny &lt; 0 || ny &gt;= M || visited[nx][ny]) continue;
+
+                if (cheese[nx][ny] == 0) {
+                    visited[nx][ny] = true;
+                    queue.offer(new int[]{nx, ny});
+                } else if (cheese[nx][ny] == 1) {
+                    airContact[nx][ny]++;
+                }
+            }
+        }
+    }
+}</code></pre>
+<hr />
+<h2><span><b>#비슷한 유형</b></span><span><b>   </b></span><span><b></b></span></h2>
+<p><a href="https://jsw5913.tistory.com/173" target="_blank" rel="noopener noreferrer">https://jsw5913.tistory.com/173</a></p>
+<figure id="og_1721709196445"><a href="https://jsw5913.tistory.com/173" target="_blank" rel="noopener noreferrer">
+<div class="og-image"> </div>
+<div class="og-text">
+<p class="og-title">[백준 2573] 빙산 / 자바 / dfs</p>
+<p class="og-desc">#문제         레벨:  G4알고리즘:  dfs풀이시간: 1시간힌트 참조 유무:https://www.acmicpc.net/problem/2573  #문제 풀이        이 문제는 두가지를 구현하면 되는 문제이다.1. 빙산의 개수 카운팅 함</p>
+<p class="og-host">jsw5913.tistory.com</p>
+</div>
+</a></figure>
+<p> </p></div>
+            
+
+
+
+                    
+
+                    
+
+
+
+</article></div></body></html>
